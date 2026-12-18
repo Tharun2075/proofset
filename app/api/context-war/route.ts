@@ -40,7 +40,7 @@ export async function POST(req: NextRequest) {
   const xff = (req.headers.get('x-forwarded-for') || '').split(',').map((s) => s.trim()).filter(Boolean);
   const ip = req.headers.get('x-real-ip') || xff[xff.length - 1] || 'local';
   // global bucket caps model spend even if per-IP keys are spoofed (Vercel overwrites x-real-ip, so spoofing needs a proxy chain)
-  if (!takeToken('*global*', Date.now(), GLOBAL_BURST, GLOBAL_PER_MIN) || !takeToken(ip)) return json({ error: 'rate limited, retry in a few seconds' }, 429);
+  if (!takeToken(`ip:${ip}`) || !takeToken('global', Date.now(), GLOBAL_BURST, GLOBAL_PER_MIN)) return json({ error: 'rate limited, retry in a few seconds' }, 429);
 
   let body: unknown;
   try {

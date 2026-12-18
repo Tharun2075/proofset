@@ -1,0 +1,97 @@
+# ProofSet
+
+ProofSet answers "is this student eligible?" from a packet of messy records and cites the **smallest set of documents that proves the answer**. Drafts lose to final policies, official corrections replace what they correct, and chat messages never count as proof.
+
+Built for Problem 1, Context War.
+
+## Judges: open these in 2 minutes
+
+- Live page: `<DEPLOY_URL>/` (click **Demo: Nexa / Asha**, then **Run**)
+- API usage note: `<DEPLOY_URL>/api/context-war` (GET)
+- Demo by curl: see the example below, pointed at `<DEPLOY_URL>/api/context-war`
+- Source: `<REPO_URL>`
+
+## Contract
+
+`POST /api/context-war` with JSON:
+
+```json
+{
+  "case_id": "DEMO-1",
+  "question": "Is Asha eligible for the Nexa drive?",
+  "documents": [
+    {"id": "D1", "text": "Nexa final policy: CGPA at least 7.0 and zero active backlogs."},
+    {"id": "D2", "text": "DRAFT Nexa policy: CGPA at least 7.5."},
+    {"id": "D3", "text": "Registrar transcript: Asha CGPA 7.2."},
+    {"id": "D4", "text": "Chat: someone said Asha has a backlog."},
+    {"id": "D5", "text": "Exam cell: Asha has no active backlogs."}
+  ]
+}
+```
+
+Answer:
+
+```json
+{"case_id": "DEMO-1", "decision": "eligible", "evidence": ["D1", "D3", "D5"]}
+```
+
+- `decision` is `eligible`, `ineligible` or `insufficient_info`. `evidence` holds 1 to 5 distinct document IDs taken from the input.
+- Many input shapes are accepted (`caseId`, `case`, `docs`, `records`, `content`, `body`, documents as an object map, and so on). The case-ID key is echoed back exactly as sent, and also as `case_id`.
+- `?trace=1` adds the reasoning trace. `GET` returns a usage note. CORS is open.
+
+## How it decides: 5 steps
+
+1. **Extract** (one model call, schema output): classify each document (final policy, draft, official record, official correction, message, other), list every criterion, and list every stated fact with its exact quote. The model does not decide anything.
+2. **Resolve authority** (code): a final policy beats a draft, and an official correction replaces the values it corrects. A message never counts. Every status is recomputed against the final policy threshold.
+3. **Decide** (code): one proven disqualifier means `ineligible`. Otherwise all criteria proven means `eligible`. Otherwise (missing or equal-authority conflict) the answer is `insufficient_info`. Evidence is the minimal set cover: the fewest documents that prove the decision, at most 5.
+4. **Cross-check** (an independent second model decides on its own): if it agrees, done. If not, a logged tie-break call picks between the two answers.
+5. **Validate** last: IDs must be distinct, known and 1 to 5 in number. On any failure or timeout, a deterministic fallback answers. The time budget is 20 s, with a 25 s hard cap.
+
+Also: a cache keyed on a hash of the request, a per-IP token bucket plus a global token bucket, a 1 MB body cap, and a `KILL=1` env switch (the deterministic fallback only, no model calls).
+
+## Models
+
+- Extraction: `claude-sonnet-5-5`
+- Cross-check: `claude-haiku-5-5`
+- Tie-break: `claude-sonnet-5-5`
+
+Override with `PROOFSET_EXTRACT_MODEL`, `PROOFSET_CROSS_MODEL` and `PROOFSET_TIEBREAK_MODEL`.
+
+Measured on the 4 samples: all at 100 points, p50 6.2 s, max 8.3 s. A Haiku extractor gave the same answers with p50 7.7 s, so Sonnet stays.
+
+## Pre-built
+
+Pre-built: none; built after kickoff 2026-12-18T14:30Z.
+
+## Data
+
+Data: all fictional. Every name, company and record in the samples and tests is invented.
+
+## Home-made parts, and the replacement we rejected
+
+| Part | File | Rejected replacement | Why |
+|---|---|---|---|
+| Authority resolver | `lib/resolve.ts` | Let the model apply the rules | Rules in code give the same result every time and are unit-tested |
+| Minimal set cover (exact search, at most 5 IDs) | `lib/decide.ts` | A set-cover / ILP library (e.g. javascript-lp-solver) | Fewer than 30 documents and at most 5 picks; a short exact search in the same file is enough and has no dependency |
+| Input normalizer | `lib/normalize.ts` | A strict zod schema alone | The contract must accept many key names and shapes; zod still validates model output |
+| Token-bucket rate limit | `lib/guard.ts` | Upstash Ratelimit / Vercel Firewall | Both need an extra account or a paid tier; an in-memory bucket per instance is enough for a contest endpoint |
+| Response cache (Map with recency order) | `lib/guard.ts` | lru-cache | Needs only get/set with bounded size; 15 lines |
+| Score script | `scripts/score.ts` | none exists | It is the contest formula, pinned by tests |
+| Live sample runner | `scripts/live.ts` | none needed | It is 25 lines of fetch |
+
+## Run locally
+
+```bash
+npm install
+npm test            # unit tests, no model calls
+npm run build
+ANTHROPIC_API_KEY=... npm run dev
+npx tsx scripts/live.ts http://localhost:3000/api/context-war
+```
+
+The key lives only in the server environment (`ANTHROPIC_API_KEY`), never in the repo or the browser.
+
+## Known limits
+
+- The rate limits are kept in memory per server instance. Behind several instances they are approximate. The client IP comes from `x-real-ip`, which Vercel sets; on another host without a trusted proxy it can be spoofed. The global bucket still caps total spend.
+- The models do not take a temperature setting. Repeatability comes from deciding in code plus the cache.
