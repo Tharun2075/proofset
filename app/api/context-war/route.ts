@@ -50,6 +50,8 @@ async function handle(req: NextRequest, t0: number) {
   // x-real-ip is set by the Vercel edge; otherwise trust only the right-most XFF hop (added by our own proxy).
   const xff = (req.headers.get('x-forwarded-for') || '').split(',').map((s) => s.trim()).filter(Boolean);
   const ip = req.headers.get('x-real-ip') || xff[xff.length - 1] || 'local';
+  // coarse pre-parse bucket (10x the model bucket) so a flood cannot make us parse 1 MB bodies for free
+  if (!takeToken(`raw:${ip}`, Date.now(), 800, 1200)) return json({ error: 'rate limited, retry in a few seconds' }, 429);
 
   let body: unknown;
   try {
