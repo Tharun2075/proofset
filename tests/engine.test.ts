@@ -58,12 +58,34 @@ describe('decision + minimal set on the samples', () => {
     expect(a.decision).toBe('ineligible');
     expect(a.evidence).toEqual(['D1', 'D3']);
   });
-  it('missing record -> insufficient_info with policy + partial proof', () => {
+  it('missing record, nothing on file shows the gap -> insufficient_info with policy + partial proof', () => {
     const ex = structuredClone(DEMO_EX);
     ex.facts = ex.facts.filter((f) => f.doc_id !== 'D5');
     const a = run(ex, 0);
     expect(a.decision).toBe('insufficient_info');
     expect(a.evidence).toEqual(['D1', 'D3']);
+  });
+  it('missing value shown by a pending record -> policy + that record, not the records proving other criteria', () => {
+    const ex = structuredClone(DEMO_EX);
+    ex.facts = ex.facts.filter((f) => f.doc_id !== 'D5');
+    ex.facts.push({ doc_id: 'D5', criterion_key: 'active_backlogs', value_text: 'pending', value_number: null, value_bool: null, status: 'unknown', quote: 'verification pending' });
+    expect(run(ex, 0).evidence).toEqual(['D1', 'D5']);
+  });
+  it('a pending record the model called fails is missing evidence, not a disqualifier', () => {
+    const ex = structuredClone(DEMO_EX);
+    ex.facts = ex.facts.filter((f) => f.doc_id !== 'D5');
+    ex.facts.push({ doc_id: 'D5', criterion_key: 'active_backlogs', value_text: 'no certificate', value_number: null, value_bool: null, status: 'fails', quote: 'no backlog certificate has been issued' });
+    const a = run(ex, 0);
+    expect(a.decision).toBe('insufficient_info');
+    expect(a.evidence).toEqual(['D1', 'D5']);
+  });
+  it('a pending threshold notice (gap) is cited; a message claiming the gap is closed is not', () => {
+    const ex = structuredClone(DEMO_EX);
+    ex.facts = ex.facts.filter((f) => f.doc_id !== 'D5');
+    ex.gaps = [{ criterion_key: 'active_backlogs', doc_id: 'D5' }, { criterion_key: 'active_backlogs', doc_id: 'D4' }];
+    const a = run(ex, 0);
+    expect(a.decision).toBe('insufficient_info');
+    expect(a.evidence).toEqual(['D1', 'D5']);
   });
   it('disqualifier wins over a conflict elsewhere', () => {
     const ex = structuredClone(LUMEN_EX);
