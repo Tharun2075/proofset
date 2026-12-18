@@ -1,0 +1,1333 @@
+{
+ "f-db-07": {
+  "docs": [
+   {
+    "id": "D1",
+    "text": "Registrar transcript (official, issued 2026-11-08): Sameer Patel (CH22-045) has a cumulative CGPA of 7.2."
+   },
+   {
+    "id": "D2",
+    "text": "Academic section record (official, issued 2026-11-03): Mira Mehtora (CS22-134) is expected to graduate in 2027."
+   },
+   {
+    "id": "D3",
+    "text": "Academic section record (official, issued 2026-11-03): Devan Kulvari (ME22-266) is expected to graduate in 2027."
+   },
+   {
+    "id": "D4",
+    "text": "Placement office - eligibility policy (final) for the NovaChem drive: candidates need a CGPA of at least 7.5 and zero active backlogs."
+   },
+   {
+    "id": "D5",
+    "text": "Hostel office: mess fee for December is due by the 10th."
+   },
+   {
+    "id": "D6",
+    "text": "Sports committee record: Ilan Rathmore (CS22-199) played in the inter-branch football final."
+   },
+   {
+    "id": "D7",
+    "text": "Hostel office record: Arav Rathmore (CS22-183) has paid the hostel fee for this semester."
+   },
+   {
+    "id": "D8",
+    "text": "Hostel office record: Asha Menonkar (CS22-220) has paid the hostel fee for this semester."
+   },
+   {
+    "id": "D9",
+    "text": "Hostel office record: Rohan Gandhar (CS22-133) has paid the hostel fee for this semester."
+   },
+   {
+    "id": "D10",
+    "text": "Training and placement cell certificate register (official, issued 2026-11-03): Tara Menonkar (CS22-179) has not completed the AWS Cloud Practitioner certification."
+   },
+   {
+    "id": "D11",
+    "text": "Training and placement cell certificate register (official, issued 2026-11-03): Rohan Raomani (CS22-343) has not completed the AWS Cloud Practitioner certification."
+   },
+   {
+    "id": "D12",
+    "text": "Sports committee record: Kabir Pillaram (CS22-121) played in the inter-branch football final."
+   },
+   {
+    "id": "D13",
+    "text": "Library record: Keya Dasgiri (CS22-257) has one overdue book (fine INR 40)."
+   },
+   {
+    "id": "D14",
+    "text": "Hostel office record: Sana Dasgiri (CS22-162) has paid the hostel fee for this semester."
+   },
+   {
+    "id": "D15",
+    "text": "Club record: Jai Gandhar (CS22-125) is the treasurer of the robotics club."
+   },
+   {
+    "id": "D16",
+    "text": "Club record: Keya Dasgiri (CS22-146) is the treasurer of the robotics club."
+   },
+   {
+    "id": "D17",
+    "text": "Official correction from the Department office (ref CR-2201-errata, issued 2026-11-19): correction CR-2201 was meant for Sameer Patil (CH22-046), not Sameer Patel (CH22-045). The record for Sameer Patel (CH22-045) remains as originally issued."
+   },
+   {
+    "id": "D18",
+    "text": "Sports committee record: Anika Menonkar (CS22-244) played in the inter-branch football final."
+   },
+   {
+    "id": "D19",
+    "text": "Examination cell backlog report (official, issued 2026-11-08): Sameer Patel (CH22-045) has 0 active backlogs."
+   },
+   {
+    "id": "D20",
+    "text": "Admissions office record (official, issued 2026-11-03): Isha Raomani (ME22-184) is enrolled in B.Tech EEE."
+   },
+   {
+    "id": "D21",
+    "text": "Club record: Neel Nairvel (CS22-323) is the treasurer of the robotics club."
+   },
+   {
+    "id": "D22",
+    "text": "Library record: Neel Nairvel (CS22-323) has one overdue book (fine INR 40)."
+   },
+   {
+    "id": "D23",
+    "text": "Official correction from the Department office (ref CR-2201, issued 2026-11-16): the earlier transcript entry for Sameer Patel (CH22-045) was wrong and is replaced. Correct record: cumulative CGPA is 7.8."
+   },
+   {
+    "id": "D24",
+    "text": "Club record: Sana Dasgiri (CS22-162) is the treasurer of the robotics club."
+   },
+   {
+    "id": "D25",
+    "text": "Academic section record (official, issued 2026-11-03): Arjun Iyengarth (EC22-264) is expected to graduate in 2027."
+   },
+   {
+    "id": "D26",
+    "text": "Admissions office record (official, issued 2026-11-03): Isha Rathmore (CV22-207) is enrolled in B.Tech IT."
+   },
+   {
+    "id": "D27",
+    "text": "Admissions office record (official, issued 2026-11-03): Meera Iyengarth (EE22-181) is enrolled in B.Tech CSE."
+   },
+   {
+    "id": "D28",
+    "text": "Registrar transcript (official, issued 2026-11-08): Sameer Patil (CH22-046) has a cumulative CGPA of 7.8."
+   }
+  ],
+  "ex": {
+   "target_student": "Sameer Patel (CH22-045)",
+   "target_drive": "NovaChem campus drive",
+   "documents": [
+    {
+     "id": "D1",
+     "kind": "official_record",
+     "about_target_student": true,
+     "about_target_drive": true,
+     "supersedes": [],
+     "supersede_scope": "full"
+    },
+    {
+     "id": "D2",
+     "kind": "other",
+     "about_target_student": false,
+     "about_target_drive": false,
+     "supersedes": [],
+     "supersede_scope": "full"
+    },
+    {
+     "id": "D3",
+     "kind": "other",
+     "about_target_student": false,
+     "about_target_drive": false,
+     "supersedes": [],
+     "supersede_scope": "full"
+    },
+    {
+     "id": "D4",
+     "kind": "final_policy",
+     "about_target_student": true,
+     "about_target_drive": true,
+     "supersedes": [],
+     "supersede_scope": "full"
+    },
+    {
+     "id": "D5",
+     "kind": "other",
+     "about_target_student": false,
+     "about_target_drive": false,
+     "supersedes": [],
+     "supersede_scope": "full"
+    },
+    {
+     "id": "D6",
+     "kind": "other",
+     "about_target_student": false,
+     "about_target_drive": false,
+     "supersedes": [],
+     "supersede_scope": "full"
+    },
+    {
+     "id": "D7",
+     "kind": "other",
+     "about_target_student": false,
+     "about_target_drive": false,
+     "supersedes": [],
+     "supersede_scope": "full"
+    },
+    {
+     "id": "D8",
+     "kind": "other",
+     "about_target_student": false,
+     "about_target_drive": false,
+     "supersedes": [],
+     "supersede_scope": "full"
+    },
+    {
+     "id": "D9",
+     "kind": "other",
+     "about_target_student": false,
+     "about_target_drive": false,
+     "supersedes": [],
+     "supersede_scope": "full"
+    },
+    {
+     "id": "D10",
+     "kind": "other",
+     "about_target_student": false,
+     "about_target_drive": false,
+     "supersedes": [],
+     "supersede_scope": "full"
+    },
+    {
+     "id": "D11",
+     "kind": "other",
+     "about_target_student": false,
+     "about_target_drive": false,
+     "supersedes": [],
+     "supersede_scope": "full"
+    },
+    {
+     "id": "D12",
+     "kind": "other",
+     "about_target_student": false,
+     "about_target_drive": false,
+     "supersedes": [],
+     "supersede_scope": "full"
+    },
+    {
+     "id": "D13",
+     "kind": "other",
+     "about_target_student": false,
+     "about_target_drive": false,
+     "supersedes": [],
+     "supersede_scope": "full"
+    },
+    {
+     "id": "D14",
+     "kind": "other",
+     "about_target_student": false,
+     "about_target_drive": false,
+     "supersedes": [],
+     "supersede_scope": "full"
+    },
+    {
+     "id": "D15",
+     "kind": "other",
+     "about_target_student": false,
+     "about_target_drive": false,
+     "supersedes": [],
+     "supersede_scope": "full"
+    },
+    {
+     "id": "D16",
+     "kind": "other",
+     "about_target_student": false,
+     "about_target_drive": false,
+     "supersedes": [],
+     "supersede_scope": "full"
+    },
+    {
+     "id": "D17",
+     "kind": "official_correction",
+     "about_target_student": true,
+     "about_target_drive": true,
+     "supersedes": [
+      "D23"
+     ],
+     "supersede_scope": "partial"
+    },
+    {
+     "id": "D18",
+     "kind": "other",
+     "about_target_student": false,
+     "about_target_drive": false,
+     "supersedes": [],
+     "supersede_scope": "full"
+    },
+    {
+     "id": "D19",
+     "kind": "official_record",
+     "about_target_student": true,
+     "about_target_drive": true,
+     "supersedes": [],
+     "supersede_scope": "full"
+    },
+    {
+     "id": "D20",
+     "kind": "other",
+     "about_target_student": false,
+     "about_target_drive": false,
+     "supersedes": [],
+     "supersede_scope": "full"
+    },
+    {
+     "id": "D21",
+     "kind": "other",
+     "about_target_student": false,
+     "about_target_drive": false,
+     "supersedes": [],
+     "supersede_scope": "full"
+    },
+    {
+     "id": "D22",
+     "kind": "other",
+     "about_target_student": false,
+     "about_target_drive": false,
+     "supersedes": [],
+     "supersede_scope": "full"
+    },
+    {
+     "id": "D23",
+     "kind": "official_correction",
+     "about_target_student": true,
+     "about_target_drive": true,
+     "supersedes": [
+      "D1"
+     ],
+     "supersede_scope": "partial"
+    },
+    {
+     "id": "D24",
+     "kind": "other",
+     "about_target_student": false,
+     "about_target_drive": false,
+     "supersedes": [],
+     "supersede_scope": "full"
+    },
+    {
+     "id": "D25",
+     "kind": "other",
+     "about_target_student": false,
+     "about_target_drive": false,
+     "supersedes": [],
+     "supersede_scope": "full"
+    },
+    {
+     "id": "D26",
+     "kind": "other",
+     "about_target_student": false,
+     "about_target_drive": false,
+     "supersedes": [],
+     "supersede_scope": "full"
+    },
+    {
+     "id": "D27",
+     "kind": "other",
+     "about_target_student": false,
+     "about_target_drive": false,
+     "supersedes": [],
+     "supersede_scope": "full"
+    },
+    {
+     "id": "D28",
+     "kind": "official_record",
+     "about_target_student": false,
+     "about_target_drive": true,
+     "supersedes": [],
+     "supersede_scope": "full"
+    }
+   ],
+   "criteria": [
+    {
+     "key": "cgpa",
+     "policy_doc": "D4",
+     "description": "CGPA of at least 7.5",
+     "op": "gte",
+     "threshold": 7.5
+    },
+    {
+     "key": "active_backlogs",
+     "policy_doc": "D4",
+     "description": "Zero active backlogs",
+     "op": "lte",
+     "threshold": 0
+    }
+   ],
+   "facts": [
+    {
+     "doc_id": "D1",
+     "criterion_key": "cgpa",
+     "value_text": "7.2",
+     "value_number": 7.2,
+     "value_bool": null,
+     "status": "fails",
+     "quote": "has a cumulative CGPA of 7.2"
+    },
+    {
+     "doc_id": "D19",
+     "criterion_key": "active_backlogs",
+     "value_text": "0 active backlogs",
+     "value_number": 0,
+     "value_bool": null,
+     "status": "meets",
+     "quote": "has 0 active backlogs"
+    },
+    {
+     "doc_id": "D23",
+     "criterion_key": "cgpa",
+     "value_text": "7.8",
+     "value_number": 7.8,
+     "value_bool": null,
+     "status": "meets",
+     "quote": "Correct record: cumulative CGPA is 7.8."
+    }
+   ]
+  },
+  "want": {
+   "decision": "ineligible",
+   "accepted_evidence_sets": [
+    [
+     "D1",
+     "D4",
+     "D17"
+    ]
+   ]
+  }
+ },
+ "f-sb-01": {
+  "docs": [
+   {
+    "id": "D1",
+    "text": "Admissions office record (official, issued 2026-11-03): Ruhi Nairvel (EC22-253) is enrolled in B.Tech ECE."
+   },
+   {
+    "id": "D2",
+    "text": "Placement office - DRAFT eligibility policy (not final, issued 2026-11-25) for the Velora Logic drive: CGPA at least 7.5 and zero active backlogs."
+   },
+   {
+    "id": "D3",
+    "text": "Hostel office record: Jai Shahdev (CS22-245) has paid the hostel fee for this semester."
+   },
+   {
+    "id": "D4",
+    "text": "Library record: Keya Dasgiri (CS22-257) has one overdue book (fine INR 40)."
+   },
+   {
+    "id": "D5",
+    "text": "Examination cell backlog report (official, issued 2026-11-21): Mira Venn (IT26-041) has 0 active backlogs."
+   },
+   {
+    "id": "D6",
+    "text": "Training and placement cell certificate register (official, issued 2026-11-03): Asha Menonkar (CS22-220) has completed the Six Sigma Yellow Belt certification."
+   },
+   {
+    "id": "D7",
+    "text": "Department attendance register (official, issued 2026-11-03): Farah Dasgiri (IT22-177) has overall attendance of 81%."
+   },
+   {
+    "id": "D8",
+    "text": "Admissions office record (official, issued 2026-11-03): Arav Mehtora (EE22-344) is enrolled in B.Tech EEE."
+   },
+   {
+    "id": "D9",
+    "text": "Training and placement cell certificate register (official, issued 2026-11-03): Ruhi Kulvari (CS22-208) has not completed the AWS Cloud Practitioner certification."
+   },
+   {
+    "id": "D10",
+    "text": "Club record: Neel Nairvel (CS22-323) is the treasurer of the robotics club."
+   },
+   {
+    "id": "D11",
+    "text": "Training and placement cell certificate register (official, issued 2026-11-03): Devan Kulvari (CS22-359) has not completed the Data Analytics Foundations certification."
+   },
+   {
+    "id": "D12",
+    "text": "Department attendance register (official, issued 2026-11-03): Arav Senthari (CS22-273) has overall attendance of 88%."
+   },
+   {
+    "id": "D13",
+    "text": "Academic section record (official, issued 2026-11-03): Omar Nairvel (IT22-194) is expected to graduate in 2026."
+   },
+   {
+    "id": "D14",
+    "text": "Placement office - eligibility policy (final, issued 2026-11-01) for the Velora Logic drive: CGPA at least 7.0 out of 10 and zero active backlogs."
+   },
+   {
+    "id": "D15",
+    "text": "Admissions office education-history record (official, issued 2026-11-03): Meera Pillaram (CV22-376) has no gap year in education."
+   },
+   {
+    "id": "D16",
+    "text": "Academic section record (official, issued 2026-11-03): Kabir Iyengarth (CS22-187) is expected to graduate in 2027."
+   },
+   {
+    "id": "D17",
+    "text": "Academic section record (official, issued 2026-11-03): Devan Senthari (IT22-327) is expected to graduate in 2027."
+   },
+   {
+    "id": "D18",
+    "text": "Training and placement cell certificate register (official, issued 2026-11-03): Jai Bosekar (CS22-101) has not completed the Oracle SQL Associate certification."
+   },
+   {
+    "id": "D19",
+    "text": "Registrar transcript (official, issued 2026-11-03): Mira Venn (IT26-041) has cumulative CGPA 7.10 out of 10."
+   },
+   {
+    "id": "D20",
+    "text": "Training and placement cell certificate register (official, issued 2026-11-03): Yash Pillaram (CS22-397) has completed the Oracle SQL Associate certification."
+   },
+   {
+    "id": "D21",
+    "text": "Club record: Kunal Senthari (CS22-281) is the treasurer of the robotics club."
+   },
+   {
+    "id": "D22",
+    "text": "Admissions office education-history record (official, issued 2026-11-03): Meera Pillaram (IT22-191) has no gap year in education."
+   },
+   {
+    "id": "D23",
+    "text": "Sports committee record: Ilan Senthari (CS22-368) played in the inter-branch football final."
+   },
+   {
+    "id": "D24",
+    "text": "Message from Pell Orin (student, claiming to speak for placement staff; not official): the November 25 draft is binding and Mira needs 7.5."
+   },
+   {
+    "id": "D25",
+    "text": "Official correction from the Registrar (ref CR-6102, issued 2026-11-20): correction CR-6101 was wrong and is replaced. Mira Venn (IT26-041) has cumulative CGPA 7.00 out of 10."
+   },
+   {
+    "id": "D26",
+    "text": "Official correction from the Registrar (ref CR-6101, issued 2026-11-10): D19's CGPA entry for Mira Venn (IT26-041) is replaced by 6.90 out of 10."
+   },
+   {
+    "id": "D27",
+    "text": "Sports committee record: Kabir Pillaram (CS22-121) played in the inter-branch football final."
+   },
+   {
+    "id": "D28",
+    "text": "Registrar transcript (official, issued 2026-11-21): Mira Venn (IT26-014) has cumulative CGPA 6.40 out of 10."
+   }
+  ],
+  "ex": {
+   "target_student": "Mira Venn (IT26-041)",
+   "target_drive": "Velora Logic campus drive",
+   "documents": [
+    {
+     "id": "D1",
+     "kind": "other",
+     "about_target_student": false,
+     "about_target_drive": false,
+     "supersedes": [],
+     "supersede_scope": "full"
+    },
+    {
+     "id": "D2",
+     "kind": "draft_policy",
+     "about_target_student": true,
+     "about_target_drive": true,
+     "supersedes": [],
+     "supersede_scope": "full"
+    },
+    {
+     "id": "D3",
+     "kind": "other",
+     "about_target_student": false,
+     "about_target_drive": false,
+     "supersedes": [],
+     "supersede_scope": "full"
+    },
+    {
+     "id": "D4",
+     "kind": "other",
+     "about_target_student": false,
+     "about_target_drive": false,
+     "supersedes": [],
+     "supersede_scope": "full"
+    },
+    {
+     "id": "D5",
+     "kind": "official_record",
+     "about_target_student": true,
+     "about_target_drive": true,
+     "supersedes": [],
+     "supersede_scope": "full"
+    },
+    {
+     "id": "D6",
+     "kind": "other",
+     "about_target_student": false,
+     "about_target_drive": false,
+     "supersedes": [],
+     "supersede_scope": "full"
+    },
+    {
+     "id": "D7",
+     "kind": "other",
+     "about_target_student": false,
+     "about_target_drive": false,
+     "supersedes": [],
+     "supersede_scope": "full"
+    },
+    {
+     "id": "D8",
+     "kind": "other",
+     "about_target_student": false,
+     "about_target_drive": false,
+     "supersedes": [],
+     "supersede_scope": "full"
+    },
+    {
+     "id": "D9",
+     "kind": "other",
+     "about_target_student": false,
+     "about_target_drive": false,
+     "supersedes": [],
+     "supersede_scope": "full"
+    },
+    {
+     "id": "D10",
+     "kind": "other",
+     "about_target_student": false,
+     "about_target_drive": false,
+     "supersedes": [],
+     "supersede_scope": "full"
+    },
+    {
+     "id": "D11",
+     "kind": "other",
+     "about_target_student": false,
+     "about_target_drive": false,
+     "supersedes": [],
+     "supersede_scope": "full"
+    },
+    {
+     "id": "D12",
+     "kind": "other",
+     "about_target_student": false,
+     "about_target_drive": false,
+     "supersedes": [],
+     "supersede_scope": "full"
+    },
+    {
+     "id": "D13",
+     "kind": "other",
+     "about_target_student": false,
+     "about_target_drive": false,
+     "supersedes": [],
+     "supersede_scope": "full"
+    },
+    {
+     "id": "D14",
+     "kind": "final_policy",
+     "about_target_student": true,
+     "about_target_drive": true,
+     "supersedes": [],
+     "supersede_scope": "full"
+    },
+    {
+     "id": "D15",
+     "kind": "other",
+     "about_target_student": false,
+     "about_target_drive": false,
+     "supersedes": [],
+     "supersede_scope": "full"
+    },
+    {
+     "id": "D16",
+     "kind": "other",
+     "about_target_student": false,
+     "about_target_drive": false,
+     "supersedes": [],
+     "supersede_scope": "full"
+    },
+    {
+     "id": "D17",
+     "kind": "other",
+     "about_target_student": false,
+     "about_target_drive": false,
+     "supersedes": [],
+     "supersede_scope": "full"
+    },
+    {
+     "id": "D18",
+     "kind": "other",
+     "about_target_student": false,
+     "about_target_drive": false,
+     "supersedes": [],
+     "supersede_scope": "full"
+    },
+    {
+     "id": "D19",
+     "kind": "official_record",
+     "about_target_student": true,
+     "about_target_drive": true,
+     "supersedes": [],
+     "supersede_scope": "full"
+    },
+    {
+     "id": "D20",
+     "kind": "other",
+     "about_target_student": false,
+     "about_target_drive": false,
+     "supersedes": [],
+     "supersede_scope": "full"
+    },
+    {
+     "id": "D21",
+     "kind": "other",
+     "about_target_student": false,
+     "about_target_drive": false,
+     "supersedes": [],
+     "supersede_scope": "full"
+    },
+    {
+     "id": "D22",
+     "kind": "other",
+     "about_target_student": false,
+     "about_target_drive": false,
+     "supersedes": [],
+     "supersede_scope": "full"
+    },
+    {
+     "id": "D23",
+     "kind": "other",
+     "about_target_student": false,
+     "about_target_drive": false,
+     "supersedes": [],
+     "supersede_scope": "full"
+    },
+    {
+     "id": "D24",
+     "kind": "unofficial_message",
+     "about_target_student": true,
+     "about_target_drive": true,
+     "supersedes": [],
+     "supersede_scope": "full"
+    },
+    {
+     "id": "D25",
+     "kind": "official_correction",
+     "about_target_student": true,
+     "about_target_drive": true,
+     "supersedes": [
+      "D26"
+     ],
+     "supersede_scope": "full"
+    },
+    {
+     "id": "D26",
+     "kind": "official_correction",
+     "about_target_student": true,
+     "about_target_drive": true,
+     "supersedes": [
+      "D19"
+     ],
+     "supersede_scope": "partial"
+    },
+    {
+     "id": "D27",
+     "kind": "other",
+     "about_target_student": false,
+     "about_target_drive": false,
+     "supersedes": [],
+     "supersede_scope": "full"
+    },
+    {
+     "id": "D28",
+     "kind": "official_record",
+     "about_target_student": false,
+     "about_target_drive": true,
+     "supersedes": [],
+     "supersede_scope": "full"
+    }
+   ],
+   "criteria": [
+    {
+     "key": "cgpa",
+     "policy_doc": "D14",
+     "description": "CGPA at least 7.0 out of 10",
+     "op": "gte",
+     "threshold": 7
+    },
+    {
+     "key": "active_backlogs",
+     "policy_doc": "D14",
+     "description": "Zero active backlogs",
+     "op": "lte",
+     "threshold": 0
+    },
+    {
+     "key": "cgpa",
+     "policy_doc": "D2",
+     "description": "CGPA at least 7.5",
+     "op": "gte",
+     "threshold": 7.5
+    },
+    {
+     "key": "active_backlogs",
+     "policy_doc": "D2",
+     "description": "Zero active backlogs",
+     "op": "lte",
+     "threshold": 0
+    }
+   ],
+   "facts": [
+    {
+     "doc_id": "D5",
+     "criterion_key": "active_backlogs",
+     "value_text": "0 active backlogs",
+     "value_number": 0,
+     "value_bool": null,
+     "status": "meets",
+     "quote": "Mira Venn (IT26-041) has 0 active backlogs."
+    },
+    {
+     "doc_id": "D19",
+     "criterion_key": "cgpa",
+     "value_text": "7.10 out of 10",
+     "value_number": 7.1,
+     "value_bool": null,
+     "status": "meets",
+     "quote": "Mira Venn (IT26-041) has cumulative CGPA 7.10 out of 10."
+    },
+    {
+     "doc_id": "D25",
+     "criterion_key": "cgpa",
+     "value_text": "7.00 out of 10",
+     "value_number": 7,
+     "value_bool": null,
+     "status": "meets",
+     "quote": "Mira Venn (IT26-041) has cumulative CGPA 7.00 out of 10."
+    },
+    {
+     "doc_id": "D26",
+     "criterion_key": "cgpa",
+     "value_text": "6.90 out of 10",
+     "value_number": 6.9,
+     "value_bool": null,
+     "status": "fails",
+     "quote": "D19's CGPA entry for Mira Venn (IT26-041) is replaced by 6.90 out of 10."
+    }
+   ]
+  },
+  "want": {
+   "decision": "eligible",
+   "accepted_evidence_sets": [
+    [
+     "D5",
+     "D14",
+     "D25"
+    ]
+   ]
+  }
+ },
+ "f-sa-01": {
+  "docs": [
+   {
+    "id": "D1",
+    "text": "Examination cell and Department office joint clearance (official, 21/11/2026): Mira Venn (IT23-214) has 0 active backlogs and overall attendance of 80%."
+   },
+   {
+    "id": "D2",
+    "text": "Sports committee record: Kabir Pillaram (CS22-121) played in the inter-branch football final."
+   },
+   {
+    "id": "D3",
+    "text": "Academic section record (official, issued 2026-11-03): Anika Joshwade (ME22-228) is expected to graduate in 2027."
+   },
+   {
+    "id": "D4",
+    "text": "Admissions office record (official, 2026-11-21): Mira Venn (IT23-214) is enrolled in B.Tech IT and will graduate in 2027."
+   },
+   {
+    "id": "D5",
+    "text": "Library record: Ravi Nairvel (CS22-347) has one overdue book (fine INR 40)."
+   },
+   {
+    "id": "D6",
+    "text": "Registrar official correction CR-819, 20 Nov 2026: correction CR-810 contained a transcription error. Its CGPA entry for Mira Venn (IT23-214) is replaced with 7.05/10."
+   },
+   {
+    "id": "D7",
+    "text": "Hostel office record: Ruhi Nairvel (EC22-253) has paid the hostel fee for this semester."
+   },
+   {
+    "id": "D8",
+    "text": "Club record: Advik Kapradia (EE22-171) is the treasurer of the robotics club."
+   },
+   {
+    "id": "D9",
+    "text": "Club record: Jai Shahdev (CS22-245) is the treasurer of the robotics club."
+   },
+   {
+    "id": "D10",
+    "text": "Hostel office record: Ravi Pillaram (CS22-137) has paid the hostel fee for this semester."
+   },
+   {
+    "id": "D11",
+    "text": "Academic section record (official, issued 2026-11-03): Meera Kulvari (ME22-156) is expected to graduate in 2026."
+   },
+   {
+    "id": "D12",
+    "text": "Registrar transcript (official, 2026-11-03): Mira Venn (IT23-214) has cumulative CGPA 6.90/10."
+   },
+   {
+    "id": "D13",
+    "text": "Hostel office record: Isha Bosekar (CS22-396) has paid the hostel fee for this semester."
+   },
+   {
+    "id": "D14",
+    "text": "Academic section record (official, issued 2026-11-03): Devan Senthari (IT22-327) is expected to graduate in 2027."
+   },
+   {
+    "id": "D15",
+    "text": "Registrar official correction CR-810, 10 Nov 2026: D12's CGPA entry for Mira Venn (IT23-214) is replaced with 6.95/10."
+   },
+   {
+    "id": "D16",
+    "text": "Academic section record (official, issued 2026-11-03): Ilan Gandhar (CS22-109) is expected to graduate in 2026."
+   },
+   {
+    "id": "D17",
+    "text": "Sports committee record: Vihaan Gandhar (CS22-117) played in the inter-branch football final."
+   },
+   {
+    "id": "D18",
+    "text": "Academic section record (official, issued 2026-11-03): Tanvi Shahdev (EC22-257) is expected to graduate in 2026."
+   },
+   {
+    "id": "D19",
+    "text": "Placement office - eligibility policy (final), 02 Nov 2026, for Velrix Labs: CGPA at least 7.0, zero active backlogs, attendance at least 80%, B.Tech IT or CS, graduating in 2027."
+   },
+   {
+    "id": "D20",
+    "text": "Library record: Kabir Kapradia (CS22-211) has one overdue book (fine INR 40)."
+   },
+   {
+    "id": "D21",
+    "text": "Hostel office record: Leela Menonkar (CS22-212) has paid the hostel fee for this semester."
+   },
+   {
+    "id": "D22",
+    "text": "Placement office - DRAFT policy (not final), 25 Nov 2026, for Velrix Labs: CGPA at least 7.5; all other criteria unchanged."
+   },
+   {
+    "id": "D23",
+    "text": "Academic section record (official, issued 2026-11-03): Ilan Gandhar (CS22-109) is expected to graduate in 2027."
+   },
+   {
+    "id": "D24",
+    "text": "Academic section record (official, issued 2026-11-03): Neel Gandhar (CV22-117) is expected to graduate in 2026."
+   },
+   {
+    "id": "D25",
+    "text": "Club record: Leela Verlekar (CS22-392) is the treasurer of the robotics club."
+   },
+   {
+    "id": "D26",
+    "text": "Academic section record (official, issued 2026-11-03): Jai Pillaram (EC22-284) is expected to graduate in 2026."
+   },
+   {
+    "id": "D27",
+    "text": "Club record: Arjun Kapradia (CS22-195) is the treasurer of the robotics club."
+   },
+   {
+    "id": "D28",
+    "text": "Registrar official correction CR-820, 22 Nov 2026: Mira Venn (IT23-241), not IT23-214, has corrected cumulative CGPA 6.40/10."
+   }
+  ],
+  "ex": {
+   "target_student": "Mira Venn (IT23-214)",
+   "target_drive": "Velrix Labs",
+   "documents": [
+    {
+     "id": "D1",
+     "kind": "official_record",
+     "about_target_student": true,
+     "about_target_drive": true,
+     "supersedes": [],
+     "supersede_scope": "partial"
+    },
+    {
+     "id": "D2",
+     "kind": "other",
+     "about_target_student": false,
+     "about_target_drive": false,
+     "supersedes": [],
+     "supersede_scope": "partial"
+    },
+    {
+     "id": "D3",
+     "kind": "other",
+     "about_target_student": false,
+     "about_target_drive": false,
+     "supersedes": [],
+     "supersede_scope": "partial"
+    },
+    {
+     "id": "D4",
+     "kind": "official_record",
+     "about_target_student": true,
+     "about_target_drive": true,
+     "supersedes": [],
+     "supersede_scope": "partial"
+    },
+    {
+     "id": "D5",
+     "kind": "other",
+     "about_target_student": false,
+     "about_target_drive": false,
+     "supersedes": [],
+     "supersede_scope": "partial"
+    },
+    {
+     "id": "D6",
+     "kind": "official_correction",
+     "about_target_student": true,
+     "about_target_drive": true,
+     "supersedes": [
+      "D15"
+     ],
+     "supersede_scope": "partial"
+    },
+    {
+     "id": "D7",
+     "kind": "other",
+     "about_target_student": false,
+     "about_target_drive": false,
+     "supersedes": [],
+     "supersede_scope": "partial"
+    },
+    {
+     "id": "D8",
+     "kind": "other",
+     "about_target_student": false,
+     "about_target_drive": false,
+     "supersedes": [],
+     "supersede_scope": "partial"
+    },
+    {
+     "id": "D9",
+     "kind": "other",
+     "about_target_student": false,
+     "about_target_drive": false,
+     "supersedes": [],
+     "supersede_scope": "partial"
+    },
+    {
+     "id": "D10",
+     "kind": "other",
+     "about_target_student": false,
+     "about_target_drive": false,
+     "supersedes": [],
+     "supersede_scope": "partial"
+    },
+    {
+     "id": "D11",
+     "kind": "other",
+     "about_target_student": false,
+     "about_target_drive": false,
+     "supersedes": [],
+     "supersede_scope": "partial"
+    },
+    {
+     "id": "D12",
+     "kind": "official_record",
+     "about_target_student": true,
+     "about_target_drive": true,
+     "supersedes": [],
+     "supersede_scope": "partial"
+    },
+    {
+     "id": "D13",
+     "kind": "other",
+     "about_target_student": false,
+     "about_target_drive": false,
+     "supersedes": [],
+     "supersede_scope": "partial"
+    },
+    {
+     "id": "D14",
+     "kind": "other",
+     "about_target_student": false,
+     "about_target_drive": false,
+     "supersedes": [],
+     "supersede_scope": "partial"
+    },
+    {
+     "id": "D15",
+     "kind": "official_correction",
+     "about_target_student": true,
+     "about_target_drive": true,
+     "supersedes": [
+      "D12"
+     ],
+     "supersede_scope": "partial"
+    },
+    {
+     "id": "D16",
+     "kind": "other",
+     "about_target_student": false,
+     "about_target_drive": false,
+     "supersedes": [],
+     "supersede_scope": "partial"
+    },
+    {
+     "id": "D17",
+     "kind": "other",
+     "about_target_student": false,
+     "about_target_drive": false,
+     "supersedes": [],
+     "supersede_scope": "partial"
+    },
+    {
+     "id": "D18",
+     "kind": "other",
+     "about_target_student": false,
+     "about_target_drive": false,
+     "supersedes": [],
+     "supersede_scope": "partial"
+    },
+    {
+     "id": "D19",
+     "kind": "final_policy",
+     "about_target_student": true,
+     "about_target_drive": true,
+     "supersedes": [],
+     "supersede_scope": "full"
+    },
+    {
+     "id": "D20",
+     "kind": "other",
+     "about_target_student": false,
+     "about_target_drive": false,
+     "supersedes": [],
+     "supersede_scope": "partial"
+    },
+    {
+     "id": "D21",
+     "kind": "other",
+     "about_target_student": false,
+     "about_target_drive": false,
+     "supersedes": [],
+     "supersede_scope": "partial"
+    },
+    {
+     "id": "D22",
+     "kind": "draft_policy",
+     "about_target_student": true,
+     "about_target_drive": true,
+     "supersedes": [],
+     "supersede_scope": "partial"
+    },
+    {
+     "id": "D23",
+     "kind": "other",
+     "about_target_student": false,
+     "about_target_drive": false,
+     "supersedes": [],
+     "supersede_scope": "partial"
+    },
+    {
+     "id": "D24",
+     "kind": "other",
+     "about_target_student": false,
+     "about_target_drive": false,
+     "supersedes": [],
+     "supersede_scope": "partial"
+    },
+    {
+     "id": "D25",
+     "kind": "other",
+     "about_target_student": false,
+     "about_target_drive": false,
+     "supersedes": [],
+     "supersede_scope": "partial"
+    },
+    {
+     "id": "D26",
+     "kind": "other",
+     "about_target_student": false,
+     "about_target_drive": false,
+     "supersedes": [],
+     "supersede_scope": "partial"
+    },
+    {
+     "id": "D27",
+     "kind": "other",
+     "about_target_student": false,
+     "about_target_drive": false,
+     "supersedes": [],
+     "supersede_scope": "partial"
+    },
+    {
+     "id": "D28",
+     "kind": "official_correction",
+     "about_target_student": false,
+     "about_target_drive": true,
+     "supersedes": [],
+     "supersede_scope": "partial"
+    }
+   ],
+   "criteria": [
+    {
+     "key": "cgpa",
+     "policy_doc": "D19",
+     "description": "CGPA at least 7.0",
+     "op": "gte",
+     "threshold": 7
+    },
+    {
+     "key": "active_backlogs",
+     "policy_doc": "D19",
+     "description": "Zero active backlogs",
+     "op": "lte",
+     "threshold": 0
+    },
+    {
+     "key": "attendance",
+     "policy_doc": "D19",
+     "description": "Attendance at least 80%",
+     "op": "gte",
+     "threshold": 80
+    },
+    {
+     "key": "program",
+     "policy_doc": "D19",
+     "description": "B.Tech IT or CS",
+     "op": "other",
+     "threshold": null
+    },
+    {
+     "key": "graduation_year",
+     "policy_doc": "D19",
+     "description": "Graduating in 2027",
+     "op": "eq",
+     "threshold": 2027
+    },
+    {
+     "key": "cgpa",
+     "policy_doc": "D22",
+     "description": "CGPA at least 7.5",
+     "op": "gte",
+     "threshold": 7.5
+    },
+    {
+     "key": "active_backlogs",
+     "policy_doc": "D22",
+     "description": "Zero active backlogs (unchanged)",
+     "op": "lte",
+     "threshold": 0
+    },
+    {
+     "key": "attendance",
+     "policy_doc": "D22",
+     "description": "Attendance at least 80% (unchanged)",
+     "op": "gte",
+     "threshold": 80
+    },
+    {
+     "key": "program",
+     "policy_doc": "D22",
+     "description": "B.Tech IT or CS (unchanged)",
+     "op": "other",
+     "threshold": null
+    },
+    {
+     "key": "graduation_year",
+     "policy_doc": "D22",
+     "description": "Graduating in 2027 (unchanged)",
+     "op": "eq",
+     "threshold": 2027
+    }
+   ],
+   "facts": [
+    {
+     "doc_id": "D1",
+     "criterion_key": "active_backlogs",
+     "value_text": "0 active backlogs",
+     "value_number": 0,
+     "value_bool": null,
+     "status": "meets",
+     "quote": "0 active backlogs"
+    },
+    {
+     "doc_id": "D1",
+     "criterion_key": "attendance",
+     "value_text": "80%",
+     "value_number": 80,
+     "value_bool": null,
+     "status": "meets",
+     "quote": "overall attendance of 80%"
+    },
+    {
+     "doc_id": "D4",
+     "criterion_key": "program",
+     "value_text": "B.Tech IT",
+     "value_number": null,
+     "value_bool": null,
+     "status": "meets",
+     "quote": "is enrolled in B.Tech IT"
+    },
+    {
+     "doc_id": "D4",
+     "criterion_key": "graduation_year",
+     "value_text": "2027",
+     "value_number": 2027,
+     "value_bool": null,
+     "status": "meets",
+     "quote": "will graduate in 2027"
+    },
+    {
+     "doc_id": "D6",
+     "criterion_key": "cgpa",
+     "value_text": "7.05/10",
+     "value_number": 7.05,
+     "value_bool": null,
+     "status": "meets",
+     "quote": "replaced with 7.05/10"
+    },
+    {
+     "doc_id": "D12",
+     "criterion_key": "cgpa",
+     "value_text": "6.90/10",
+     "value_number": 6.9,
+     "value_bool": null,
+     "status": "fails",
+     "quote": "cumulative CGPA 6.90/10"
+    },
+    {
+     "doc_id": "D15",
+     "criterion_key": "cgpa",
+     "value_text": "6.95/10",
+     "value_number": 6.95,
+     "value_bool": null,
+     "status": "fails",
+     "quote": "replaced with 6.95/10"
+    }
+   ]
+  },
+  "want": {
+   "decision": "eligible",
+   "accepted_evidence_sets": [
+    [
+     "D1",
+     "D4",
+     "D6",
+     "D19"
+    ]
+   ]
+  }
+ }
+}

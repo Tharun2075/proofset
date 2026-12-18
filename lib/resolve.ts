@@ -9,6 +9,22 @@ export interface Resolved {
   /** facts from documents that may count as proof, status recomputed */
   facts: Fact[];
   ignored: Ignored[];
+  /** record id -> notices that withdrew a correction of it, so its own value stands again (cite with it) */
+  restoredBy: Record<string, string[]>;
+}
+
+/** a fact that actually states a value (not just "remains as issued") */
+const valued = (f: Fact) => f.value_number !== null || f.value_bool !== null || f.status !== 'unknown';
+
+/** A value on a CGPA scale (up to 10) compared with a percentage threshold, or the reverse, proves nothing. */
+const SCALE_WORDS = /cgpa|gpa|percent|%|aggregate|marks/i;
+export function unitMismatch(f: Fact, c: Criterion | undefined): boolean {
+  if (!c || c.threshold === null || f.value_number === null) return false;
+  if (!SCALE_WORDS.test(`${c.key} ${c.description} ${f.value_text} ${f.quote}`)) return false;
+  const t = c.threshold, v = f.value_number;
+  const small = (x: number) => x > 0 && x <= 10;
+  const pct = (x: number) => x > 10 && x <= 100;
+  return (small(t) && pct(v)) || (pct(t) && small(v));
 }
 
 const POLICY_KINDS = new Set(['final_policy', 'draft_policy']);
@@ -95,42 +111,86 @@ export function resolve(ex: Extraction, docs: Doc[]): Resolved {
     if (d.kind === 'unofficial_message') ignore(d.id, 'unofficial message: not proof');
     else if (d.kind === 'other') ignore(d.id, 'not an official record for this question');
     else if (!d.about_target_student) ignore(d.id, 'about a different student');
-    else if (fullySuperseded.has(d.id)) ignore(d.id, `corrected by ${fullySuperseded.get(d.id)}`);
+    else if (fullySuperseded.has(d.id)) {
+      // stays usable when the correction that replaced it was itself withdrawn by a notice with no new value
+      const by = fullySuperseded.get(d.id)!;
+      const withdrawn = meta.get(by)?.kind === 'official_correction' &&
+        [...meta.values()].some((w) => w.supersedes.includes(by) && RECORD_KINDS.has(w.kind) && !ex.facts.some((f) => f.doc_id === w.id && valued(f)));
+      if (!withdrawn) ignore(d.id, `corrected by ${by}`);
+    }
   }
 
-  // correction coverage per criterion, for partial corrections and unlinked ones
+  // supersession chains: who replaces whom (allowed superseders only)
+  const supBy = new Map<string, { id: string; full: boolean }[]>(); // old id -> newer docs
+  for (const d of meta.values()) {
+    if (d.kind === 'unofficial_message' || d.kind === 'other') continue;
+    for (const old of d.supersedes) {
+      if (!ids.has(old) || old === d.id) continue;
+      if (d.kind === 'draft_policy' && meta.get(old)?.kind === 'final_policy') continue;
+      supBy.set(old, [...(supBy.get(old) ?? []), { id: d.id, full: !(d.kind === 'official_correction' && d.supersede_scope === 'partial') }]);
+    }
+  }
+  const states = (id: string, k: string) => ex.facts.some((f) => f.doc_id === id && f.criterion_key === k && valued(f));
+  const noFacts = (id: string) => !ex.facts.some((f) => f.doc_id === id && valued(f));
+  const isCorr = (id: string) => meta.get(id)?.kind === 'official_correction';
+  // a notice that replaces a correction and states no value withdraws it (the record it corrected stands again)
+  const withdrawers = (id: string) => (isCorr(id) ? (supBy.get(id) ?? []).filter((w) => noFacts(w.id)).map((w) => w.id) : []);
+  /** does newer doc z (which supersedes x) take away x's value on k? */
+  const takesAway = (z: { id: string; full: boolean }, x: string, k: string, depth = 0): boolean => {
+    if (depth > 8) return true;
+    const later = supBy.get(z.id) ?? [];
+    if (later.some((w) => states(w.id, k))) return true; // a newer correction re-states k
+    if (withdrawers(z.id).length) return false; // z itself was withdrawn
+    if (later.some((w) => w.full && takesAway(w, z.id, k, depth + 1))) return true;
+    return states(z.id, k) || z.full || (noFacts(z.id) && isCorr(x));
+  };
+  const dead = (x: string, k: string) => (supBy.get(x) ?? []).some((z) => takesAway(z, x, k));
+  const restoredBy: Record<string, string[]> = {};
+  for (const [x, zs] of supBy) {
+    const w = zs.flatMap((z) => withdrawers(z.id));
+    if (w.length && RECORD_KINDS.has(meta.get(x)?.kind ?? '')) restoredBy[x] = [...new Set(w)];
+  }
+
+  // live corrections per criterion (for corrections that do not name their target)
   const correctionKeys = new Map<string, Set<string>>(); // criterion -> correction ids that state it
   for (const f of ex.facts) {
     const m = meta.get(f.doc_id);
-    if (m?.kind === 'official_correction' && m.about_target_student && !ignored.has(f.doc_id)) {
+    if (m?.kind === 'official_correction' && m.about_target_student && !ignored.has(f.doc_id) && !dead(f.doc_id, f.criterion_key)) {
       if (!correctionKeys.has(f.criterion_key)) correctionKeys.set(f.criterion_key, new Set());
       correctionKeys.get(f.criterion_key)!.add(f.doc_id);
     }
   }
 
   const facts: Fact[] = [];
+  const replaced = new Map<string, string>(); // record id -> why its values are gone
   for (const f of ex.facts) {
     const m = meta.get(f.doc_id);
     if (!m || !RECORD_KINDS.has(m.kind) || ignored.has(f.doc_id)) continue;
-    if (!byKey.has(f.criterion_key)) continue;
-    if (m.kind === 'official_record') {
-      // a correction speaking to the same criterion replaces a plain record's value
-      const corr = correctionKeys.get(f.criterion_key);
-      const partial = partlySuperseded.get(f.doc_id);
-      if (corr && corr.size > 0 && (!partial || partial.some((p) => corr.has(p)))) continue;
+    const c = byKey.get(f.criterion_key);
+    if (!c) continue;
+    if (unitMismatch(f, c)) continue; // e.g. a CGPA read against a percentage rule
+    if (dead(f.doc_id, f.criterion_key)) {
+      replaced.set(f.doc_id, `relevant values corrected by ${(supBy.get(f.doc_id) ?? []).map((z) => z.id).join(', ')}`);
+      continue;
     }
-    facts.push({ ...f, status: judgeFact(f, byKey.get(f.criterion_key)) });
+    if (m.kind === 'official_record' && !supBy.has(f.doc_id)) {
+      // an unlinked correction speaking to the same criterion replaces a plain record's value
+      const corr = correctionKeys.get(f.criterion_key);
+      if (corr && corr.size > 0) {
+        replaced.set(f.doc_id, `value replaced by official correction ${[...corr].join(', ')}`);
+        continue;
+      }
+    }
+    facts.push({ ...f, status: judgeFact(f, c) });
   }
 
   // records whose facts all got replaced and that prove nothing now
   const usable = new Set(facts.map((f) => f.doc_id));
   for (const d of meta.values()) {
     if (RECORD_KINDS.has(d.kind) && !ignored.has(d.id) && !usable.has(d.id) && d.about_target_student) {
-      const corr = partlySuperseded.get(d.id);
-      if (corr) ignore(d.id, `relevant values corrected by ${corr.join(', ')}`);
-      else if (ex.facts.some((f) => f.doc_id === d.id && correctionKeys.has(f.criterion_key))) {
-        ignore(d.id, `value replaced by official correction ${[...correctionKeys.get(ex.facts.find((f) => f.doc_id === d.id && correctionKeys.has(f.criterion_key))!.criterion_key)!].join(', ')}`);
-      }
+      const why = replaced.get(d.id);
+      if (why) ignore(d.id, why);
+      else if (withdrawers(d.id).length) ignore(d.id, `withdrawn by ${withdrawers(d.id).join(', ')}`);
     }
   }
 
@@ -140,5 +200,6 @@ export function resolve(ex: Extraction, docs: Doc[]): Resolved {
     criteria: uniqCriteria,
     facts,
     ignored: [...ignored].map(([id, reason]) => ({ id, reason })),
+    restoredBy,
   };
 }

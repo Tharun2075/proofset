@@ -76,7 +76,7 @@ export function decide(r: Resolved, docs: Doc[]): EngineAnswer {
   if (failed.length && !r.policyUnproven) {
     const t = failed[0];
     const proof = t.fails[0];
-    const evidence = uniq([...policy, proof]);
+    const evidence = uniq([...policy, proof, ...(r.restoredBy?.[proof] ?? [])]).slice(0, MAX_IDS);
     return {
       ...base,
       decision: 'ineligible',
@@ -97,7 +97,7 @@ export function decide(r: Resolved, docs: Doc[]): EngineAnswer {
     const rest = traces.map((t) => t.key).filter((k) => !pre?.has(k));
     const cover = minimalCover(rest, covers, order, MAX_IDS - 1);
     if (cover) {
-      const evidence = uniq([...policy, ...cover]);
+      const evidence = uniq([...policy, ...cover, ...cover.flatMap((id) => r.restoredBy?.[id] ?? [])]).slice(0, MAX_IDS);
       return {
         ...base,
         decision: 'eligible',
