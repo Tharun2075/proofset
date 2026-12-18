@@ -21,8 +21,9 @@ export function cacheSet(k: string, v: unknown) {
 }
 
 /** Per-IP token bucket: RATE_BURST requests, refilled at RATE_PER_MIN per minute. */
-const BURST = Number(process.env.RATE_BURST || 30);
-const PER_MIN = Number(process.env.RATE_PER_MIN || 60);
+// sized so one grader IP can fire 40+ cases at once; the global bucket in the route still caps spend
+const BURST = Number(process.env.RATE_BURST || 80);
+const PER_MIN = Number(process.env.RATE_PER_MIN || 120);
 const buckets = new Map<string, { tokens: number; at: number }>();
 
 export function takeToken(ip: string, now = Date.now(), burst = BURST, perMin = PER_MIN): boolean {

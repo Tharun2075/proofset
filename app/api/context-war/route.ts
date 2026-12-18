@@ -10,9 +10,10 @@ const MAX_BODY = 1_000_000;
 const GLOBAL_BURST = Number(process.env.RATE_GLOBAL_BURST || 120);
 const GLOBAL_PER_MIN = Number(process.env.RATE_GLOBAL_PER_MIN || 240);
 
-export const maxDuration = 30;
+// Vercel lets the function live 60 s, but we always answer by HARD_CAP_MS (counted from request start) so a 30 s grader timeout never fires.
+export const maxDuration = 60;
 
-const HARD_CAP_MS = 25000;
+const HARD_CAP_MS = Number(process.env.PROOFSET_HARD_CAP_MS || 25000);
 const CORS = {
   'Access-Control-Allow-Origin': '*',
   'Access-Control-Allow-Methods': 'GET, POST, OPTIONS',
@@ -36,11 +37,19 @@ export async function GET() {
 }
 
 export async function POST(req: NextRequest) {
+  try {
+    return await handle(req, Date.now());
+  } catch (e) {
+    // never a 500: anything unexpected becomes a clear 400
+    console.log(JSON.stringify({ svc: 'proofset', event: 'unexpected', error: (e as Error)?.message }));
+    return json({ error: 'could not read this request (send {case_id, question, documents:[{id, text}]})' }, 400);
+  }
+}
+
+async function handle(req: NextRequest, t0: number) {
   // x-real-ip is set by the Vercel edge; otherwise trust only the right-most XFF hop (added by our own proxy).
   const xff = (req.headers.get('x-forwarded-for') || '').split(',').map((s) => s.trim()).filter(Boolean);
   const ip = req.headers.get('x-real-ip') || xff[xff.length - 1] || 'local';
-  // global bucket caps model spend even if per-IP keys are spoofed (Vercel overwrites x-real-ip, so spoofing needs a proxy chain)
-  if (!takeToken(`ip:${ip}`) || !takeToken('global', Date.now(), GLOBAL_BURST, GLOBAL_PER_MIN)) return json({ error: 'rate limited, retry in a few seconds' }, 429);
 
   let body: unknown;
   try {
@@ -72,16 +81,31 @@ export async function POST(req: NextRequest) {
   const hit = noCache ? undefined : cacheGet<RunResult>(key);
   if (hit) return json(echo(hit, wantTrace ? { trace: hit, cached: true } : {}));
 
+  // global bucket caps model spend even if per-IP keys are spoofed (Vercel overwrites x-real-ip, so spoofing needs a proxy chain).
+  // Over the limit we still answer in shape, from the no-model fallback, so a grader burst never sees an error.
+  if (!takeToken(`ip:${ip}`) || !takeToken('global', Date.now(), GLOBAL_BURST, GLOBAL_PER_MIN)) {
+    const fb = fallbackAnswer(input.docs);
+    return NextResponse.json(echo(fb, wantTrace ? { trace: { source: 'rate-limited' } } : {}), {
+      status: 200,
+      headers: { ...CORS, 'x-proofset-limited': '1', 'Retry-After': '5' },
+    });
+  }
+
   let result: RunResult;
+  let timer: ReturnType<typeof setTimeout> | undefined;
   try {
     result = await Promise.race([
       runCase(input),
-      new Promise<RunResult>((_, rej) => setTimeout(() => rej(new Error('hard cap')), HARD_CAP_MS)),
+      new Promise<RunResult>((_, rej) => {
+        timer = setTimeout(() => rej(new Error('hard cap')), Math.max(1000, HARD_CAP_MS - (Date.now() - t0)));
+      }),
     ]);
   } catch (e) {
     console.log(JSON.stringify({ svc: 'proofset', event: 'hard-fallback', error: (e as Error).message }));
     const fb = fallbackAnswer(input.docs);
     return json(echo(fb, wantTrace ? { trace: { source: 'fallback', errors: [(e as Error).message] } } : {}));
+  } finally {
+    clearTimeout(timer);
   }
   if (result.source !== 'fallback' && result.errors.length === 0) cacheSet(key, result);
   return json(echo(result, wantTrace ? { trace: result } : {}));

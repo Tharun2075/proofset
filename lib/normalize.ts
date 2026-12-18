@@ -8,6 +8,12 @@ const DOC_TEXT_KEYS = ['text', 'content', 'body', 'record', 'value', 'snippet', 
 
 export class InputError extends Error {}
 
+// real records are a few hundred chars; these caps bound model cost and keep the packet inside the context window
+export const MAX_DOCS = 200;
+export const MAX_DOC_CHARS = 8000;
+export const MAX_PACKET_CHARS = 200_000;
+const MAX_QUESTION_CHARS = 4000;
+
 function pick(obj: Record<string, unknown>, keys: string[]): [string, unknown] | null {
   for (const k of keys) if (obj[k] !== undefined && obj[k] !== null) return [k, obj[k]];
   // case-insensitive second pass
@@ -80,10 +86,15 @@ export function normalizeInput(body: unknown): CaseInput {
   const seen = new Set<string>();
   const unique = docs.filter((d) => d.id && !seen.has(d.id) && seen.add(d.id));
   if (unique.length === 0) throw new InputError('no documents found (send documents: [{id, text}, ...])');
+  const kept = unique.slice(0, MAX_DOCS);
+  const perDoc = Math.min(MAX_DOC_CHARS, Math.floor(MAX_PACKET_CHARS / kept.length));
+  for (const d of kept) {
+    if (d.text.length > perDoc) d.text = d.text.slice(0, perDoc) + ' [truncated]';
+  }
   return {
     caseId: caseHit ? str(caseHit[1]) : '',
     caseKey: caseHit ? caseHit[0] : 'case_id',
-    question: qHit ? str(qHit[1]) : '',
-    docs: unique,
+    question: qHit ? str(qHit[1]).slice(0, MAX_QUESTION_CHARS) : '',
+    docs: kept,
   };
 }

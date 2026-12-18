@@ -59,8 +59,8 @@ describe('rate limit', () => {
   it('bucket empties and refills', () => {
     const t = 1_000_000;
     let ok = 0;
-    for (let i = 0; i < 40; i++) if (takeToken('9.9.9.9', t)) ok++;
-    expect(ok).toBe(30);
+    for (let i = 0; i < 100; i++) if (takeToken('9.9.9.9', t)) ok++;
+    expect(ok).toBe(80);
     expect(takeToken('9.9.9.9', t + 60_000)).toBe(true);
   });
 });
