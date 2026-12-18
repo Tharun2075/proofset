@@ -71,7 +71,8 @@ export function decide(r: Resolved, docs: Doc[]): EngineAnswer {
   }
 
   // a proven disqualifier is enough (only when the rule itself is final)
-  const failed = traces.filter((t) => t.state === 'failed');
+  // earliest proof in document order, so the pick does not follow the model's criteria order
+  const failed = traces.filter((t) => t.state === 'failed').sort((a, b) => byOrder(a.fails[0], b.fails[0]) || a.key.localeCompare(b.key));
   if (failed.length && !r.policyUnproven) {
     const t = failed[0];
     const proof = t.fails[0];

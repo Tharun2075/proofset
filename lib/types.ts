@@ -29,7 +29,7 @@ export interface ExtractedDoc {
   about_target_drive: boolean;
   supersedes: string[];
   supersede_scope: 'full' | 'partial';
-  note: string;
+  note?: string;
 }
 
 export type Op = 'gte' | 'lte' | 'gt' | 'lt' | 'eq' | 'true' | 'false' | 'other';

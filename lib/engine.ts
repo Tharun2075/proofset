@@ -6,7 +6,7 @@ import { resolve } from './resolve';
 import type { Answer, CaseInput, EngineAnswer } from './types';
 import { fallbackAnswer, validateAnswer } from './validate';
 
-export const BUDGET_MS = Number(process.env.PROOFSET_BUDGET_MS || 20000);
+export const BUDGET_MS = Number(process.env.PROOFSET_BUDGET_MS || 23000);
 
 export interface RunResult extends Answer {
   source: 'engine' | 'engine+agree' | 'tiebreak:engine' | 'tiebreak:cross' | 'cross' | 'fallback' | 'kill';
@@ -37,7 +37,7 @@ export async function runCase(input: CaseInput): Promise<RunResult> {
   }
 
   // extraction and the independent cross-check run side by side
-  const callMs = Math.min(15000, left() - 4000);
+  const callMs = Math.min(19000, left() - 4000);
   const [ex, cr] = await Promise.allSettled([extract(input, callMs), crossCheck(input, callMs)]);
 
   let engine: EngineAnswer | undefined;

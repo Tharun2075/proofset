@@ -72,6 +72,15 @@ describe('decision + minimal set on the samples', () => {
     expect(a.decision).toBe('ineligible');
     expect(a.evidence).toEqual(['D1', 'D2']);
   });
+  it('the disqualifier pick does not depend on the order of criteria', () => {
+    const ex = structuredClone(LUMEN_EX);
+    ex.facts = ex.facts.map((f) => ({ ...f, value_number: f.criterion_key === 'cgpa' ? 1 : 99, value_bool: false, status: 'fails' as const }));
+    const a = run(ex, 2);
+    const rev = structuredClone(ex);
+    rev.criteria.reverse();
+    expect(a.decision).toBe('ineligible');
+    expect(run(rev, 2).evidence).toEqual(a.evidence);
+  });
   it('only a draft policy -> insufficient_info', () => {
     const ex = structuredClone(DEMO_EX);
     ex.documents[0].kind = 'draft_policy';

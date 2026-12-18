@@ -68,7 +68,8 @@ export async function POST(req: NextRequest) {
   });
 
   const key = requestKey({ q: input.question, d: input.docs, k: process.env.KILL || '' });
-  const hit = cacheGet<RunResult>(key);
+  const noCache = process.env.PROOFSET_NO_CACHE === '1';
+  const hit = noCache ? undefined : cacheGet<RunResult>(key);
   if (hit) return json(echo(hit, wantTrace ? { trace: hit, cached: true } : {}));
 
   let result: RunResult;
