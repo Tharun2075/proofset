@@ -93,6 +93,14 @@ npx tsx scripts/live.ts http://localhost:3000/api/context-war
 
 The key lives only in the server environment (`ANTHROPIC_API_KEY`), never in the repo or the browser.
 
+## Timing, load and uptime
+
+- The route may run up to 60 s (`maxDuration`), but it always answers by 25 s after the request arrives: if the models are still busy, it returns the no-model best guess in the same shape.
+- Extraction and the independent cross-check run in parallel; only a disagreement adds a third (tie-break) call.
+- One IP may fire 80 cases at once (then 120 per minute); a global bucket caps total spend. Over a limit the answer is still HTTP 200 in shape (no-model best guess, header `x-proofset-limited: 1`), never a 429.
+- Odd input never gives a 500: a readable packet gets 200, an unreadable one a 400 with a plain error (`tests/fuzz.test.ts`).
+- Uptime check: `scripts/watch.sh [base-url] [max-ms]` sends one demo case and prints one OK/FAIL line (exit 0/1).
+
 ## Known limits
 
 - The rate limits are kept in memory per server instance. Behind several instances they are approximate. The client IP comes from `x-real-ip`, which Vercel sets; on another host without a trusted proxy it can be spoofed. The global bucket still caps total spend.
