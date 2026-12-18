@@ -61,3 +61,119 @@ These are copied from the round result files (`results.json` written by `eval/sc
 11. **Run noise (kept).** Two DEV runs with the cache off differed on 3 cases (cw-ec-03, cw-ec-07, cw-md-01). Cause: the extraction took about 19 s against a 15 s limit and sometimes ran out of output tokens, so the quick cross-check answered about 90% of cases. Change: shorter extraction fields (no free-text note, word caps on description, value and quote), facts only from official records about the target student, 8000 output tokens, extraction limit min(19 s, budget left - 4 s), and the disqualifier pick ordered by document order instead of the model's criteria order (pinned by a new test). Result: DEV 100.0 / 100.0 with 0 noise cases (full engine answered 99 of 100); SEALED 98.5 / 100.0 (mean 99.25, was 98.82); extra 38 cases 98.0 (was 97.2). Kept.
 12. **Fuzz and burst safety (B6).** Odd inputs were checked against the route itself (`tests/fuzz.test.ts`, 23 cases): field-name variants, docs as an object map or JSON string, 60 docs, non-ASCII, a 840 KB record, missing question or case id, numbers where strings go, duplicate ids, empty docs, non-JSON. Gaps found: an unexpected exception (not an input error) could still escape as a 500; a single huge record went to the model in full (cost and context-window risk); one grader IP firing 40 parallel cases hit the per-IP bucket (30) and got 429s, which score zero. Changes: every unexpected error becomes a clear 400; record text capped at 8000 chars and the packet at 200k chars; per-IP bucket 80 burst / 120 per minute (global spend cap unchanged); over a limit the route answers 200 in shape from the no-model fallback (header `x-proofset-limited: 1`) instead of 429; `maxDuration` 60 with the 25 s answer cap now counted from request start. 60 tests pass.
 13. **Security review of loop 12 (B6).** Over-limit requests still had their body read and parsed, and the new pre-parse keys shared one least-recently-seen store with the global spend bucket, so a flood of distinct keys could evict the global bucket and reset the spend cap. Changes: a coarse per-IP bucket (800 burst / 1200 per minute) runs before the body is read; the global bucket and the pre-parse bucket each live in their own store, so per-IP churn can never evict them. The client IP still comes from `x-real-ip`, which Vercel's edge sets (see Limits); on another host it can be spoofed, and the global bucket remains the spend backstop.
+14. **Judge feedback (B7).** Two review rounds (one strict judge, then a four-model panel) named the same gaps: the UI showed no per-rule proof, a fallback answer looked like a real one, a cached answer showed an old time, an empty box gave raw API text, and the 91 held-out cases could not be rerun from the repo. Changes: a proof trace per rule (record id plus the quoted line, the cited one marked), records set aside struck through with the reason, a banner when the no-model fallback answered, "cached" instead of the old ms, a running label with seconds while in flight, plain messages for an empty box or broken JSON; `eval/` holds the cases and `npm run holdout`. The API shape and the engine are unchanged. SEALED on the preview: 100.0 (41 cases). Kept.
+
+## Build prompts, verbatim (redacted)
+
+Paths are replaced by `<repo>`, `<work>` and `<brand>`; secret and account names by `<secret-name>` and `<account>`. Nothing else is changed. B2 and B4 (the case-generation briefs) are left out on purpose: see the table above.
+
+### B1: first build prompt (prompt 1)
+
+```text
+BUILD: SELL | BUDGET: 150 calls | SEARCHED: n/a - contest build from our own study and live statement | PICKED: Next.js (MIT) on Vercel + @anthropic-ai/sdk (MIT) + zod (MIT) | WHY: contest pick 1B (live/PANEL.md)
+STUDY: <work>/fable/IDEA.md (pick overridden by live statements: Problem 1 Context War, idea 1B, see <work>/live/PANEL.md)
+BRAND: <brand>/BRAND.lock
+RESOURCE: Claude API credits we already hold (Anthropic key in keychain), no other paid service; Vercel free tier
+STYLE: web app (live URL + JSON API)
+READ: <work>/live/STATEMENTS.md (Problem 1 section is the contract, quote it exactly), <work>/live/PANEL.md (risks + mitigations), <work>/SCORE-SHEET.md, <work>/PITFALLS.md, <work>/GUARDRAILS.md
+REUSE: framework -> Next.js (App Router, TypeScript); LLM -> official @anthropic-ai/sdk with tool-use / JSON schema output; schema check -> zod; deploy -> Vercel. List every home-made part with the rejected replacement.
+COST-IF-WRONG: a wrong or invalid response scores 0 on a hidden case (70 of 100 points are automated) vs COST-OF-CHECK: a validator and a test run per change.
+
+GOAL: build "ProofSet", the Problem 1 Context War agent, in git repo <repo> (create it; commit as Tharun2075 <the GitHub noreply email: run `gh api user --jq .id` and use <id>+Tharun2075@users.noreply.github.com>). Do NOT push to GitHub and do NOT deploy; the chair does both.
+
+CONTRACT (from the statement): POST /api/context-war accepts a case ID, a question and documents (about 30 short records: policy, draft policy, official student records, corrections, misleading messages). Returns JSON {case_id, decision: eligible|ineligible|insufficient_info, evidence: [1-5 distinct document IDs that exist in the input]}. Duplicate, unknown or missing IDs, or more than five, make the response worth 0. Score: decision 40; evidence = 120 x matching / (submitted + expected), best match among accepted minimal sets.
+The exact input field names are NOT published. Accept every reasonable shape: case_id|caseId|id; question|query|prompt; documents|docs|records|packet as an array or an object map; per document id|doc_id|document_id|documentId|key plus text|content|body|record|value or any other fields (stringify the rest). Echo case_id back under the same key spelling we received AND as case_id. Also accept GET with a one-line usage note, and CORS for POST.
+
+ENGINE (the edge over a one-call LLM entrant):
+1. Extract: one Claude call over the whole packet (temperature 0, tool-use schema) returning, per document: kind (final_policy|draft_policy|official_record|official_correction|unofficial_message|other), authority, which doc it supersedes, the student it is about, and typed facts (criterion, value, as-of date), each with a short source quote. Many facts per document allowed.
+2. Resolve deterministically in code: final policy beats draft; an official correction beats the record it corrects; unofficial messages never count as proof; same-authority conflicts stay as conflicts.
+3. Decide in code: any proven disqualifier -> ineligible (evidence = governing policy + the one record proving the disqualifier, plus the correction instead of the corrected record when one applies). All criteria proven -> eligible (policy + one record per criterion; one record covering two criteria counts once). Otherwise insufficient_info (policy + the conflicting or partial records). Search for the smallest proving set (set cover over at most 30 docs), max 5.
+4. Cross-check: a second, independent whole-packet Claude call gives decision + evidence; if it disagrees with the engine, run a third tie-break call that sees both answers with their quotes; log the disagreement.
+5. Validator last: always returns valid JSON with 1-5 distinct IDs from the input, even on LLM error or timeout (fallback: policy doc + best-guess record, decision insufficient_info). Total time budget 20 s, hard cap 25 s. Cache by hash of the request.
+Models: pick by measured accuracy and latency on the demo case and our own cases (start with claude-sonnet-5-5 for extraction, claude-haiku-5-5 for the cross-check; check model ids with the claude-api skill). Key: server-side env ANTHROPIC_API_KEY only, locally via `secret-get <secret-name> <account> --env ANTHROPIC_API_KEY -- <cmd>`; never print it, never write it to a file in the repo. Rate limit per IP (simple in-memory token bucket) and a KILL env var that makes the API return the deterministic fallback without calling Claude.
+
+UI: one page at / : paste or load a sample case (the statement's demo case and 3 fictional samples), Run, see decision, the cited records, the superseded/ignored records crossed out with the reason, and a "why these and not more" line. Brand: read <brand>/BRAND.lock and use its tokens verbatim (colours, fonts). Keep it clean; no decoration that slows the page.
+
+TESTS: tests/demo.test.ts must assert the demo case (Nexa: D1 final policy CGPA>=7.0 and zero active backlogs, D2 draft 7.5, D3 Asha CGPA 7.2, D5 no active backlogs) returns eligible with exactly {D1,D3,D5}. Write a scorer script scripts/score.ts implementing the published formula exactly (test it on the statement's three demo numbers: 100, 88, 85). A separate writer is making the held-out case set in <work>/build/cases; do NOT read or write that folder.
+Unit tests for the resolver and minimal-set search without the LLM (fixtures of extracted facts). `npm test` and `npm run build` must pass.
+
+LOG: start <repo>/PROMPTS.md now and keep it as you work: each prompt you (the AI) received or sent that shaped the code, tagged KEPT or REFUSED with one line why, and every test-and-revise loop (failing case -> change -> passes). Also write README.md: top section "Judges: open these in 2 minutes" (placeholders for URL), input/output contract with an example, how it works (5 steps above), "Pre-built: none; built after kickoff 2026-12-18T14:30Z", "Data: all fictional", models used.
+No real personal data anywhere; only fictional names.
+
+DONE when: npm test + npm run build pass, the demo case passes end to end locally with the real key (`npm run dev` + curl), PROMPTS.md and README.md exist, all committed. Write <work>/build/B1-STATUS.md (<= 40 lines: what works, measured latency, open risks) and end with STATUS: DONE|BLOCKED.
+```
+
+### B3: held-out measure, fix, first deploy
+
+```text
+BUILD: SELL | BUDGET: 150 calls | SEARCHED: n/a - continues our own build from round 1 | PICKED: Next.js (MIT) on Vercel + @anthropic-ai/sdk (MIT) | WHY: contest pick 1B (live/PANEL.md), round 2: measure on held-out cases, fix, deploy
+STUDY: <work>/fable/IDEA.md (pick overridden by live statements: Problem 1, see <work>/live/PANEL.md)
+BRAND: <brand>/BRAND.lock
+RESOURCE: Claude API key <secret-name> (workspace cap 180 USD; ORG has only ~65 USD left this month: keep total spend this job under 15 USD, cache everything)
+READ: <work>/build/B1-STATUS.md, <work>/build/B2-STATUS.md, <work>/live/STATEMENTS.md (Problem 1), <repo>/README.md, <repo>/PROMPTS.md
+COST-IF-WRONG: hidden-case points lost (70 of 100) or overfitting to our own cases vs COST-OF-CHECK: one held-out run per change (~5 USD).
+
+1. Key: from now on use `secret-get <secret-name> <account> --env ANTHROPIC_API_KEY -- <cmd>` (never print it).
+2. Split the held-out set: cases whose numeric id suffix is odd = DEV (you may read them and their gold), even = SEALED (run them only through score.py, never open their JSON, never tune on their failures). Run `python3 <work>/build/cases/score.py http://localhost:<port>/api/context-war <dir>` on DEV and SEALED; save both results.json under <work>/build/rounds/r1/.
+3. Fix only GENERAL rule errors seen on DEV (resolver, authority, minimal-set, extraction prompt), each change tied to a statement sentence. Re-run DEV + SEALED after each fix; keep a change only if SEALED does not drop. Log each loop in PROMPTS.md (failing case -> change -> result), commit each.
+4. Deploy: create a PRIVATE GitHub repo Tharun2075/proofset (gh), push main. Vercel: `secret-get <secret-name> <account> --env VERCEL_TOKEN -- npx vercel ...` link a new project "proofset", set ANTHROPIC_API_KEY env from the klymb key (pipe, never argv-print), deploy a PREVIEW, run score.py against the preview URL (SEALED only), then promote to production only if preview score >= local score - 2. Commit author must be Tharun2075 noreply (else Vercel blocks). Record prod URL + deployed commit SHA in README and B3-STATUS.
+5. Smoke test the prod URL in a headless browser (`own-browser start proofset-smoke`, stop after): page loads under 3 s, demo sample runs and shows the decision.
+Write <work>/build/B3-STATUS.md (<= 40 lines: DEV and SEALED scores per round with per-category, prod URL, commit, spend estimate, open risks) and end STATUS: DONE|BLOCKED.
+```
+
+### B5: run noise and flip pairs
+
+```text
+BUILD: SELL | BUDGET: 150 calls | SEARCHED: n/a - continues our own build from round 3 | PICKED: Next.js (MIT) + @anthropic-ai/sdk (MIT); ergo-plan for non-Claude voter trial | WHY: owner T17612: other models where they raise score; B3 left flip_pair 85 and ~3 pt run noise
+STUDY: <work>/fable/IDEA.md (pick: Problem 1, <work>/live/PANEL.md)
+BRAND: <brand>/BRAND.lock
+RESOURCE: Claude API key <secret-name> (org now 1000 USD, ~255 left): keep this job under 25 USD
+READ: <work>/build/B3-STATUS.md, <work>/build/B4-STATUS.md, <repo>/PROMPTS.md, <work>/live/STATEMENTS.md (Problem 1)
+COST-IF-WRONG: losing hidden-case points to noise or a bad fix vs COST-OF-CHECK: ~3 USD per sealed run.
+
+Repo <repo> (prod https://proofset-green.vercel.app, deployed 9ade0a0). Key: secret-get <secret-name> <account> --env ANTHROPIC_API_KEY -- <cmd>.
+1. Baseline: score the 38 extra sealed cases (<work>/build/cases/extra, never open) on local and save to rounds/r4.
+2. Noise: run DEV twice with cache off; list cases whose answer changes between runs. Cut noise in code first (deterministic ordering, explicit extraction fields, decision fully in code, majority of 2 extractions only when they disagree). flip_pair: study only DEV flip_pair failures; fix only general rules tied to a statement sentence.
+3. Other-model trial (offline, not in prod yet): on DEV disagreement cases only, test whether a non-Claude extraction vote (ergo-plan gpt-6.1-sol or kimi-k3.1, cap 4 USD) fixes them. Report the gain; do not put it in the app.
+4. Keep a change only if SEALED (cw even) AND extra do not drop and the mean of 2 sealed runs rises. Log loops in PROMPTS.md, commit each.
+5. If improved: deploy a preview (vercel without --prod; score it via a vercel bypass token or `vercel curl`), then promote with `vercel promote`; keep 9ade0a0 as the named rollback in README. Smoke prod again (own-browser start proofset-smoke2, stop after).
+Write <work>/build/B5-STATUS.md (<= 40 lines: per-round scores DEV/SEALED/extra, noise cases before/after, other-model trial result, prod commit, spend) ending STATUS: DONE|BLOCKED.
+```
+
+### B6: latency, fuzz, burst
+
+```text
+BUILD: SELL | BUDGET: 120 calls | SEARCHED: n/a - continues our own build from round 5 | PICKED: Next.js (MIT) + @anthropic-ai/sdk (MIT) on Vercel | WHY: score sheet row 2 (live robustness); prod checks took 9.7-15.4 s against a 20 s budget, and graders may run cases in parallel
+STUDY: <work>/fable/IDEA.md (pick: Problem 1, <work>/live/PANEL.md)
+BRAND: <brand>/BRAND.lock
+RESOURCE: Claude API key <secret-name> (org ~200 USD left this month): keep this job under 12 USD
+READ: <work>/build/B5-STATUS.md, <work>/SCORE-SHEET.md (rows 1-2, DEFAULT ENTRANT row 2), <work>/live/STATEMENTS.md (Problem 1), <repo>/README.md
+COST-IF-WRONG: timeouts or 500s on hidden cases = 0 for those cases (70 pts at stake) vs COST-OF-CHECK: one load run ~5 USD.
+
+Repo <repo>, prod https://proofset-green.vercel.app = e829fe7, rollback 9ade0a0. Key: secret-get <secret-name> <account> --env ANTHROPIC_API_KEY -- <cmd>; vercel: secret-get <secret-name> <account> --env VERCEL_TOKEN; bypass secret <secret-name>.
+1. Latency: measure p50/p95/max on a PREVIEW with 20 sealed cases (cw even) at concurrency 1, 5 and 10 (cache busted). Find what dominates (extraction length, cross-check serial vs parallel, cold starts, Vercel maxDuration/region). Cut it: run cross-check in parallel with extraction where possible, set maxDuration high enough (60 s if plan allows), keep a safe answer always returned before any likely grader timeout (assume 30 s), check rate limits do not block a grader burst of 10-20 parallel calls from one IP (raise per-IP cap if needed; the global spend cap stays).
+2. Fuzz: odd inputs (field-name variants, docs as object map, empty docs, 60 docs, non-ASCII, huge text, missing question, wrong types) -> always HTTP 200 with a valid shape or a clear 400; no 500. Add tests.
+3. Gate: SEALED + extra on the preview must not drop vs B5 (99.25 mean / 98.0); then `vercel promote`; keep e829fe7 as rollback in README.
+4. Uptime: write scripts/watch.sh (one demo POST, check shape + latency) and say how the chair can schedule it; do not install launchd jobs yourself.
+Log loops in PROMPTS.md, commit each. Write <work>/build/B6-STATUS.md (<= 30 lines: latency table before/after per concurrency, fuzz results, scores, prod commit, spend) ending STATUS: DONE|BLOCKED.
+```
+
+### B7: judge-facing polish (this round)
+
+```text
+BUILD: SELL | BUDGET: 120 calls | SEARCHED: n/a - continues our own build from round 6 | PICKED: Next.js (MIT) + @anthropic-ai/sdk (MIT) on Vercel | WHY: judge points (30): J1 20/30 and non-Claude panel 23.25/30 named the same cuts
+STUDY: <work>/fable/IDEA.md (pick: Problem 1, <work>/live/PANEL.md)
+BRAND: <brand>/BRAND.lock
+RESOURCE: Claude API key <secret-name>: keep this job under 8 USD
+REUSE: UI -> existing Next.js app + next/font; eval -> existing build/cases/score.py (stdlib)
+READ: <work>/build/J1-VERDICT.md, <work>/build/J2/PANEL.md, <work>/build/B6-STATUS.md, <work>/live/STATEMENTS.md (submission rules), <repo>/README.md, <repo>/PROMPTS.md
+COST-IF-WRONG: lose judge points or break the 70 test pts with a UI/API change vs COST-OF-CHECK: one SEALED run + smoke.
+
+Repo <repo>, prod d9a667e. Do NOT make the repo public (owner decision at submit). Do not change the API response shape or the engine decision path.
+1. README top: "Judges: 2 minutes" block first (live URL, curl example, the deployed commit as the full 40-char SHA, one-command eval); who it helps (placement officer facing 30-record packets; a student wrongly dropped by a draft or a rumour), one real-world number with its source link (only if a real source is found; else no number), why Problem 1. Remove "(private)". Fix the button name mismatch; fix stale loop/commit descriptions.
+2. Commit the fictional held-out cases (cw-*.json from <work>/build/cases plus score.py) into the repo under eval/, with `npm run holdout -- <url>` and the last report. Fictional data only; grep for real names/keys first.
+3. PROMPTS.md: add the verbatim build prompts (briefs B1, B3, B5, B6, B7 from <work>/build/briefs, with paths and the key names redacted) and 2-3 real failing-case -> prompt/code change -> pass entries with numbers from the round files under <work>/build/rounds. Retag early loops that were designs pinned by tests. Keep KEPT/REFUSED tags.
+4. UI: show the proof trace (per rule: the record and quoted line that decided it, superseded records struck through with why), a visible banner when the fallback answered, "cached" instead of stale ms, a running label while in flight, a friendly empty-box message. Brand tokens only; run brand-check if it exists.
+5. Tests + build pass; SEALED (cw even) on preview >= 98 overall; promote; smoke prod in headless own-browser (start proofset-smoke3, stop after), screenshot to <work>/build/rounds/smoke-b7.png. Record the new prod SHA and rollback in README.
+Write <work>/build/B7-STATUS.md (<= 30 lines) ending STATUS: DONE|BLOCKED.
+```

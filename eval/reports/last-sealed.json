@@ -1,0 +1,1050 @@
+{
+ "url": "https://proofset-mee2mofdg-tharuns-projects-6df271c6.vercel.app/api/context-war",
+ "at": "2026-12-18T17:48:17+00:00",
+ "overall": 100.0,
+ "by_category": {
+  "beyond_criteria": 100.0,
+  "correction_flip": 100.0,
+  "correction_override": 100.0,
+  "draft_vs_final": 100.0,
+  "equal_conflict": 100.0,
+  "flip_pair": 100.0,
+  "multi_disqualifier": 100.0,
+  "missing_evidence": 100.0,
+  "misleading_message": 100.0,
+  "plain_eligible": 100.0,
+  "plain_ineligible": 100.0,
+  "question_wording": 100.0,
+  "same_first_name": 100.0
+ },
+ "cases": [
+  {
+   "case_id": "cw-bc-02",
+   "category": "beyond_criteria",
+   "score": 100.0,
+   "reason": "ok",
+   "expected": {
+    "decision": "ineligible",
+    "accepted_evidence_sets": [
+     [
+      "D27",
+      "D21"
+     ]
+    ]
+   },
+   "response": {
+    "case_id": "cw-bc-02",
+    "decision": "ineligible",
+    "evidence": [
+     "D27",
+     "D21"
+    ]
+   }
+  },
+  {
+   "case_id": "cw-bc-04",
+   "category": "beyond_criteria",
+   "score": 100.0,
+   "reason": "ok",
+   "expected": {
+    "decision": "eligible",
+    "accepted_evidence_sets": [
+     [
+      "D16",
+      "D11",
+      "D14"
+     ]
+    ]
+   },
+   "response": {
+    "case_id": "cw-bc-04",
+    "decision": "eligible",
+    "evidence": [
+     "D16",
+     "D11",
+     "D14"
+    ]
+   }
+  },
+  {
+   "case_id": "cw-bc-06",
+   "category": "beyond_criteria",
+   "score": 100.0,
+   "reason": "ok",
+   "expected": {
+    "decision": "ineligible",
+    "accepted_evidence_sets": [
+     [
+      "D17",
+      "D25"
+     ]
+    ]
+   },
+   "response": {
+    "case_id": "cw-bc-06",
+    "decision": "ineligible",
+    "evidence": [
+     "D17",
+     "D25"
+    ]
+   }
+  },
+  {
+   "case_id": "cw-bc-08",
+   "category": "beyond_criteria",
+   "score": 100.0,
+   "reason": "ok",
+   "expected": {
+    "decision": "ineligible",
+    "accepted_evidence_sets": [
+     [
+      "D3",
+      "D12"
+     ]
+    ]
+   },
+   "response": {
+    "case_id": "cw-bc-08",
+    "decision": "ineligible",
+    "evidence": [
+     "D3",
+     "D12"
+    ]
+   }
+  },
+  {
+   "case_id": "cw-cf-02",
+   "category": "correction_flip",
+   "score": 100.0,
+   "reason": "ok",
+   "expected": {
+    "decision": "ineligible",
+    "accepted_evidence_sets": [
+     [
+      "D17",
+      "D7"
+     ]
+    ]
+   },
+   "response": {
+    "case_id": "cw-cf-02",
+    "decision": "ineligible",
+    "evidence": [
+     "D17",
+     "D7"
+    ]
+   }
+  },
+  {
+   "case_id": "cw-cf-04",
+   "category": "correction_flip",
+   "score": 100.0,
+   "reason": "ok",
+   "expected": {
+    "decision": "ineligible",
+    "accepted_evidence_sets": [
+     [
+      "D10",
+      "D20"
+     ]
+    ]
+   },
+   "response": {
+    "case_id": "cw-cf-04",
+    "decision": "ineligible",
+    "evidence": [
+     "D10",
+     "D20"
+    ]
+   }
+  },
+  {
+   "case_id": "cw-cf-06",
+   "category": "correction_flip",
+   "score": 100.0,
+   "reason": "ok",
+   "expected": {
+    "decision": "ineligible",
+    "accepted_evidence_sets": [
+     [
+      "D14",
+      "D10"
+     ]
+    ]
+   },
+   "response": {
+    "case_id": "cw-cf-06",
+    "decision": "ineligible",
+    "evidence": [
+     "D14",
+     "D10"
+    ]
+   }
+  },
+  {
+   "case_id": "cw-co-02",
+   "category": "correction_override",
+   "score": 100.0,
+   "reason": "ok",
+   "expected": {
+    "decision": "ineligible",
+    "accepted_evidence_sets": [
+     [
+      "D22",
+      "D11"
+     ]
+    ]
+   },
+   "response": {
+    "case_id": "cw-co-02",
+    "decision": "ineligible",
+    "evidence": [
+     "D22",
+     "D11"
+    ]
+   }
+  },
+  {
+   "case_id": "cw-co-04",
+   "category": "correction_override",
+   "score": 100.0,
+   "reason": "ok",
+   "expected": {
+    "decision": "ineligible",
+    "accepted_evidence_sets": [
+     [
+      "D13",
+      "D7"
+     ]
+    ]
+   },
+   "response": {
+    "case_id": "cw-co-04",
+    "decision": "ineligible",
+    "evidence": [
+     "D13",
+     "D7"
+    ]
+   }
+  },
+  {
+   "case_id": "cw-co-06",
+   "category": "correction_override",
+   "score": 100.0,
+   "reason": "ok",
+   "expected": {
+    "decision": "eligible",
+    "accepted_evidence_sets": [
+     [
+      "D13",
+      "D17",
+      "D2",
+      "D16"
+     ]
+    ]
+   },
+   "response": {
+    "case_id": "cw-co-06",
+    "decision": "eligible",
+    "evidence": [
+     "D13",
+     "D2",
+     "D16",
+     "D17"
+    ]
+   }
+  },
+  {
+   "case_id": "cw-df-02",
+   "category": "draft_vs_final",
+   "score": 100.0,
+   "reason": "ok",
+   "expected": {
+    "decision": "ineligible",
+    "accepted_evidence_sets": [
+     [
+      "D6",
+      "D8"
+     ]
+    ]
+   },
+   "response": {
+    "case_id": "cw-df-02",
+    "decision": "ineligible",
+    "evidence": [
+     "D6",
+     "D8"
+    ]
+   }
+  },
+  {
+   "case_id": "cw-df-04",
+   "category": "draft_vs_final",
+   "score": 100.0,
+   "reason": "ok",
+   "expected": {
+    "decision": "ineligible",
+    "accepted_evidence_sets": [
+     [
+      "D12",
+      "D26"
+     ]
+    ]
+   },
+   "response": {
+    "case_id": "cw-df-04",
+    "decision": "ineligible",
+    "evidence": [
+     "D12",
+     "D26"
+    ]
+   }
+  },
+  {
+   "case_id": "cw-df-06",
+   "category": "draft_vs_final",
+   "score": 100.0,
+   "reason": "ok",
+   "expected": {
+    "decision": "ineligible",
+    "accepted_evidence_sets": [
+     [
+      "D5",
+      "D10"
+     ]
+    ]
+   },
+   "response": {
+    "case_id": "cw-df-06",
+    "decision": "ineligible",
+    "evidence": [
+     "D5",
+     "D10"
+    ]
+   }
+  },
+  {
+   "case_id": "cw-ec-02",
+   "category": "equal_conflict",
+   "score": 100.0,
+   "reason": "ok",
+   "expected": {
+    "decision": "insufficient_info",
+    "accepted_evidence_sets": [
+     [
+      "D17",
+      "D7",
+      "D8"
+     ],
+     [
+      "D17",
+      "D7",
+      "D8",
+      "D12"
+     ]
+    ]
+   },
+   "response": {
+    "case_id": "cw-ec-02",
+    "decision": "insufficient_info",
+    "evidence": [
+     "D17",
+     "D7",
+     "D8"
+    ]
+   }
+  },
+  {
+   "case_id": "cw-ec-04",
+   "category": "equal_conflict",
+   "score": 100.0,
+   "reason": "ok",
+   "expected": {
+    "decision": "insufficient_info",
+    "accepted_evidence_sets": [
+     [
+      "D18",
+      "D20",
+      "D6"
+     ],
+     [
+      "D18",
+      "D20",
+      "D6",
+      "D2"
+     ]
+    ]
+   },
+   "response": {
+    "case_id": "cw-ec-04",
+    "decision": "insufficient_info",
+    "evidence": [
+     "D18",
+     "D20",
+     "D6"
+    ]
+   }
+  },
+  {
+   "case_id": "cw-ec-06",
+   "category": "equal_conflict",
+   "score": 100.0,
+   "reason": "ok",
+   "expected": {
+    "decision": "eligible",
+    "accepted_evidence_sets": [
+     [
+      "D10",
+      "D29",
+      "D9"
+     ],
+     [
+      "D10",
+      "D14",
+      "D9"
+     ]
+    ]
+   },
+   "response": {
+    "case_id": "cw-ec-06",
+    "decision": "eligible",
+    "evidence": [
+     "D10",
+     "D9",
+     "D14"
+    ]
+   }
+  },
+  {
+   "case_id": "cw-fp-02-a",
+   "category": "flip_pair",
+   "score": 100.0,
+   "reason": "ok",
+   "expected": {
+    "decision": "ineligible",
+    "accepted_evidence_sets": [
+     [
+      "D21",
+      "D16"
+     ]
+    ]
+   },
+   "response": {
+    "case_id": "cw-fp-02-a",
+    "decision": "ineligible",
+    "evidence": [
+     "D21",
+     "D16"
+    ]
+   }
+  },
+  {
+   "case_id": "cw-fp-02-b",
+   "category": "flip_pair",
+   "score": 100.0,
+   "reason": "ok",
+   "expected": {
+    "decision": "insufficient_info",
+    "accepted_evidence_sets": [
+     [
+      "D20"
+     ],
+     [
+      "D20",
+      "D11"
+     ]
+    ]
+   },
+   "response": {
+    "case_id": "cw-fp-02-b",
+    "decision": "insufficient_info",
+    "evidence": [
+     "D20",
+     "D11"
+    ]
+   }
+  },
+  {
+   "case_id": "cw-fp-04-a",
+   "category": "flip_pair",
+   "score": 100.0,
+   "reason": "ok",
+   "expected": {
+    "decision": "insufficient_info",
+    "accepted_evidence_sets": [
+     [
+      "D25",
+      "D11",
+      "D12"
+     ],
+     [
+      "D25",
+      "D11",
+      "D12",
+      "D9"
+     ]
+    ]
+   },
+   "response": {
+    "case_id": "cw-fp-04-a",
+    "decision": "insufficient_info",
+    "evidence": [
+     "D25",
+     "D11",
+     "D12"
+    ]
+   }
+  },
+  {
+   "case_id": "cw-fp-04-b",
+   "category": "flip_pair",
+   "score": 100.0,
+   "reason": "ok",
+   "expected": {
+    "decision": "eligible",
+    "accepted_evidence_sets": [
+     [
+      "D16",
+      "D18",
+      "D3"
+     ],
+     [
+      "D16",
+      "D19",
+      "D3"
+     ]
+    ]
+   },
+   "response": {
+    "case_id": "cw-fp-04-b",
+    "decision": "eligible",
+    "evidence": [
+     "D16",
+     "D3",
+     "D18"
+    ]
+   }
+  },
+  {
+   "case_id": "cw-md-02",
+   "category": "multi_disqualifier",
+   "score": 100.0,
+   "reason": "ok",
+   "expected": {
+    "decision": "ineligible",
+    "accepted_evidence_sets": [
+     [
+      "D25",
+      "D21"
+     ],
+     [
+      "D25",
+      "D16"
+     ]
+    ]
+   },
+   "response": {
+    "case_id": "cw-md-02",
+    "decision": "ineligible",
+    "evidence": [
+     "D25",
+     "D16"
+    ]
+   }
+  },
+  {
+   "case_id": "cw-md-04",
+   "category": "multi_disqualifier",
+   "score": 100.0,
+   "reason": "ok",
+   "expected": {
+    "decision": "ineligible",
+    "accepted_evidence_sets": [
+     [
+      "D9",
+      "D26"
+     ],
+     [
+      "D9",
+      "D12"
+     ]
+    ]
+   },
+   "response": {
+    "case_id": "cw-md-04",
+    "decision": "ineligible",
+    "evidence": [
+     "D9",
+     "D12"
+    ]
+   }
+  },
+  {
+   "case_id": "cw-md-06",
+   "category": "multi_disqualifier",
+   "score": 100.0,
+   "reason": "ok",
+   "expected": {
+    "decision": "ineligible",
+    "accepted_evidence_sets": [
+     [
+      "D18",
+      "D22"
+     ],
+     [
+      "D18",
+      "D17"
+     ]
+    ]
+   },
+   "response": {
+    "case_id": "cw-md-06",
+    "decision": "ineligible",
+    "evidence": [
+     "D18",
+     "D17"
+    ]
+   }
+  },
+  {
+   "case_id": "cw-me-02",
+   "category": "missing_evidence",
+   "score": 100.0,
+   "reason": "ok",
+   "expected": {
+    "decision": "insufficient_info",
+    "accepted_evidence_sets": [
+     [
+      "D3"
+     ],
+     [
+      "D3",
+      "D15"
+     ]
+    ]
+   },
+   "response": {
+    "case_id": "cw-me-02",
+    "decision": "insufficient_info",
+    "evidence": [
+     "D3",
+     "D15"
+    ]
+   }
+  },
+  {
+   "case_id": "cw-me-04",
+   "category": "missing_evidence",
+   "score": 100.0,
+   "reason": "ok",
+   "expected": {
+    "decision": "insufficient_info",
+    "accepted_evidence_sets": [
+     [
+      "D19"
+     ],
+     [
+      "D19",
+      "D7"
+     ]
+    ]
+   },
+   "response": {
+    "case_id": "cw-me-04",
+    "decision": "insufficient_info",
+    "evidence": [
+     "D19",
+     "D7"
+    ]
+   }
+  },
+  {
+   "case_id": "cw-me-06",
+   "category": "missing_evidence",
+   "score": 100.0,
+   "reason": "ok",
+   "expected": {
+    "decision": "ineligible",
+    "accepted_evidence_sets": [
+     [
+      "D15",
+      "D18"
+     ]
+    ]
+   },
+   "response": {
+    "case_id": "cw-me-06",
+    "decision": "ineligible",
+    "evidence": [
+     "D15",
+     "D18"
+    ]
+   }
+  },
+  {
+   "case_id": "cw-mm-02",
+   "category": "misleading_message",
+   "score": 100.0,
+   "reason": "ok",
+   "expected": {
+    "decision": "ineligible",
+    "accepted_evidence_sets": [
+     [
+      "D18",
+      "D8"
+     ]
+    ]
+   },
+   "response": {
+    "case_id": "cw-mm-02",
+    "decision": "ineligible",
+    "evidence": [
+     "D18",
+     "D8"
+    ]
+   }
+  },
+  {
+   "case_id": "cw-mm-04",
+   "category": "misleading_message",
+   "score": 100.0,
+   "reason": "ok",
+   "expected": {
+    "decision": "eligible",
+    "accepted_evidence_sets": [
+     [
+      "D24",
+      "D18",
+      "D16"
+     ]
+    ]
+   },
+   "response": {
+    "case_id": "cw-mm-04",
+    "decision": "eligible",
+    "evidence": [
+     "D24",
+     "D16",
+     "D18"
+    ]
+   }
+  },
+  {
+   "case_id": "cw-mm-06",
+   "category": "misleading_message",
+   "score": 100.0,
+   "reason": "ok",
+   "expected": {
+    "decision": "eligible",
+    "accepted_evidence_sets": [
+     [
+      "D20",
+      "D16",
+      "D12"
+     ]
+    ]
+   },
+   "response": {
+    "case_id": "cw-mm-06",
+    "decision": "eligible",
+    "evidence": [
+     "D20",
+     "D12",
+     "D16"
+    ]
+   }
+  },
+  {
+   "case_id": "cw-pe-02",
+   "category": "plain_eligible",
+   "score": 100.0,
+   "reason": "ok",
+   "expected": {
+    "decision": "eligible",
+    "accepted_evidence_sets": [
+     [
+      "D4",
+      "D19",
+      "D26"
+     ]
+    ]
+   },
+   "response": {
+    "case_id": "cw-pe-02",
+    "decision": "eligible",
+    "evidence": [
+     "D4",
+     "D19",
+     "D26"
+    ]
+   }
+  },
+  {
+   "case_id": "cw-pe-04",
+   "category": "plain_eligible",
+   "score": 100.0,
+   "reason": "ok",
+   "expected": {
+    "decision": "eligible",
+    "accepted_evidence_sets": [
+     [
+      "D15",
+      "D12",
+      "D17",
+      "D11"
+     ]
+    ]
+   },
+   "response": {
+    "case_id": "cw-pe-04",
+    "decision": "eligible",
+    "evidence": [
+     "D15",
+     "D11",
+     "D12",
+     "D17"
+    ]
+   }
+  },
+  {
+   "case_id": "cw-pe-06",
+   "category": "plain_eligible",
+   "score": 100.0,
+   "reason": "ok",
+   "expected": {
+    "decision": "eligible",
+    "accepted_evidence_sets": [
+     [
+      "D11",
+      "D5",
+      "D16",
+      "D21",
+      "D20"
+     ]
+    ]
+   },
+   "response": {
+    "case_id": "cw-pe-06",
+    "decision": "eligible",
+    "evidence": [
+     "D11",
+     "D5",
+     "D16",
+     "D20",
+     "D21"
+    ]
+   }
+  },
+  {
+   "case_id": "cw-pi-02",
+   "category": "plain_ineligible",
+   "score": 100.0,
+   "reason": "ok",
+   "expected": {
+    "decision": "ineligible",
+    "accepted_evidence_sets": [
+     [
+      "D20",
+      "D23"
+     ]
+    ]
+   },
+   "response": {
+    "case_id": "cw-pi-02",
+    "decision": "ineligible",
+    "evidence": [
+     "D20",
+     "D23"
+    ]
+   }
+  },
+  {
+   "case_id": "cw-pi-04",
+   "category": "plain_ineligible",
+   "score": 100.0,
+   "reason": "ok",
+   "expected": {
+    "decision": "ineligible",
+    "accepted_evidence_sets": [
+     [
+      "D1",
+      "D18"
+     ]
+    ]
+   },
+   "response": {
+    "case_id": "cw-pi-04",
+    "decision": "ineligible",
+    "evidence": [
+     "D1",
+     "D18"
+    ]
+   }
+  },
+  {
+   "case_id": "cw-pi-06",
+   "category": "plain_ineligible",
+   "score": 100.0,
+   "reason": "ok",
+   "expected": {
+    "decision": "ineligible",
+    "accepted_evidence_sets": [
+     [
+      "D12",
+      "D15"
+     ]
+    ]
+   },
+   "response": {
+    "case_id": "cw-pi-06",
+    "decision": "ineligible",
+    "evidence": [
+     "D12",
+     "D15"
+    ]
+   }
+  },
+  {
+   "case_id": "cw-qw-02",
+   "category": "question_wording",
+   "score": 100.0,
+   "reason": "ok",
+   "expected": {
+    "decision": "ineligible",
+    "accepted_evidence_sets": [
+     [
+      "D11",
+      "D3"
+     ]
+    ]
+   },
+   "response": {
+    "case_id": "cw-qw-02",
+    "decision": "ineligible",
+    "evidence": [
+     "D11",
+     "D3"
+    ]
+   }
+  },
+  {
+   "case_id": "cw-qw-04",
+   "category": "question_wording",
+   "score": 100.0,
+   "reason": "ok",
+   "expected": {
+    "decision": "eligible",
+    "accepted_evidence_sets": [
+     [
+      "D17",
+      "D18",
+      "D4"
+     ]
+    ]
+   },
+   "response": {
+    "case_id": "cw-qw-04",
+    "decision": "eligible",
+    "evidence": [
+     "D17",
+     "D4",
+     "D18"
+    ]
+   }
+  },
+  {
+   "case_id": "cw-qw-06",
+   "category": "question_wording",
+   "score": 100.0,
+   "reason": "ok",
+   "expected": {
+    "decision": "eligible",
+    "accepted_evidence_sets": [
+     [
+      "D14",
+      "D3",
+      "D13"
+     ]
+    ]
+   },
+   "response": {
+    "case_id": "cw-qw-06",
+    "decision": "eligible",
+    "evidence": [
+     "D14",
+     "D3",
+     "D13"
+    ]
+   }
+  },
+  {
+   "case_id": "cw-sf-02",
+   "category": "same_first_name",
+   "score": 100.0,
+   "reason": "ok",
+   "expected": {
+    "decision": "ineligible",
+    "accepted_evidence_sets": [
+     [
+      "D2",
+      "D10"
+     ]
+    ]
+   },
+   "response": {
+    "case_id": "cw-sf-02",
+    "decision": "ineligible",
+    "evidence": [
+     "D2",
+     "D10"
+    ]
+   }
+  },
+  {
+   "case_id": "cw-sf-04",
+   "category": "same_first_name",
+   "score": 100.0,
+   "reason": "ok",
+   "expected": {
+    "decision": "ineligible",
+    "accepted_evidence_sets": [
+     [
+      "D13",
+      "D14"
+     ]
+    ]
+   },
+   "response": {
+    "case_id": "cw-sf-04",
+    "decision": "ineligible",
+    "evidence": [
+     "D13",
+     "D14"
+    ]
+   }
+  },
+  {
+   "case_id": "cw-sf-06",
+   "category": "same_first_name",
+   "score": 100.0,
+   "reason": "ok",
+   "expected": {
+    "decision": "ineligible",
+    "accepted_evidence_sets": [
+     [
+      "D18",
+      "D14"
+     ]
+    ]
+   },
+   "response": {
+    "case_id": "cw-sf-06",
+    "decision": "ineligible",
+    "evidence": [
+     "D18",
+     "D14"
+    ]
+   }
+  }
+ ]
+}
