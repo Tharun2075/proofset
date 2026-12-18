@@ -6,10 +6,11 @@ Built for Problem 1, Context War.
 
 ## Judges: open these in 2 minutes
 
-- Live page: `<DEPLOY_URL>/` (click **Demo: Nexa / Asha**, then **Run**)
-- API usage note: `<DEPLOY_URL>/api/context-war` (GET)
-- Demo by curl: see the example below, pointed at `<DEPLOY_URL>/api/context-war`
-- Source: `<REPO_URL>`
+- Live page: `https://proofset-green.vercel.app/` (click **Demo: Nexa / Asha**, then **Run**)
+- API usage note: `https://proofset-green.vercel.app/api/context-war` (GET)
+- Demo by curl: see the example below, pointed at `https://proofset-green.vercel.app/api/context-war`
+- Source: `https://github.com/Tharun2075/proofset (private)`
+- Deployed: Vercel production from commit `9ade0a0` (engine code identical to `beb7c63`), 2026-12-18
 
 ## Contract
 
