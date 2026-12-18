@@ -24,19 +24,23 @@ export function cacheSet(k: string, v: unknown) {
 // sized so one grader IP can fire 40+ cases at once; the global bucket in the route still caps spend
 const BURST = Number(process.env.RATE_BURST || 80);
 const PER_MIN = Number(process.env.RATE_PER_MIN || 120);
-const buckets = new Map<string, { tokens: number; at: number }>();
+type Buckets = Map<string, { tokens: number; at: number }>;
+const buckets: Buckets = new Map();
+/** Separate stores so churn on per-IP keys can never evict the global spend bucket. */
+export const globalStore: Buckets = new Map();
+export const rawStore: Buckets = new Map();
 
-export function takeToken(ip: string, now = Date.now(), burst = BURST, perMin = PER_MIN): boolean {
-  const b = buckets.get(ip) ?? { tokens: burst, at: now };
+export function takeToken(ip: string, now = Date.now(), burst = BURST, perMin = PER_MIN, store: Buckets = buckets): boolean {
+  const b = store.get(ip) ?? { tokens: burst, at: now };
   b.tokens = Math.min(burst, b.tokens + ((now - b.at) / 60000) * perMin);
   b.at = now;
-  buckets.delete(ip); // re-insert below so Map order = least recently seen first
-  while (buckets.size >= 10000) buckets.delete(buckets.keys().next().value as string);
+  store.delete(ip); // re-insert below so Map order = least recently seen first
+  while (store.size >= 10000) store.delete(store.keys().next().value as string);
   if (b.tokens < 1) {
-    buckets.set(ip, b);
+    store.set(ip, b);
     return false;
   }
   b.tokens -= 1;
-  buckets.set(ip, b);
+  store.set(ip, b);
   return true;
 }

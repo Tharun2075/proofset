@@ -1,6 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { runCase, type RunResult } from '@/lib/engine';
-import { cacheGet, cacheSet, requestKey, takeToken } from '@/lib/guard';
+import { cacheGet, cacheSet, globalStore, rawStore, requestKey, takeToken } from '@/lib/guard';
 import { InputError, normalizeInput } from '@/lib/normalize';
 import { fallbackAnswer } from '@/lib/validate';
 
@@ -51,7 +51,7 @@ async function handle(req: NextRequest, t0: number) {
   const xff = (req.headers.get('x-forwarded-for') || '').split(',').map((s) => s.trim()).filter(Boolean);
   const ip = req.headers.get('x-real-ip') || xff[xff.length - 1] || 'local';
   // coarse pre-parse bucket (10x the model bucket) so a flood cannot make us parse 1 MB bodies for free
-  if (!takeToken(`raw:${ip}`, Date.now(), 800, 1200)) return json({ error: 'rate limited, retry in a few seconds' }, 429);
+  if (!takeToken(ip, Date.now(), 800, 1200, rawStore)) return json({ error: 'rate limited, retry in a few seconds' }, 429);
 
   let body: unknown;
   try {
@@ -85,7 +85,7 @@ async function handle(req: NextRequest, t0: number) {
 
   // global bucket caps model spend even if per-IP keys are spoofed (Vercel overwrites x-real-ip, so spoofing needs a proxy chain).
   // Over the limit we still answer in shape, from the no-model fallback, so a grader burst never sees an error.
-  if (!takeToken(`ip:${ip}`) || !takeToken('global', Date.now(), GLOBAL_BURST, GLOBAL_PER_MIN)) {
+  if (!takeToken(`ip:${ip}`) || !takeToken('global', Date.now(), GLOBAL_BURST, GLOBAL_PER_MIN, globalStore)) {
     const fb = fallbackAnswer(input.docs);
     return NextResponse.json(echo(fb, wantTrace ? { trace: { source: 'rate-limited' } } : {}), {
       status: 200,
