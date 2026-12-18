@@ -1,0 +1,44 @@
+/* Tokens copied verbatim from BRAND.lock (light + dark). */
+:root {
+  --bg: #FBF8F2; --surface: #FFFFFF; --ink: #161616; --muted: #5C5852; --line: #D9D3C7;
+  --accent: #CC3DAF; --tint: #F8E4F3; --highlight: #008FCC;
+  --success: #1E7F4C; --warn: #B8730A; --error: #C0392B;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #161616; --surface: #222120; --ink: #F3EFE6; --muted: #A9A39A; --line: #3A3835;
+    --accent: #CC3DAF; --tint: #3A1F34; --highlight: #008FCC;
+    --success: #3FAE6F; --warn: #D99A1B; --error: #D9483B;
+  }
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; background: var(--bg); color: var(--ink); }
+body { font-family: var(--font-body), 'IBM Plex Sans', system-ui, sans-serif; font-size: 16px; line-height: 1.55; }
+h1, h2, h3 { font-family: var(--font-display), 'Bricolage Grotesque', system-ui, sans-serif; line-height: 1.15; margin: 0; }
+code, textarea, .mono { font-family: var(--font-mono), 'IBM Plex Mono', ui-monospace, monospace; }
+main { max-width: 980px; margin: 0 auto; padding: 48px 24px 80px; }
+.lede { color: var(--muted); max-width: 62ch; margin: 12px 0 32px; }
+.mark { color: var(--accent); }
+.card { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 20px; }
+.row { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+button { font: inherit; border-radius: 999px; padding: 8px 16px; cursor: pointer; border: 1px solid var(--line); background: var(--surface); color: var(--ink); }
+button:hover { border-color: var(--accent); }
+button:focus-visible, textarea:focus-visible { outline: 2px solid var(--highlight); outline-offset: 2px; }
+button.primary { background: var(--accent); border-color: var(--accent); color: #FFFFFF; font-weight: 600; }
+button:disabled { opacity: .6; cursor: progress; }
+textarea { width: 100%; min-height: 260px; resize: vertical; font-size: 13px; padding: 12px; border-radius: 8px; border: 1px solid var(--line); background: var(--bg); color: var(--ink); margin: 12px 0; }
+.label { font-size: 12px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+.decision { font-size: 40px; margin: 6px 0 4px; }
+.decision.eligible { color: var(--success); }
+.decision.ineligible { color: var(--error); }
+.decision.insufficient_info { color: var(--warn); }
+.result { margin-top: 24px; display: grid; gap: 16px; }
+.doc { border-top: 1px solid var(--line); padding: 12px 0; display: grid; grid-template-columns: 56px 1fr; gap: 12px; }
+.doc:first-of-type { border-top: 0; }
+.id { font-weight: 600; color: var(--accent); }
+.cited .id { background: var(--tint); border-radius: 6px; padding: 2px 6px; height: fit-content; text-align: center; }
+.dropped .text { text-decoration: line-through; color: var(--muted); }
+.reason { font-size: 14px; color: var(--muted); }
+.why { background: var(--tint); border-radius: 8px; padding: 12px 14px; }
+.err { color: var(--error); }
+small { color: var(--muted); }

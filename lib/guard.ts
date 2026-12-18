@@ -29,7 +29,8 @@ export function takeToken(ip: string, now = Date.now()): boolean {
   const b = buckets.get(ip) ?? { tokens: BURST, at: now };
   b.tokens = Math.min(BURST, b.tokens + ((now - b.at) / 60000) * PER_MIN);
   b.at = now;
-  if (buckets.size > 10000) buckets.clear();
+  buckets.delete(ip); // re-insert below so Map order = least recently seen first
+  while (buckets.size >= 10000) buckets.delete(buckets.keys().next().value as string);
   if (b.tokens < 1) {
     buckets.set(ip, b);
     return false;

@@ -6,6 +6,8 @@ import { fallbackAnswer } from '@/lib/validate';
 
 export const runtime = 'nodejs';
 export const dynamic = 'force-dynamic';
+const MAX_BODY = 1_000_000;
+
 export const maxDuration = 30;
 
 const HARD_CAP_MS = 25000;
@@ -32,12 +34,16 @@ export async function GET() {
 }
 
 export async function POST(req: NextRequest) {
-  const ip = (req.headers.get('x-forwarded-for') || '').split(',')[0].trim() || req.headers.get('x-real-ip') || 'local';
+  // x-real-ip is set by the Vercel edge; otherwise trust only the right-most XFF hop (added by our own proxy).
+  const xff = (req.headers.get('x-forwarded-for') || '').split(',').map((s) => s.trim()).filter(Boolean);
+  const ip = req.headers.get('x-real-ip') || xff[xff.length - 1] || 'local';
   if (!takeToken(ip)) return json({ error: 'rate limited, retry in a few seconds' }, 429);
 
   let body: unknown;
   try {
-    body = await req.json();
+    const raw = await req.text();
+    if (raw.length > MAX_BODY) return json({ error: `body over ${MAX_BODY} bytes` }, 413);
+    body = JSON.parse(raw);
   } catch {
     return json({ error: 'body must be JSON' }, 400);
   }
