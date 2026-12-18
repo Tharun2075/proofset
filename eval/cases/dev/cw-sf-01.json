@@ -1,0 +1,110 @@
+{
+ "case_id": "cw-sf-01",
+ "question": "Under the current Cobaltix policy, may Vihaan Raomani (CS22-327) register for the drive?",
+ "documents": [
+  {
+   "id": "D1",
+   "text": "Registrar transcript (official, issued 2026-11-03): Leela Bosekar (EC22-151) has a cumulative CGPA of 8.8."
+  },
+  {
+   "id": "D2",
+   "text": "Cultural fest volunteers must report to the student activity centre at 5 PM."
+  },
+  {
+   "id": "D3",
+   "text": "Examination cell backlog report (official, issued 2026-11-03): Ravi Pillaram (EC22-276) has 0 active backlogs."
+  },
+  {
+   "id": "D4",
+   "text": "Examination cell backlog report (official, issued 2026-11-03): Vihaan Kulvari (EC22-471) has 2 active backlogs."
+  },
+  {
+   "id": "D5",
+   "text": "Placement office - Eligibility policy (final) for the Mirelle Health drive: candidates need zero active backlogs and overall attendance of at least 75%."
+  },
+  {
+   "id": "D6",
+   "text": "Library notice: books borrowed before 1 November must be returned this week."
+  },
+  {
+   "id": "D7",
+   "text": "Examination cell backlog report (official, issued 2026-11-03): Tanvi Bosekar (CS22-353) has 0 active backlogs."
+  },
+  {
+   "id": "D8",
+   "text": "Sports committee record: Vihaan Raomani (CS22-327) played in the inter-branch football final."
+  },
+  {
+   "id": "D9",
+   "text": "Registrar transcript (official, issued 2026-11-03): Farah Gandhar (IT22-143) has a cumulative CGPA of 6.0."
+  },
+  {
+   "id": "D10",
+   "text": "Placement office - eligibility policy for the Cobaltix drive: candidates need a CGPA of at least 7.0 and zero active backlogs."
+  },
+  {
+   "id": "D11",
+   "text": "Club record: Vihaan Raomani (CS22-327) is the treasurer of the robotics club."
+  },
+  {
+   "id": "D12",
+   "text": "Examination cell backlog report (official, issued 2026-11-03): Neel Dasgiri (ME22-266) has 0 active backlogs."
+  },
+  {
+   "id": "D13",
+   "text": "Examination cell backlog report (official, issued 2026-11-03): Arjun Kulvari (ME22-357) has 0 active backlogs."
+  },
+  {
+   "id": "D14",
+   "text": "Registrar transcript (official, issued 2026-11-03): Ravi Verlekar (CV22-263) has a cumulative CGPA of 8.9."
+  },
+  {
+   "id": "D15",
+   "text": "Registrar transcript (official, issued 2026-11-03): Ruhi Iyengarth (EE22-394) has a cumulative CGPA of 6.5."
+  },
+  {
+   "id": "D16",
+   "text": "Placement office - DRAFT eligibility policy (not final) for the Halvex Finance drive: candidates need overall attendance of at least 80% and a CGPA of at least 7.0."
+  },
+  {
+   "id": "D17",
+   "text": "Placement portal log: Vihaan Raomani (CS22-327) updated the resume on 2026-11-12."
+  },
+  {
+   "id": "D18",
+   "text": "Registrar transcript (official, issued 2026-11-03): Vihaan Raomani (CS22-327) has a cumulative CGPA of 7.3."
+  },
+  {
+   "id": "D19",
+   "text": "Examination cell backlog report (official, issued 2026-11-03): Vihaan Raomani (CS22-327) has 0 active backlogs."
+  },
+  {
+   "id": "D20",
+   "text": "Registrar transcript (official, issued 2026-11-03): Vihaan Kulvari (EC22-471) has a cumulative CGPA of 6.1."
+  },
+  {
+   "id": "D21",
+   "text": "Placement office notice: the aptitude test for Mirelle Health will be online; the link is shared on the portal."
+  },
+  {
+   "id": "D22",
+   "text": "Placement office notice: carry two printed copies of your resume to every interview."
+  },
+  {
+   "id": "D23",
+   "text": "Examination cell backlog report (official, issued 2026-11-03): Devan Pillaram (ME22-165) has 1 active backlog."
+  }
+ ],
+ "expected": {
+  "decision": "eligible",
+  "accepted_evidence_sets": [
+   [
+    "D10",
+    "D18",
+    "D19"
+   ]
+  ]
+ },
+ "category": "same_first_name",
+ "note": "namesake fails, target passes | gold keys: P+cgpa+backlogs | map: P=D10, cgpa=D18, backlogs=D19, SF_cgpa=D20, SF_backlogs=D4"
+}

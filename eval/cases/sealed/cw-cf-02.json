@@ -1,0 +1,113 @@
+{
+ "case_id": "cw-cf-02",
+ "question": "Can Tanvi Mehtora (CS22-158) sit for the Brightpath Software placement drive?",
+ "documents": [
+  {
+   "id": "D1",
+   "text": "Placement office - Eligibility policy (final) for the Sylvar Games drive: candidates need graduation in 2026 and zero active backlogs."
+  },
+  {
+   "id": "D2",
+   "text": "Examination cell backlog report (official, issued 2026-11-03): Mira Dasgiri (ME22-171) has 0 active backlogs."
+  },
+  {
+   "id": "D3",
+   "text": "Examination cell backlog report (official, issued 2026-11-03): Asha Joshwade (EE22-263) has 1 active backlog."
+  },
+  {
+   "id": "D4",
+   "text": "Placement portal log: Tanvi Mehtora (CS22-158) registered interest in the Veltra Analytics drive."
+  },
+  {
+   "id": "D5",
+   "text": "Registrar transcript (official, issued 2026-11-03): Tanvi Mehtora (CS22-158) has a cumulative CGPA of 7.3."
+  },
+  {
+   "id": "D6",
+   "text": "Examination cell backlog report (official, issued 2026-11-03): Rohan Bosekar (CV22-323) has 0 active backlogs."
+  },
+  {
+   "id": "D7",
+   "text": "Official correction from the Registrar's office (ref CR-6489, issued 2026-11-20): the earlier CGPA entry for Tanvi Mehtora (CS22-158) was wrong and is replaced. Correct record: Tanvi Mehtora (CS22-158) has a cumulative CGPA of 6.9."
+  },
+  {
+   "id": "D8",
+   "text": "Placement office - DRAFT eligibility policy (not final) for the Quillon Tech drive: candidates need a CGPA of at least 7.5 and no more than 1 active backlogs."
+  },
+  {
+   "id": "D9",
+   "text": "Examination cell backlog report (official, issued 2026-11-03): Anika Verlekar (ME22-395) has 1 active backlog."
+  },
+  {
+   "id": "D10",
+   "text": "Examination cell backlog report (official, issued 2026-11-03): Yash Senthari (CS22-173) has 1 active backlog."
+  },
+  {
+   "id": "D11",
+   "text": "Placement office notice: dress code for Sylvar Games interviews is formal."
+  },
+  {
+   "id": "D12",
+   "text": "Placement office notice: the pre-placement talk for Cobaltix is in Seminar Hall B at 3 PM on Friday."
+  },
+  {
+   "id": "D13",
+   "text": "Examination cell backlog report (official, issued 2026-11-03): Isha Senthari (IT22-116) has 1 active backlog."
+  },
+  {
+   "id": "D14",
+   "text": "Exam cell notice: supplementary exam forms close on 25 November."
+  },
+  {
+   "id": "D15",
+   "text": "Examination cell backlog report (official, issued 2026-11-03): Tanvi Mehtora (CS22-158) has 0 active backlogs."
+  },
+  {
+   "id": "D16",
+   "text": "Sports committee: inter-branch cricket trials are on Saturday morning."
+  },
+  {
+   "id": "D17",
+   "text": "Placement office - eligibility policy for the Brightpath Software drive: candidates need a CGPA of at least 7.0 and zero active backlogs."
+  },
+  {
+   "id": "D18",
+   "text": "Registrar transcript (official, issued 2026-11-03): Farah Rathmore (EE22-359) has a cumulative CGPA of 6.6."
+  },
+  {
+   "id": "D19",
+   "text": "Examination cell backlog report (official, issued 2026-11-03): Advik Shahdev (CV22-202) has 1 active backlog."
+  },
+  {
+   "id": "D20",
+   "text": "Examination cell backlog report (official, issued 2026-11-03): Ilan Verlekar (EC22-325) has 2 active backlogs."
+  },
+  {
+   "id": "D21",
+   "text": "Cultural fest volunteers must report to the student activity centre at 5 PM."
+  },
+  {
+   "id": "D22",
+   "text": "Registrar transcript (official, issued 2026-11-03): Asha Senthari (CS22-267) has a cumulative CGPA of 6.1."
+  },
+  {
+   "id": "D23",
+   "text": "Placement office FAQ: students placed in a dream company may not sit for further drives."
+  },
+  {
+   "id": "D24",
+   "text": "Placement office notice: dress code for Mirelle Health interviews is formal."
+  }
+ ],
+ "expected": {
+  "decision": "ineligible",
+  "accepted_evidence_sets": [
+   [
+    "D17",
+    "D7"
+   ]
+  ]
+ },
+ "category": "correction_flip",
+ "note": "original 7.3 passes; correction 6.9 fails | gold keys: P+cgpa_corr | map: P=D17, cgpa=D5, cgpa_corr=D7, backlogs=D15"
+}

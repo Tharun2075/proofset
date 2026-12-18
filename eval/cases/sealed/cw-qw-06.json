@@ -1,0 +1,126 @@
+{
+ "case_id": "cw-qw-06",
+ "question": "Eligibility for Nexa Systems? Student: Asha Dasgiri (CS22-130). Reply with the decision and proof.",
+ "documents": [
+  {
+   "id": "D1",
+   "text": "Registrar transcript (official, issued 2026-11-03): Kunal Bosekar (CV22-245) has a cumulative CGPA of 7.0."
+  },
+  {
+   "id": "D2",
+   "text": "Sports committee: inter-branch cricket trials are on Saturday morning."
+  },
+  {
+   "id": "D3",
+   "text": "Registrar transcript (official, issued 2026-11-03): Asha Dasgiri (CS22-130) has a cumulative CGPA of 7.0."
+  },
+  {
+   "id": "D4",
+   "text": "Placement office notice: carry two printed copies of your resume to every interview."
+  },
+  {
+   "id": "D5",
+   "text": "Examination cell backlog report (official, issued 2026-11-03): Tanvi Nairvel (EE22-248) has 0 active backlogs."
+  },
+  {
+   "id": "D6",
+   "text": "Registrar transcript (official, issued 2026-11-03): Jai Raomani (IT22-191) has a cumulative CGPA of 5.8."
+  },
+  {
+   "id": "D7",
+   "text": "Examination cell backlog report (official, issued 2026-11-03): Zara Verlekar (CS22-304) has 0 active backlogs."
+  },
+  {
+   "id": "D8",
+   "text": "WhatsApp group message from a classmate: 'Does anyone have the Fernway Logistics test pattern?'"
+  },
+  {
+   "id": "D9",
+   "text": "Placement portal log: Asha Dasgiri (CS22-130) registered interest in the Mirelle Health drive."
+  },
+  {
+   "id": "D10",
+   "text": "Library notice: books borrowed before 1 November must be returned this week."
+  },
+  {
+   "id": "D11",
+   "text": "Club record: Asha Dasgiri (CS22-130) is the treasurer of the robotics club."
+  },
+  {
+   "id": "D12",
+   "text": "Registrar transcript (official, issued 2026-11-03): Zara Joshwade (EE22-114) has a cumulative CGPA of 6.6."
+  },
+  {
+   "id": "D13",
+   "text": "Examination cell backlog report (official, issued 2026-11-03): Asha Dasgiri (CS22-130) has 0 active backlogs."
+  },
+  {
+   "id": "D14",
+   "text": "Placement office - eligibility policy for the Nexa Systems drive: candidates need a CGPA of at least 7.0 and zero active backlogs."
+  },
+  {
+   "id": "D15",
+   "text": "Examination cell backlog report (official, issued 2026-11-03): Devan Verlekar (EC22-384) has 1 active backlog."
+  },
+  {
+   "id": "D16",
+   "text": "Hostel office: mess fee for December is due by the 10th."
+  },
+  {
+   "id": "D17",
+   "text": "Registrar transcript (official, issued 2026-11-03): Meera Gandhar (ME22-107) has a cumulative CGPA of 9.2."
+  },
+  {
+   "id": "D18",
+   "text": "Placement office - DRAFT eligibility policy (not final) for the Pravon Energy drive: candidates need graduation in 2026 and overall attendance of at least 70%."
+  },
+  {
+   "id": "D19",
+   "text": "Placement office - DRAFT eligibility policy (not final) for the Orbit Labs drive: candidates need graduation in 2026 and zero active backlogs."
+  },
+  {
+   "id": "D20",
+   "text": "Placement portal log: Asha Dasgiri (CS22-130) registered interest in the Pravon Energy drive."
+  },
+  {
+   "id": "D21",
+   "text": "Registrar transcript (official, issued 2026-11-03): Zara Pillaram (CV22-154) has a cumulative CGPA of 7.7."
+  },
+  {
+   "id": "D22",
+   "text": "Registrar transcript (official, issued 2026-11-03): Yash Iyengarth (EE22-211) has a cumulative CGPA of 8.3."
+  },
+  {
+   "id": "D23",
+   "text": "Placement office notice: dress code for Sylvar Games interviews is formal."
+  },
+  {
+   "id": "D24",
+   "text": "Examination cell backlog report (official, issued 2026-11-03): Sana Pillaram (EC22-345) has 0 active backlogs."
+  },
+  {
+   "id": "D25",
+   "text": "Placement office - DRAFT eligibility policy (not final) for the Kestrel Soft drive: candidates need a CGPA of at least 6.5 and overall attendance of at least 80%."
+  },
+  {
+   "id": "D26",
+   "text": "Hostel office record: Asha Dasgiri (CS22-130) has paid the hostel fee for this semester."
+  },
+  {
+   "id": "D27",
+   "text": "Sports committee record: Asha Dasgiri (CS22-130) played in the inter-branch football final."
+  }
+ ],
+ "expected": {
+  "decision": "eligible",
+  "accepted_evidence_sets": [
+   [
+    "D14",
+    "D3",
+    "D13"
+   ]
+  ]
+ },
+ "category": "question_wording",
+ "note": "terse form | gold keys: P+cgpa+backlogs | map: P=D14, cgpa=D3, backlogs=D13"
+}

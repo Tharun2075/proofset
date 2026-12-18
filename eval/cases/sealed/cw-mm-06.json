@@ -1,0 +1,122 @@
+{
+ "case_id": "cw-mm-06",
+ "question": "Has Sahil Senthari (CS22-265) cleared the Nexa Systems eligibility criteria?",
+ "documents": [
+  {
+   "id": "D1",
+   "text": "Department attendance register (official, issued 2026-11-03): Asha Bosekar (CV22-313) has overall attendance of 91%."
+  },
+  {
+   "id": "D2",
+   "text": "Registrar transcript (official, issued 2026-11-03): Tara Raomani (CV22-208) has a cumulative CGPA of 7.9."
+  },
+  {
+   "id": "D3",
+   "text": "Department attendance register (official, issued 2026-11-03): Nila Mehtora (CV22-194) has overall attendance of 77%."
+  },
+  {
+   "id": "D4",
+   "text": "Examination cell backlog report (official, issued 2026-11-03): Neel Iyengarth (EC22-333) has 0 active backlogs."
+  },
+  {
+   "id": "D5",
+   "text": "Sports committee: inter-branch cricket trials are on Saturday morning."
+  },
+  {
+   "id": "D6",
+   "text": "Registrar transcript (official, issued 2026-11-03): Leela Bosekar (CV22-144) has a cumulative CGPA of 9.2."
+  },
+  {
+   "id": "D7",
+   "text": "Library record: Sahil Senthari (CS22-265) has one overdue book (fine INR 40)."
+  },
+  {
+   "id": "D8",
+   "text": "Forwarded message on the class group: 'Attendance rule for Nexa Systems is now 90%, the office will reject everyone below that.'"
+  },
+  {
+   "id": "D9",
+   "text": "Placement office - Eligibility policy (final) for the Fernway Logistics drive: candidates need overall attendance of at least 80% and a CGPA of at least 6.0."
+  },
+  {
+   "id": "D10",
+   "text": "Examination cell backlog report (official, issued 2026-11-03): Anika Rathmore (ME22-351) has 0 active backlogs."
+  },
+  {
+   "id": "D11",
+   "text": "WhatsApp group message from a classmate: 'Does anyone have the Pravon Energy test pattern?'"
+  },
+  {
+   "id": "D12",
+   "text": "Department attendance register (official, issued 2026-11-03): Sahil Senthari (CS22-265) has overall attendance of 81%."
+  },
+  {
+   "id": "D13",
+   "text": "Registrar transcript (official, issued 2026-11-03): Isha Senthari (EC22-291) has a cumulative CGPA of 7.7."
+  },
+  {
+   "id": "D14",
+   "text": "Placement office - DRAFT eligibility policy (not final) for the Zenkit Cloud drive: candidates need zero active backlogs and a CGPA of at least 6.5."
+  },
+  {
+   "id": "D15",
+   "text": "Exam cell notice: supplementary exam forms close on 25 November."
+  },
+  {
+   "id": "D16",
+   "text": "Registrar transcript (official, issued 2026-11-03): Sahil Senthari (CS22-265) has a cumulative CGPA of 6.8."
+  },
+  {
+   "id": "D17",
+   "text": "Registrar transcript (official, issued 2026-11-03): Ruhi Nairvel (IT22-154) has a cumulative CGPA of 6.6."
+  },
+  {
+   "id": "D18",
+   "text": "Placement office - DRAFT eligibility policy (not final) for the Zenkit Cloud drive: candidates need no more than 1 active backlogs and overall attendance of at least 75%."
+  },
+  {
+   "id": "D19",
+   "text": "WhatsApp group message from a classmate: 'Does anyone have the Cobaltix test pattern?'"
+  },
+  {
+   "id": "D20",
+   "text": "Placement office - eligibility policy for the Nexa Systems drive: candidates need a CGPA of at least 6.5 and overall attendance of at least 75%."
+  },
+  {
+   "id": "D21",
+   "text": "Registrar transcript (official, issued 2026-11-03): Omar Mehtora (ME22-364) has a cumulative CGPA of 7.7."
+  },
+  {
+   "id": "D22",
+   "text": "Examination cell backlog report (official, issued 2026-11-03): Tanvi Nairvel (CS22-341) has 1 active backlog."
+  },
+  {
+   "id": "D23",
+   "text": "Placement office FAQ: students placed in a dream company may not sit for further drives."
+  },
+  {
+   "id": "D24",
+   "text": "Examination cell backlog report (official, issued 2026-11-03): Arav Pillaram (CV22-132) has 0 active backlogs."
+  },
+  {
+   "id": "D25",
+   "text": "Department attendance register (official, issued 2026-11-03): Ruhi Verlekar (ME22-175) has overall attendance of 65%."
+  },
+  {
+   "id": "D26",
+   "text": "Placement office notice: dress code for Mirelle Health interviews is formal."
+  }
+ ],
+ "expected": {
+  "decision": "eligible",
+  "accepted_evidence_sets": [
+   [
+    "D20",
+    "D16",
+    "D12"
+   ]
+  ]
+ },
+ "category": "misleading_message",
+ "note": "forwarded 90% attendance rumour ignored | gold keys: P+cgpa+attendance | map: P=D20, cgpa=D16, attendance=D12, MSG0=D8"
+}

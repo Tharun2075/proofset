@@ -1,0 +1,129 @@
+{
+ "case_id": "cw-pi-01",
+ "question": "A student, Devan Raomani (CS22-359), asks if they can take the Tarsel Robotics test. Decide.",
+ "documents": [
+  {
+   "id": "D1",
+   "text": "Placement office - eligibility policy for the Tarsel Robotics drive: candidates need a CGPA of at least 7.0 and zero active backlogs."
+  },
+  {
+   "id": "D2",
+   "text": "Placement office - Eligibility policy (final) for the Quillon Tech drive: candidates need a CGPA of at least 7.0 and zero active backlogs."
+  },
+  {
+   "id": "D3",
+   "text": "Club record: Devan Raomani (CS22-359) is the treasurer of the robotics club."
+  },
+  {
+   "id": "D4",
+   "text": "Examination cell backlog report (official, issued 2026-11-03): Vihaan Kulvari (CS22-125) has 2 active backlogs."
+  },
+  {
+   "id": "D5",
+   "text": "Placement portal log: Devan Raomani (CS22-359) registered interest in the Orbit Labs drive."
+  },
+  {
+   "id": "D6",
+   "text": "Examination cell backlog report (official, issued 2026-11-03): Sahil Kapradia (EE22-220) has 2 active backlogs."
+  },
+  {
+   "id": "D7",
+   "text": "Registrar transcript (official, issued 2026-11-03): Anika Iyengarth (CV22-376) has a cumulative CGPA of 7.9."
+  },
+  {
+   "id": "D8",
+   "text": "Cultural fest volunteers must report to the student activity centre at 5 PM."
+  },
+  {
+   "id": "D9",
+   "text": "Placement office notice: Orbit Labs has postponed its drive by one week."
+  },
+  {
+   "id": "D10",
+   "text": "Placement office notice: the aptitude test for Quillon Tech will be online; the link is shared on the portal."
+  },
+  {
+   "id": "D11",
+   "text": "Registrar transcript (official, issued 2026-11-03): Nila Joshwade (EC22-358) has a cumulative CGPA of 7.8."
+  },
+  {
+   "id": "D12",
+   "text": "Placement office - Eligibility policy (final) for the Fernway Logistics drive: candidates need no more than 1 active backlogs and graduation in 2026."
+  },
+  {
+   "id": "D13",
+   "text": "Examination cell backlog report (official, issued 2026-11-03): Priya Menonkar (CV22-186) has 1 active backlog."
+  },
+  {
+   "id": "D14",
+   "text": "Library notice: books borrowed before 1 November must be returned this week."
+  },
+  {
+   "id": "D15",
+   "text": "Examination cell backlog report (official, issued 2026-11-03): Priya Joshwade (EE22-111) has 2 active backlogs."
+  },
+  {
+   "id": "D16",
+   "text": "Placement office notice: the aptitude test for Cobaltix will be online; the link is shared on the portal."
+  },
+  {
+   "id": "D17",
+   "text": "Examination cell backlog report (official, issued 2026-11-03): Ravi Gandhar (CS22-125) has 1 active backlog."
+  },
+  {
+   "id": "D18",
+   "text": "Placement office notice: Brightpath Software has postponed its drive by one week."
+  },
+  {
+   "id": "D19",
+   "text": "Placement office notice: dress code for Pravon Energy interviews is formal."
+  },
+  {
+   "id": "D20",
+   "text": "Registrar transcript (official, issued 2026-11-03): Omar Mehtora (CV22-289) has a cumulative CGPA of 9.3."
+  },
+  {
+   "id": "D21",
+   "text": "Examination cell backlog report (official, issued 2026-11-03): Nila Rathmore (CS22-185) has 2 active backlogs."
+  },
+  {
+   "id": "D22",
+   "text": "Exam cell notice: supplementary exam forms close on 25 November."
+  },
+  {
+   "id": "D23",
+   "text": "Placement office notice: the aptitude test for Fernway Logistics will be online; the link is shared on the portal."
+  },
+  {
+   "id": "D24",
+   "text": "Registrar transcript (official, issued 2026-11-03): Ruhi Rathmore (CV22-365) has a cumulative CGPA of 5.5."
+  },
+  {
+   "id": "D25",
+   "text": "Placement office - DRAFT eligibility policy (not final) for the Cobaltix drive: candidates need graduation in 2027 and overall attendance of at least 80%."
+  },
+  {
+   "id": "D26",
+   "text": "Examination cell backlog report (official, issued 2026-11-03): Devan Raomani (CS22-359) has 0 active backlogs."
+  },
+  {
+   "id": "D27",
+   "text": "Examination cell backlog report (official, issued 2026-11-03): Advik Raomani (EC22-254) has 0 active backlogs."
+  },
+  {
+   "id": "D28",
+   "text": "Registrar transcript (official, issued 2026-11-03): Devan Raomani (CS22-359) has a cumulative CGPA of 6.9."
+  }
+ ],
+ "expected": {
+  "decision": "ineligible",
+  "accepted_evidence_sets": [
+   [
+    "D1",
+    "D28"
+   ]
+  ]
+ },
+ "category": "plain_ineligible",
+ "note": "CGPA 6.9 < 7.0 | gold keys: P+cgpa | map: P=D1, cgpa=D28, backlogs=D26"
+}

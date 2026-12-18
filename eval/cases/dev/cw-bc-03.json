@@ -1,0 +1,105 @@
+{
+ "case_id": "cw-bc-03",
+ "question": "A student, Neel Nairvel (CS22-323), asks if they can take the Brightpath Software test. Decide.",
+ "documents": [
+  {
+   "id": "D1",
+   "text": "Library record: Neel Nairvel (CS22-323) has one overdue book (fine INR 40)."
+  },
+  {
+   "id": "D2",
+   "text": "Placement office - eligibility policy for the Brightpath Software drive: candidates need a CGPA of at least 6.0 and no gap year in education."
+  },
+  {
+   "id": "D3",
+   "text": "Placement office - DRAFT eligibility policy (not final) for the Zenkit Cloud drive: candidates need overall attendance of at least 75% and no more than 1 active backlogs."
+  },
+  {
+   "id": "D4",
+   "text": "Placement portal log: Neel Nairvel (CS22-323) registered interest in the Veltra Analytics drive."
+  },
+  {
+   "id": "D5",
+   "text": "Registrar transcript (official, issued 2026-11-03): Tanvi Raomani (ME22-168) has a cumulative CGPA of 6.9."
+  },
+  {
+   "id": "D6",
+   "text": "Placement office - DRAFT eligibility policy (not final) for the Fernway Logistics drive: candidates need zero active backlogs and overall attendance of at least 80%."
+  },
+  {
+   "id": "D7",
+   "text": "Club record: Neel Nairvel (CS22-323) is the treasurer of the robotics club."
+  },
+  {
+   "id": "D8",
+   "text": "Registrar transcript (official, issued 2026-11-03): Anika Gandhar (CS22-126) has a cumulative CGPA of 7.5."
+  },
+  {
+   "id": "D9",
+   "text": "Placement office - DRAFT eligibility policy (not final) for the Fernway Logistics drive: candidates need a CGPA of at least 7.0 and graduation in 2026."
+  },
+  {
+   "id": "D10",
+   "text": "Registrar transcript (official, issued 2026-11-03): Devan Nairvel (IT22-184) has a cumulative CGPA of 7.2."
+  },
+  {
+   "id": "D11",
+   "text": "Admissions office education-history record (official, issued 2026-11-03): Neel Nairvel (CS22-323) has a 1-year gap in education."
+  },
+  {
+   "id": "D12",
+   "text": "Placement portal log: Neel Nairvel (CS22-323) registered interest in the Sylvar Games drive."
+  },
+  {
+   "id": "D13",
+   "text": "Examination cell backlog report (official, issued 2026-11-03): Omar Bosekar (IT22-391) has 0 active backlogs."
+  },
+  {
+   "id": "D14",
+   "text": "Examination cell backlog report (official, issued 2026-11-03): Advik Mehtora (EC22-101) has 2 active backlogs."
+  },
+  {
+   "id": "D15",
+   "text": "Placement office - DRAFT eligibility policy (not final) for the Mirelle Health drive: candidates need no more than 1 active backlogs and a CGPA of at least 7.0."
+  },
+  {
+   "id": "D16",
+   "text": "Placement office notice: dress code for Quillon Tech interviews is formal."
+  },
+  {
+   "id": "D17",
+   "text": "Admissions office education-history record (official, issued 2026-11-03): Priya Nairvel (CV22-308) has no gap year in education."
+  },
+  {
+   "id": "D18",
+   "text": "Registrar transcript (official, issued 2026-11-03): Neel Nairvel (CS22-323) has a cumulative CGPA of 7.4."
+  },
+  {
+   "id": "D19",
+   "text": "WhatsApp group message from a classmate: 'Does anyone have the Halvex Finance test pattern?'"
+  },
+  {
+   "id": "D20",
+   "text": "Registrar transcript (official, issued 2026-11-03): Rohan Gandhar (EE22-364) has a cumulative CGPA of 6.5."
+  },
+  {
+   "id": "D21",
+   "text": "Registrar transcript (official, issued 2026-11-03): Omar Kapradia (ME22-202) has a cumulative CGPA of 8.8."
+  },
+  {
+   "id": "D22",
+   "text": "Sports committee record: Neel Nairvel (CS22-323) played in the inter-branch football final."
+  }
+ ],
+ "expected": {
+  "decision": "ineligible",
+  "accepted_evidence_sets": [
+   [
+    "D2",
+    "D11"
+   ]
+  ]
+ },
+ "category": "beyond_criteria",
+ "note": "one gap year; policy requires none | gold keys: P+gap | map: P=D2, cgpa=D18, gap=D11"
+}

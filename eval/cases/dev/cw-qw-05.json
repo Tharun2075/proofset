@@ -1,0 +1,129 @@
+{
+ "case_id": "cw-qw-05",
+ "question": "I'm Arav Gandhar (CS22-393). Am I in for the Sylvar Games drive?",
+ "documents": [
+  {
+   "id": "D1",
+   "text": "Placement office - DRAFT eligibility policy (not final) for the Tarsel Robotics drive: candidates need graduation in 2026 and a CGPA of at least 7.0."
+  },
+  {
+   "id": "D2",
+   "text": "Examination cell backlog report (official, issued 2026-11-03): Mira Kapradia (CV22-243) has 0 active backlogs."
+  },
+  {
+   "id": "D3",
+   "text": "Library notice: books borrowed before 1 November must be returned this week."
+  },
+  {
+   "id": "D4",
+   "text": "Placement office - DRAFT eligibility policy (not final) for the Kestrel Soft drive: candidates need zero active backlogs and overall attendance of at least 75%."
+  },
+  {
+   "id": "D5",
+   "text": "Examination cell backlog report (official, issued 2026-11-03): Arav Gandhar (CS22-393) has 0 active backlogs."
+  },
+  {
+   "id": "D6",
+   "text": "Placement office - Eligibility policy (final) for the Veltra Analytics drive: candidates need overall attendance of at least 80% and zero active backlogs."
+  },
+  {
+   "id": "D7",
+   "text": "Exam cell notice: supplementary exam forms close on 25 November."
+  },
+  {
+   "id": "D8",
+   "text": "Registrar transcript (official, issued 2026-11-03): Zara Shahdev (EE22-397) has a cumulative CGPA of 7.1."
+  },
+  {
+   "id": "D9",
+   "text": "Placement office - eligibility policy for the Sylvar Games drive: candidates need a CGPA of at least 7.0 and zero active backlogs."
+  },
+  {
+   "id": "D10",
+   "text": "Library record: Arav Gandhar (CS22-393) has one overdue book (fine INR 40)."
+  },
+  {
+   "id": "D11",
+   "text": "Official correction from the Examination cell (ref CR-3172, issued 2026-11-20): the earlier active backlog count entry for Arav Gandhar (CS22-393) was wrong and is replaced. Correct record: Arav Gandhar (CS22-393) has 2 active backlogs."
+  },
+  {
+   "id": "D12",
+   "text": "Placement office - DRAFT eligibility policy (not final) for the Halvex Finance drive: candidates need a CGPA of at least 7.5 and graduation in 2027."
+  },
+  {
+   "id": "D13",
+   "text": "Examination cell backlog report (official, issued 2026-11-03): Kunal Senthari (CS22-272) has 0 active backlogs."
+  },
+  {
+   "id": "D14",
+   "text": "Registrar transcript (official, issued 2026-11-03): Arav Gandhar (CS22-393) has a cumulative CGPA of 7.1."
+  },
+  {
+   "id": "D15",
+   "text": "Placement office - DRAFT eligibility policy (not final) for the Halvex Finance drive: candidates need a CGPA of at least 7.5 and zero active backlogs."
+  },
+  {
+   "id": "D16",
+   "text": "Placement office FAQ: students placed in a dream company may not sit for further drives."
+  },
+  {
+   "id": "D17",
+   "text": "Placement office - Eligibility policy (final) for the Quillon Tech drive: candidates need a CGPA of at least 6.5 and graduation in 2026."
+  },
+  {
+   "id": "D18",
+   "text": "Placement office notice: carry two printed copies of your resume to every interview."
+  },
+  {
+   "id": "D19",
+   "text": "WhatsApp group message from a classmate: 'Does anyone have the Veltra Analytics test pattern?'"
+  },
+  {
+   "id": "D20",
+   "text": "Examination cell backlog report (official, issued 2026-11-03): Tara Rathmore (EE22-291) has 0 active backlogs."
+  },
+  {
+   "id": "D21",
+   "text": "Placement office - DRAFT eligibility policy (not final) for the Mirelle Health drive: candidates need a CGPA of at least 7.0 and graduation in 2027."
+  },
+  {
+   "id": "D22",
+   "text": "Examination cell backlog report (official, issued 2026-11-03): Ruhi Bosekar (IT22-311) has 0 active backlogs."
+  },
+  {
+   "id": "D23",
+   "text": "Placement office - Eligibility policy (final) for the Kestrel Soft drive: candidates need overall attendance of at least 75% and a CGPA of at least 7.0."
+  },
+  {
+   "id": "D24",
+   "text": "Placement office notice: the aptitude test for Pravon Energy will be online; the link is shared on the portal."
+  },
+  {
+   "id": "D25",
+   "text": "Examination cell backlog report (official, issued 2026-11-03): Arjun Menonkar (EE22-187) has 1 active backlog."
+  },
+  {
+   "id": "D26",
+   "text": "Placement office notice: Nexa Systems has postponed its drive by one week."
+  },
+  {
+   "id": "D27",
+   "text": "Placement portal log: Arav Gandhar (CS22-393) updated the resume on 2026-11-12."
+  },
+  {
+   "id": "D28",
+   "text": "Placement portal log: Arav Gandhar (CS22-393) registered interest in the Brightpath Software drive."
+  }
+ ],
+ "expected": {
+  "decision": "ineligible",
+  "accepted_evidence_sets": [
+   [
+    "D9",
+    "D11"
+   ]
+  ]
+ },
+ "category": "question_wording",
+ "note": "first-person question, correction adds backlogs | gold keys: P+backlogs_corr | map: P=D9, cgpa=D14, backlogs=D5, backlogs_corr=D11"
+}

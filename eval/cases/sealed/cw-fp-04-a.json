@@ -1,0 +1,144 @@
+{
+ "case_id": "cw-fp-04-a",
+ "question": "A student, Arav Bosekar (CS22-179), asks if they can take the Pravon Energy test. Decide.",
+ "documents": [
+  {
+   "id": "D1",
+   "text": "Examination cell backlog report (official, issued 2026-11-03): Anika Rathmore (IT22-157) has 0 active backlogs."
+  },
+  {
+   "id": "D2",
+   "text": "Sports committee record: Arav Bosekar (CS22-179) played in the inter-branch football final."
+  },
+  {
+   "id": "D3",
+   "text": "Placement office notice: the pre-placement talk for Halvex Finance is in Seminar Hall B at 3 PM on Friday."
+  },
+  {
+   "id": "D4",
+   "text": "WhatsApp group message from a classmate: 'Does anyone have the Nexa Systems test pattern?'"
+  },
+  {
+   "id": "D5",
+   "text": "Placement office - Eligibility policy (final) for the Zenkit Cloud drive: candidates need a CGPA of at least 8.0 and graduation in 2027."
+  },
+  {
+   "id": "D6",
+   "text": "Registrar transcript (official, issued 2026-11-03): Farah Nairvel (ME22-366) has a cumulative CGPA of 8.3."
+  },
+  {
+   "id": "D7",
+   "text": "Placement office - Eligibility policy (final) for the Fernway Logistics drive: candidates need graduation in 2026 and overall attendance of at least 75%."
+  },
+  {
+   "id": "D8",
+   "text": "Examination cell backlog report (official, issued 2026-11-03): Ravi Shahdev (EE22-392) has 0 active backlogs."
+  },
+  {
+   "id": "D9",
+   "text": "Examination cell backlog report (official, issued 2026-11-03): Arav Bosekar (CS22-179) has 0 active backlogs."
+  },
+  {
+   "id": "D10",
+   "text": "Examination cell backlog report (official, issued 2026-11-03): Ravi Kapradia (IT22-375) has 0 active backlogs."
+  },
+  {
+   "id": "D11",
+   "text": "Registrar transcript (official, issued 2026-11-03): Arav Bosekar (CS22-179) has a cumulative CGPA of 7.3."
+  },
+  {
+   "id": "D12",
+   "text": "Registrar transcript (official, issued 2026-11-03): Arav Bosekar (CS22-179) has a cumulative CGPA of 6.7."
+  },
+  {
+   "id": "D13",
+   "text": "Registrar transcript (official, issued 2026-11-03): Priya Shahdev (ME22-153) has a cumulative CGPA of 7.1."
+  },
+  {
+   "id": "D14",
+   "text": "Hostel office: mess fee for December is due by the 10th."
+  },
+  {
+   "id": "D15",
+   "text": "Placement office notice: carry two printed copies of your resume to every interview."
+  },
+  {
+   "id": "D16",
+   "text": "Sports committee: inter-branch cricket trials are on Saturday morning."
+  },
+  {
+   "id": "D17",
+   "text": "Cultural fest volunteers must report to the student activity centre at 5 PM."
+  },
+  {
+   "id": "D18",
+   "text": "Library notice: books borrowed before 1 November must be returned this week."
+  },
+  {
+   "id": "D19",
+   "text": "Placement office FAQ: students placed in a dream company may not sit for further drives."
+  },
+  {
+   "id": "D20",
+   "text": "Placement portal log: Arav Bosekar (CS22-179) updated the resume on 2026-11-12."
+  },
+  {
+   "id": "D21",
+   "text": "Examination cell backlog report (official, issued 2026-11-03): Arjun Rathmore (ME22-380) has 0 active backlogs."
+  },
+  {
+   "id": "D22",
+   "text": "Placement office - Eligibility policy (final) for the Veltra Analytics drive: candidates need overall attendance of at least 80% and graduation in 2027."
+  },
+  {
+   "id": "D23",
+   "text": "Examination cell backlog report (official, issued 2026-11-03): Meera Bosekar (CV22-345) has 0 active backlogs."
+  },
+  {
+   "id": "D24",
+   "text": "Registrar transcript (official, issued 2026-11-03): Neel Verlekar (ME22-304) has a cumulative CGPA of 5.8."
+  },
+  {
+   "id": "D25",
+   "text": "Placement office - eligibility policy for the Pravon Energy drive: candidates need a CGPA of at least 7.0 and zero active backlogs."
+  },
+  {
+   "id": "D26",
+   "text": "Library record: Arav Bosekar (CS22-179) has one overdue book (fine INR 40)."
+  },
+  {
+   "id": "D27",
+   "text": "Club record: Arav Bosekar (CS22-179) is the treasurer of the robotics club."
+  },
+  {
+   "id": "D28",
+   "text": "Placement portal log: Arav Bosekar (CS22-179) registered interest in the Veltra Analytics drive."
+  },
+  {
+   "id": "D29",
+   "text": "Registrar transcript (official, issued 2026-11-03): Kabir Bosekar (ME22-228) has a cumulative CGPA of 8.1."
+  },
+  {
+   "id": "D30",
+   "text": "Registrar transcript (official, issued 2026-11-03): Advik Menonkar (ME22-181) has a cumulative CGPA of 8.5."
+  }
+ ],
+ "expected": {
+  "decision": "insufficient_info",
+  "accepted_evidence_sets": [
+   [
+    "D25",
+    "D11",
+    "D12"
+   ],
+   [
+    "D25",
+    "D11",
+    "D12",
+    "D9"
+   ]
+  ]
+ },
+ "category": "flip_pair",
+ "note": "pair 4a: material CGPA conflict | gold keys: P+cgpa+cgpa_conf; P+cgpa+cgpa_conf+backlogs | map: P=D25, cgpa=D11, cgpa_conf=D12, backlogs=D9"
+}

@@ -1,0 +1,120 @@
+{
+ "case_id": "cw-ec-01",
+ "question": "Placement desk query: Ruhi Joshwade (CS22-298), Halvex Finance drive - eligible or not?",
+ "documents": [
+  {
+   "id": "D1",
+   "text": "Registrar transcript (official, issued 2026-11-03): Keya Bosekar (EE22-342) has a cumulative CGPA of 7.5."
+  },
+  {
+   "id": "D2",
+   "text": "Registrar transcript (official, issued 2026-11-03): Vihaan Nairvel (EC22-143) has a cumulative CGPA of 7.2."
+  },
+  {
+   "id": "D3",
+   "text": "Placement office notice: Orbit Labs has postponed its drive by one week."
+  },
+  {
+   "id": "D4",
+   "text": "Registrar transcript (official, issued 2026-11-03): Ruhi Joshwade (CS22-298) has a cumulative CGPA of 7.2."
+  },
+  {
+   "id": "D5",
+   "text": "Placement office - Eligibility policy (final) for the Quillon Tech drive: candidates need overall attendance of at least 75% and a CGPA of at least 7.5."
+  },
+  {
+   "id": "D6",
+   "text": "Examination cell backlog report (official, issued 2026-11-03): Vihaan Kulvari (CS22-192) has 2 active backlogs."
+  },
+  {
+   "id": "D7",
+   "text": "Examination cell backlog report (official, issued 2026-11-03): Sana Shahdev (ME22-130) has 0 active backlogs."
+  },
+  {
+   "id": "D8",
+   "text": "Examination cell backlog report (official, issued 2026-11-03): Neel Iyengarth (EE22-117) has 1 active backlog."
+  },
+  {
+   "id": "D9",
+   "text": "Registrar transcript (official, issued 2026-11-03): Ravi Senthari (CV22-211) has a cumulative CGPA of 9.3."
+  },
+  {
+   "id": "D10",
+   "text": "Examination cell backlog report (official, issued 2026-11-03): Yash Raomani (CV22-218) has 2 active backlogs."
+  },
+  {
+   "id": "D11",
+   "text": "Placement office - eligibility policy for the Halvex Finance drive: candidates need a CGPA of at least 7.0 and zero active backlogs."
+  },
+  {
+   "id": "D12",
+   "text": "Registrar transcript (official, issued 2026-11-03): Ravi Gandhar (CS22-223) has a cumulative CGPA of 8.1."
+  },
+  {
+   "id": "D13",
+   "text": "Hostel office record: Ruhi Joshwade (CS22-298) has paid the hostel fee for this semester."
+  },
+  {
+   "id": "D14",
+   "text": "Registrar transcript (official, issued 2026-11-03): Ruhi Joshwade (CS22-298) has a cumulative CGPA of 6.8."
+  },
+  {
+   "id": "D15",
+   "text": "Examination cell backlog report (official, issued 2026-11-03): Ruhi Joshwade (CS22-298) has 0 active backlogs."
+  },
+  {
+   "id": "D16",
+   "text": "Placement office - Eligibility policy (final) for the Tarsel Robotics drive: candidates need overall attendance of at least 80% and a CGPA of at least 6.5."
+  },
+  {
+   "id": "D17",
+   "text": "Examination cell backlog report (official, issued 2026-11-03): Sahil Mehtora (EE22-240) has 0 active backlogs."
+  },
+  {
+   "id": "D18",
+   "text": "Registrar transcript (official, issued 2026-11-03): Devan Verlekar (CS22-365) has a cumulative CGPA of 6.0."
+  },
+  {
+   "id": "D19",
+   "text": "Sports committee: inter-branch cricket trials are on Saturday morning."
+  },
+  {
+   "id": "D20",
+   "text": "Hostel office: mess fee for December is due by the 10th."
+  },
+  {
+   "id": "D21",
+   "text": "Placement portal log: Ruhi Joshwade (CS22-298) updated the resume on 2026-11-12."
+  },
+  {
+   "id": "D22",
+   "text": "Placement office notice: Cobaltix has postponed its drive by one week."
+  },
+  {
+   "id": "D23",
+   "text": "Exam cell notice: supplementary exam forms close on 25 November."
+  },
+  {
+   "id": "D24",
+   "text": "Examination cell backlog report (official, issued 2026-11-03): Meera Pillaram (CV22-284) has 0 active backlogs."
+  }
+ ],
+ "expected": {
+  "decision": "insufficient_info",
+  "accepted_evidence_sets": [
+   [
+    "D11",
+    "D4",
+    "D14"
+   ],
+   [
+    "D11",
+    "D4",
+    "D14",
+    "D15"
+   ]
+  ]
+ },
+ "category": "equal_conflict",
+ "note": "two official transcripts same date: 7.2 vs 6.8 | gold keys: P+cgpa+cgpa_conf; P+cgpa+cgpa_conf+backlogs | map: P=D11, cgpa=D4, cgpa_conf=D14, backlogs=D15"
+}

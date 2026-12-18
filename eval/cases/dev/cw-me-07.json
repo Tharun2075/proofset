@@ -1,0 +1,116 @@
+{
+ "case_id": "cw-me-07",
+ "question": "Does Advik Shahdev (CS22-261) qualify for the Zenkit Cloud campus drive?",
+ "documents": [
+  {
+   "id": "D1",
+   "text": "Sports committee: inter-branch cricket trials are on Saturday morning."
+  },
+  {
+   "id": "D2",
+   "text": "Registrar transcript (official, issued 2026-11-03): Advik Shahdev (CS22-261) has a cumulative CGPA of 6.9."
+  },
+  {
+   "id": "D3",
+   "text": "Academic section record (official, issued 2026-11-03): Advik Nairvel (EC22-453) is expected to graduate in 2026."
+  },
+  {
+   "id": "D4",
+   "text": "Academic section record (official, issued 2026-11-03): Devan Kapradia (CS22-135) is expected to graduate in 2027."
+  },
+  {
+   "id": "D5",
+   "text": "Academic section record (official, issued 2026-11-03): Ilan Pillaram (ME22-369) is expected to graduate in 2026."
+  },
+  {
+   "id": "D6",
+   "text": "Placement office - Eligibility policy (final) for the Kestrel Soft drive: candidates need no more than 1 active backlogs and overall attendance of at least 80%."
+  },
+  {
+   "id": "D7",
+   "text": "Hostel office: mess fee for December is due by the 10th."
+  },
+  {
+   "id": "D8",
+   "text": "WhatsApp group message from a classmate: 'Does anyone have the Fernway Logistics test pattern?'"
+  },
+  {
+   "id": "D9",
+   "text": "Placement office notice: dress code for Lumora Data interviews is formal."
+  },
+  {
+   "id": "D10",
+   "text": "Placement office - Eligibility policy (final) for the Brightpath Software drive: candidates need zero active backlogs and overall attendance of at least 75%."
+  },
+  {
+   "id": "D11",
+   "text": "Sports committee record: Advik Shahdev (CS22-261) played in the inter-branch football final."
+  },
+  {
+   "id": "D12",
+   "text": "Placement office - eligibility policy for the Zenkit Cloud drive: candidates need a CGPA of at least 6.5 and graduation in 2026."
+  },
+  {
+   "id": "D13",
+   "text": "Registrar transcript (official, issued 2026-11-03): Ilan Iyengarth (IT22-296) has a cumulative CGPA of 8.4."
+  },
+  {
+   "id": "D14",
+   "text": "Registrar transcript (official, issued 2026-11-03): Ilan Rathmore (EC22-117) has a cumulative CGPA of 7.9."
+  },
+  {
+   "id": "D15",
+   "text": "Registrar transcript (official, issued 2026-11-03): Tara Raomani (ME22-195) has a cumulative CGPA of 7.6."
+  },
+  {
+   "id": "D16",
+   "text": "Placement office - Eligibility policy (final) for the Sylvar Games drive: candidates need overall attendance of at least 70% and graduation in 2027."
+  },
+  {
+   "id": "D17",
+   "text": "Registrar transcript (official, issued 2026-11-03): Isha Dasgiri (ME22-238) has a cumulative CGPA of 5.9."
+  },
+  {
+   "id": "D18",
+   "text": "Registrar transcript (official, issued 2026-11-03): Ravi Pillaram (IT22-340) has a cumulative CGPA of 8.2."
+  },
+  {
+   "id": "D19",
+   "text": "Placement office - Eligibility policy (final) for the Fernway Logistics drive: candidates need a CGPA of at least 8.0 and overall attendance of at least 75%."
+  },
+  {
+   "id": "D20",
+   "text": "Academic section record (official, issued 2026-11-03): Kunal Menonkar (EE22-168) is expected to graduate in 2026."
+  },
+  {
+   "id": "D21",
+   "text": "Registrar transcript (official, issued 2026-11-03): Ravi Joshwade (EE22-338) has a cumulative CGPA of 9.4."
+  },
+  {
+   "id": "D22",
+   "text": "Library record: Advik Shahdev (CS22-261) has one overdue book (fine INR 40)."
+  },
+  {
+   "id": "D23",
+   "text": "Academic section record (official, issued 2026-11-03): Rohan Gandhar (ME22-235) is expected to graduate in 2026."
+  },
+  {
+   "id": "D24",
+   "text": "Placement portal log: Advik Shahdev (CS22-261) registered interest in the Brightpath Software drive."
+  }
+ ],
+ "expected": {
+  "decision": "insufficient_info",
+  "accepted_evidence_sets": [
+   [
+    "D12"
+   ],
+   [
+    "D12",
+    "D2"
+   ]
+  ]
+ },
+ "category": "missing_evidence",
+ "note": "only a same-first-name student has a graduation record | gold keys: P; P+cgpa | map: P=D12, cgpa=D2, SF_grad_year=D3"
+}

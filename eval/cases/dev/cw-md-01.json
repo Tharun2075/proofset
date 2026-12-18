@@ -1,0 +1,109 @@
+{
+ "case_id": "cw-md-01",
+ "question": "Sylvar Games drive: confirm if Priya Iyengarth (CS22-318) can be allowed in.",
+ "documents": [
+  {
+   "id": "D1",
+   "text": "Registrar transcript (official, issued 2026-11-03): Ravi Bosekar (IT22-288) has a cumulative CGPA of 6.5."
+  },
+  {
+   "id": "D2",
+   "text": "Examination cell backlog report (official, issued 2026-11-03): Nila Nairvel (EC22-168) has 1 active backlog."
+  },
+  {
+   "id": "D3",
+   "text": "Placement office - DRAFT eligibility policy (not final) for the Veltra Analytics drive: candidates need graduation in 2026 and a CGPA of at least 7.5."
+  },
+  {
+   "id": "D4",
+   "text": "Placement office notice: carry two printed copies of your resume to every interview."
+  },
+  {
+   "id": "D5",
+   "text": "Registrar transcript (official, issued 2026-11-03): Omar Shahdev (CS22-229) has a cumulative CGPA of 7.6."
+  },
+  {
+   "id": "D6",
+   "text": "Examination cell backlog report (official, issued 2026-11-03): Arjun Iyengarth (CS22-151) has 0 active backlogs."
+  },
+  {
+   "id": "D7",
+   "text": "Exam cell notice: supplementary exam forms close on 25 November."
+  },
+  {
+   "id": "D8",
+   "text": "Placement office notice: the aptitude test for Zenkit Cloud will be online; the link is shared on the portal."
+  },
+  {
+   "id": "D9",
+   "text": "Placement office - Eligibility policy (final) for the Zenkit Cloud drive: candidates need graduation in 2026 and overall attendance of at least 75%."
+  },
+  {
+   "id": "D10",
+   "text": "Placement office - DRAFT eligibility policy (not final) for the Cobaltix drive: candidates need graduation in 2026 and overall attendance of at least 80%."
+  },
+  {
+   "id": "D11",
+   "text": "Registrar transcript (official, issued 2026-11-03): Kabir Raomani (CV22-217) has a cumulative CGPA of 7.1."
+  },
+  {
+   "id": "D12",
+   "text": "Examination cell backlog report (official, issued 2026-11-03): Priya Iyengarth (CS22-318) has 2 active backlogs."
+  },
+  {
+   "id": "D13",
+   "text": "Registrar transcript (official, issued 2026-11-03): Keya Gandhar (EE22-339) has a cumulative CGPA of 5.7."
+  },
+  {
+   "id": "D14",
+   "text": "Registrar transcript (official, issued 2026-11-03): Priya Iyengarth (CS22-318) has a cumulative CGPA of 6.2."
+  },
+  {
+   "id": "D15",
+   "text": "Examination cell backlog report (official, issued 2026-11-03): Arav Shahdev (CS22-320) has 0 active backlogs."
+  },
+  {
+   "id": "D16",
+   "text": "Examination cell backlog report (official, issued 2026-11-03): Kabir Menonkar (CV22-293) has 1 active backlog."
+  },
+  {
+   "id": "D17",
+   "text": "Library notice: books borrowed before 1 November must be returned this week."
+  },
+  {
+   "id": "D18",
+   "text": "Sports committee record: Priya Iyengarth (CS22-318) played in the inter-branch football final."
+  },
+  {
+   "id": "D19",
+   "text": "Registrar transcript (official, issued 2026-11-03): Vihaan Menonkar (CS22-399) has a cumulative CGPA of 6.3."
+  },
+  {
+   "id": "D20",
+   "text": "WhatsApp group message from a classmate: 'Does anyone have the Pravon Energy test pattern?'"
+  },
+  {
+   "id": "D21",
+   "text": "Placement office - eligibility policy for the Sylvar Games drive: candidates need a CGPA of at least 7.0 and zero active backlogs."
+  },
+  {
+   "id": "D22",
+   "text": "Registrar transcript (official, issued 2026-11-03): Farah Iyengarth (CV22-130) has a cumulative CGPA of 6.5."
+  }
+ ],
+ "expected": {
+  "decision": "ineligible",
+  "accepted_evidence_sets": [
+   [
+    "D21",
+    "D14"
+   ],
+   [
+    "D21",
+    "D12"
+   ]
+  ]
+ },
+ "category": "multi_disqualifier",
+ "note": "both CGPA and backlogs fail; either proof accepted | gold keys: P+cgpa; P+backlogs | map: P=D21, cgpa=D14, backlogs=D12"
+}

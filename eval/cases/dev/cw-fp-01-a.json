@@ -1,0 +1,134 @@
+{
+ "case_id": "cw-fp-01-a",
+ "question": "Keya Dasgiri (CS22-257) wants to apply to Halvex Finance. Is the student allowed to?",
+ "documents": [
+  {
+   "id": "D1",
+   "text": "Placement office - eligibility policy for the Halvex Finance drive: candidates need a CGPA of at least 7.0 and zero active backlogs."
+  },
+  {
+   "id": "D2",
+   "text": "Registrar transcript (official, issued 2026-11-03): Anika Verlekar (IT22-299) has a cumulative CGPA of 6.7."
+  },
+  {
+   "id": "D3",
+   "text": "Examination cell backlog report (official, issued 2026-11-03): Leela Menonkar (CV22-294) has 0 active backlogs."
+  },
+  {
+   "id": "D4",
+   "text": "Sports committee: inter-branch cricket trials are on Saturday morning."
+  },
+  {
+   "id": "D5",
+   "text": "Examination cell backlog report (official, issued 2026-11-03): Sana Verlekar (CV22-352) has 0 active backlogs."
+  },
+  {
+   "id": "D6",
+   "text": "Sports committee record: Keya Dasgiri (CS22-257) played in the inter-branch football final."
+  },
+  {
+   "id": "D7",
+   "text": "Placement office notice: the aptitude test for Kestrel Soft will be online; the link is shared on the portal."
+  },
+  {
+   "id": "D8",
+   "text": "Exam cell notice: supplementary exam forms close on 25 November."
+  },
+  {
+   "id": "D9",
+   "text": "Placement portal log: Keya Dasgiri (CS22-257) registered interest in the Quillon Tech drive."
+  },
+  {
+   "id": "D10",
+   "text": "Examination cell backlog report (official, issued 2026-11-03): Zara Mehtora (IT22-121) has 0 active backlogs."
+  },
+  {
+   "id": "D11",
+   "text": "Examination cell backlog report (official, issued 2026-11-03): Advik Verlekar (CV22-332) has 0 active backlogs."
+  },
+  {
+   "id": "D12",
+   "text": "Placement office - Eligibility policy (final) for the Nexa Systems drive: candidates need a CGPA of at least 7.0 and overall attendance of at least 80%."
+  },
+  {
+   "id": "D13",
+   "text": "Examination cell backlog report (official, issued 2026-11-03): Mira Bosekar (CV22-369) has 0 active backlogs."
+  },
+  {
+   "id": "D14",
+   "text": "Registrar transcript (official, issued 2026-11-03): Keya Dasgiri (CS22-257) has a cumulative CGPA of 7.0."
+  },
+  {
+   "id": "D15",
+   "text": "Placement portal log: Keya Dasgiri (CS22-257) registered interest in the Lumora Data drive."
+  },
+  {
+   "id": "D16",
+   "text": "Registrar transcript (official, issued 2026-11-03): Yash Verlekar (EC22-211) has a cumulative CGPA of 5.6."
+  },
+  {
+   "id": "D17",
+   "text": "Registrar transcript (official, issued 2026-11-03): Farah Verlekar (ME22-342) has a cumulative CGPA of 9.2."
+  },
+  {
+   "id": "D18",
+   "text": "Examination cell backlog report (official, issued 2026-11-03): Tara Gandhar (EC22-328) has 0 active backlogs."
+  },
+  {
+   "id": "D19",
+   "text": "Examination cell backlog report (official, issued 2026-11-03): Keya Dasgiri (CS22-257) has 0 active backlogs."
+  },
+  {
+   "id": "D20",
+   "text": "Placement office notice: carry two printed copies of your resume to every interview."
+  },
+  {
+   "id": "D21",
+   "text": "Placement office notice: dress code for Orbit Labs interviews is formal."
+  },
+  {
+   "id": "D22",
+   "text": "Examination cell backlog report (official, issued 2026-11-03): Rohan Dasgiri (EC22-219) has 0 active backlogs."
+  },
+  {
+   "id": "D23",
+   "text": "Placement office - DRAFT eligibility policy (not final) for the Cobaltix drive: candidates need zero active backlogs and overall attendance of at least 70%."
+  },
+  {
+   "id": "D24",
+   "text": "Library record: Keya Dasgiri (CS22-257) has one overdue book (fine INR 40)."
+  },
+  {
+   "id": "D25",
+   "text": "Examination cell backlog report (official, issued 2026-11-03): Sahil Dasgiri (EE22-334) has 0 active backlogs."
+  },
+  {
+   "id": "D26",
+   "text": "Examination cell backlog report (official, issued 2026-11-03): Advik Kapradia (EC22-276) has 0 active backlogs."
+  },
+  {
+   "id": "D27",
+   "text": "Examination cell backlog report (official, issued 2026-11-03): Ilan Joshwade (EE22-110) has 0 active backlogs."
+  },
+  {
+   "id": "D28",
+   "text": "Examination cell backlog report (official, issued 2026-11-03): Ravi Bosekar (IT22-134) has 0 active backlogs."
+  },
+  {
+   "id": "D29",
+   "text": "WhatsApp group message from a classmate: 'Does anyone have the Brightpath Software test pattern?'"
+  }
+ ],
+ "expected": {
+  "decision": "eligible",
+  "accepted_evidence_sets": [
+   [
+    "D1",
+    "D14",
+    "D19"
+   ]
+  ]
+ },
+ "category": "flip_pair",
+ "note": "pair 1a: CGPA 7.0 meets 7.0 | gold keys: P+cgpa+backlogs | map: P=D1, cgpa=D14, backlogs=D19"
+}

@@ -1,0 +1,106 @@
+{
+ "case_id": "cw-pe-03",
+ "question": "Quillon Tech drive: confirm if Meera Mehtora (CS22-174) can be allowed in.",
+ "documents": [
+  {
+   "id": "D1",
+   "text": "Registrar transcript (official, issued 2026-11-03): Meera Mehtora (CS22-174) has a cumulative CGPA of 8.1."
+  },
+  {
+   "id": "D2",
+   "text": "Placement office - Eligibility policy (final) for the Fernway Logistics drive: candidates need overall attendance of at least 80% and zero active backlogs."
+  },
+  {
+   "id": "D3",
+   "text": "Placement office notice: the aptitude test for Pravon Energy will be online; the link is shared on the portal."
+  },
+  {
+   "id": "D4",
+   "text": "Placement portal log: Meera Mehtora (CS22-174) registered interest in the Orbit Labs drive."
+  },
+  {
+   "id": "D5",
+   "text": "Examination cell backlog report (official, issued 2026-11-03): Ilan Shahdev (EE22-355) has 0 active backlogs."
+  },
+  {
+   "id": "D6",
+   "text": "Hostel office: mess fee for December is due by the 10th."
+  },
+  {
+   "id": "D7",
+   "text": "Examination cell backlog report (official, issued 2026-11-03): Farah Verlekar (ME22-128) has 1 active backlog."
+  },
+  {
+   "id": "D8",
+   "text": "Hostel office record: Meera Mehtora (CS22-174) has paid the hostel fee for this semester."
+  },
+  {
+   "id": "D9",
+   "text": "Registrar transcript (official, issued 2026-11-03): Sana Shahdev (CS22-224) has a cumulative CGPA of 5.7."
+  },
+  {
+   "id": "D10",
+   "text": "Examination cell backlog report (official, issued 2026-11-03): Meera Mehtora (CS22-174) has 1 active backlog."
+  },
+  {
+   "id": "D11",
+   "text": "Placement office - DRAFT eligibility policy (not final) for the Zenkit Cloud drive: candidates need graduation in 2027 and a CGPA of at least 6.5."
+  },
+  {
+   "id": "D12",
+   "text": "Placement office notice: carry two printed copies of your resume to every interview."
+  },
+  {
+   "id": "D13",
+   "text": "Placement office - Eligibility policy (final) for the Zenkit Cloud drive: candidates need overall attendance of at least 75% and graduation in 2026."
+  },
+  {
+   "id": "D14",
+   "text": "Club record: Meera Mehtora (CS22-174) is the treasurer of the robotics club."
+  },
+  {
+   "id": "D15",
+   "text": "Placement office - eligibility policy for the Quillon Tech drive: candidates need a CGPA of at least 6.5 and no more than 1 active backlogs."
+  },
+  {
+   "id": "D16",
+   "text": "Placement office notice: the aptitude test for Nexa Systems will be online; the link is shared on the portal."
+  },
+  {
+   "id": "D17",
+   "text": "Registrar transcript (official, issued 2026-11-03): Zara Bosekar (EE22-180) has a cumulative CGPA of 5.6."
+  },
+  {
+   "id": "D18",
+   "text": "Examination cell backlog report (official, issued 2026-11-03): Tanvi Menonkar (EC22-159) has 2 active backlogs."
+  },
+  {
+   "id": "D19",
+   "text": "Examination cell backlog report (official, issued 2026-11-03): Ilan Mehtora (ME22-283) has 2 active backlogs."
+  },
+  {
+   "id": "D20",
+   "text": "Registrar transcript (official, issued 2026-11-03): Nila Bosekar (CS22-184) has a cumulative CGPA of 9.2."
+  },
+  {
+   "id": "D21",
+   "text": "Registrar transcript (official, issued 2026-11-03): Vihaan Dasgiri (CV22-140) has a cumulative CGPA of 7.4."
+  },
+  {
+   "id": "D22",
+   "text": "Registrar transcript (official, issued 2026-11-03): Vihaan Pillaram (ME22-234) has a cumulative CGPA of 6.7."
+  }
+ ],
+ "expected": {
+  "decision": "eligible",
+  "accepted_evidence_sets": [
+   [
+    "D15",
+    "D1",
+    "D10"
+   ]
+  ]
+ },
+ "category": "plain_eligible",
+ "note": "policy allows up to 1 backlog; student has exactly 1 | gold keys: P+cgpa+backlogs | map: P=D15, cgpa=D1, backlogs=D10"
+}

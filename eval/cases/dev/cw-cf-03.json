@@ -1,0 +1,118 @@
+{
+ "case_id": "cw-cf-03",
+ "question": "Under the current Kestrel Soft policy, may Arjun Kapradia (CS22-195) register for the drive?",
+ "documents": [
+  {
+   "id": "D1",
+   "text": "Registrar transcript (official, issued 2026-11-03): Arjun Kapradia (CS22-195) has a cumulative CGPA of 7.5."
+  },
+  {
+   "id": "D2",
+   "text": "Hostel office: mess fee for December is due by the 10th."
+  },
+  {
+   "id": "D3",
+   "text": "Examination cell backlog report (official, issued 2026-11-03): Sahil Gandhar (EC22-132) has 0 active backlogs."
+  },
+  {
+   "id": "D4",
+   "text": "Examination cell backlog report (official, issued 2026-11-03): Omar Raomani (IT22-271) has 0 active backlogs."
+  },
+  {
+   "id": "D5",
+   "text": "Placement office notice: carry two printed copies of your resume to every interview."
+  },
+  {
+   "id": "D6",
+   "text": "Examination cell backlog report (official, issued 2026-11-03): Anika Raomani (IT22-169) has 0 active backlogs."
+  },
+  {
+   "id": "D7",
+   "text": "Examination cell backlog report (official, issued 2026-11-03): Keya Kapradia (EC22-153) has 0 active backlogs."
+  },
+  {
+   "id": "D8",
+   "text": "Sports committee record: Arjun Kapradia (CS22-195) played in the inter-branch football final."
+  },
+  {
+   "id": "D9",
+   "text": "Placement portal log: Arjun Kapradia (CS22-195) updated the resume on 2026-11-12."
+  },
+  {
+   "id": "D10",
+   "text": "WhatsApp group message from a classmate: 'Does anyone have the Halvex Finance test pattern?'"
+  },
+  {
+   "id": "D11",
+   "text": "Registrar transcript (official, issued 2026-11-03): Sana Raomani (CV22-166) has a cumulative CGPA of 8.5."
+  },
+  {
+   "id": "D12",
+   "text": "Hostel office record: Arjun Kapradia (CS22-195) has paid the hostel fee for this semester."
+  },
+  {
+   "id": "D13",
+   "text": "Official correction from the Examination cell (ref CR-7667, issued 2026-11-20): the earlier active backlog count entry for Arjun Kapradia (CS22-195) was wrong and is replaced. Correct record: Arjun Kapradia (CS22-195) has 0 active backlogs."
+  },
+  {
+   "id": "D14",
+   "text": "Exam cell notice: supplementary exam forms close on 25 November."
+  },
+  {
+   "id": "D15",
+   "text": "Placement office - DRAFT eligibility policy (not final) for the Halvex Finance drive: candidates need graduation in 2027 and zero active backlogs."
+  },
+  {
+   "id": "D16",
+   "text": "Library notice: books borrowed before 1 November must be returned this week."
+  },
+  {
+   "id": "D17",
+   "text": "Placement office notice: Orbit Labs has postponed its drive by one week."
+  },
+  {
+   "id": "D18",
+   "text": "Placement office - DRAFT eligibility policy (not final) for the Brightpath Software drive: candidates need overall attendance of at least 80% and zero active backlogs."
+  },
+  {
+   "id": "D19",
+   "text": "Registrar transcript (official, issued 2026-11-03): Tara Senthari (CV22-229) has a cumulative CGPA of 7.1."
+  },
+  {
+   "id": "D20",
+   "text": "Placement office - Eligibility policy (final) for the Lumora Data drive: candidates need overall attendance of at least 80% and zero active backlogs."
+  },
+  {
+   "id": "D21",
+   "text": "Placement office notice: Fernway Logistics has postponed its drive by one week."
+  },
+  {
+   "id": "D22",
+   "text": "Placement office - eligibility policy for the Kestrel Soft drive: candidates need a CGPA of at least 7.0 and zero active backlogs."
+  },
+  {
+   "id": "D23",
+   "text": "Placement office FAQ: students placed in a dream company may not sit for further drives."
+  },
+  {
+   "id": "D24",
+   "text": "Examination cell backlog report (official, issued 2026-11-03): Arjun Kapradia (CS22-195) has 1 active backlog."
+  },
+  {
+   "id": "D25",
+   "text": "Club record: Arjun Kapradia (CS22-195) is the treasurer of the robotics club."
+  }
+ ],
+ "expected": {
+  "decision": "eligible",
+  "accepted_evidence_sets": [
+   [
+    "D22",
+    "D1",
+    "D13"
+   ]
+  ]
+ },
+ "category": "correction_flip",
+ "note": "backlog record corrected 1->0 | gold keys: P+cgpa+backlogs_corr | map: P=D22, cgpa=D1, backlogs=D24, backlogs_corr=D13"
+}

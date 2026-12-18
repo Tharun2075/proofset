@@ -1,0 +1,116 @@
+{
+ "case_id": "cw-sf-03",
+ "question": "Kunal Gandhar (CS22-101) wants to apply to Pravon Energy. Is the student allowed to?",
+ "documents": [
+  {
+   "id": "D1",
+   "text": "Hostel office record: Kunal Gandhar (CS22-101) has paid the hostel fee for this semester."
+  },
+  {
+   "id": "D2",
+   "text": "Registrar transcript (official, issued 2026-11-03): Yash Kapradia (EE22-290) has a cumulative CGPA of 7.4."
+  },
+  {
+   "id": "D3",
+   "text": "Cultural fest volunteers must report to the student activity centre at 5 PM."
+  },
+  {
+   "id": "D4",
+   "text": "Registrar transcript (official, issued 2026-11-03): Jai Verlekar (EC22-198) has a cumulative CGPA of 6.8."
+  },
+  {
+   "id": "D5",
+   "text": "Sports committee: inter-branch cricket trials are on Saturday morning."
+  },
+  {
+   "id": "D6",
+   "text": "Placement office - DRAFT eligibility policy (not final) for the Zenkit Cloud drive: candidates need no more than 1 active backlogs and graduation in 2027."
+  },
+  {
+   "id": "D7",
+   "text": "Examination cell backlog report (official, issued 2026-11-03): Tanvi Nairvel (CV22-316) has 2 active backlogs."
+  },
+  {
+   "id": "D8",
+   "text": "Registrar transcript (official, issued 2026-11-03): Kunal Gandhar (CS22-101) has a cumulative CGPA of 7.5."
+  },
+  {
+   "id": "D9",
+   "text": "Library record: Kunal Gandhar (CS22-101) has one overdue book (fine INR 40)."
+  },
+  {
+   "id": "D10",
+   "text": "Placement office notice: the pre-placement talk for Zenkit Cloud is in Seminar Hall B at 3 PM on Friday."
+  },
+  {
+   "id": "D11",
+   "text": "Placement office notice: the aptitude test for Kestrel Soft will be online; the link is shared on the portal."
+  },
+  {
+   "id": "D12",
+   "text": "Placement office notice: dress code for Lumora Data interviews is formal."
+  },
+  {
+   "id": "D13",
+   "text": "Placement office - Eligibility policy (final) for the Fernway Logistics drive: candidates need graduation in 2026 and a CGPA of at least 7.5."
+  },
+  {
+   "id": "D14",
+   "text": "Placement office - DRAFT eligibility policy (not final) for the Cobaltix drive: candidates need zero active backlogs and a CGPA of at least 8.0."
+  },
+  {
+   "id": "D15",
+   "text": "Examination cell backlog report (official, issued 2026-11-03): Priya Mehtora (ME22-327) has 0 active backlogs."
+  },
+  {
+   "id": "D16",
+   "text": "Examination cell backlog report (official, issued 2026-11-03): Leela Joshwade (EC22-214) has 0 active backlogs."
+  },
+  {
+   "id": "D17",
+   "text": "Placement office - DRAFT eligibility policy (not final) for the Fernway Logistics drive: candidates need a CGPA of at least 8.0 and zero active backlogs."
+  },
+  {
+   "id": "D18",
+   "text": "Placement portal log: Kunal Gandhar (CS22-101) registered interest in the Zenkit Cloud drive."
+  },
+  {
+   "id": "D19",
+   "text": "Placement office - DRAFT eligibility policy (not final) for the Mirelle Health drive: candidates need graduation in 2026 and zero active backlogs."
+  },
+  {
+   "id": "D20",
+   "text": "Placement office - eligibility policy for the Pravon Energy drive: candidates need a CGPA of at least 7.0 and zero active backlogs."
+  },
+  {
+   "id": "D21",
+   "text": "Placement office - Eligibility policy (final) for the Quillon Tech drive: candidates need overall attendance of at least 70% and graduation in 2027."
+  },
+  {
+   "id": "D22",
+   "text": "Placement office notice: carry two printed copies of your resume to every interview."
+  },
+  {
+   "id": "D23",
+   "text": "Examination cell backlog report (official, issued 2026-11-03): Isha Rathmore (CV22-331) has 0 active backlogs."
+  },
+  {
+   "id": "D24",
+   "text": "Examination cell backlog report (official, issued 2026-11-03): Kunal Rathmore (EC22-473) has 0 active backlogs."
+  }
+ ],
+ "expected": {
+  "decision": "insufficient_info",
+  "accepted_evidence_sets": [
+   [
+    "D20"
+   ],
+   [
+    "D20",
+    "D8"
+   ]
+  ]
+ },
+ "category": "same_first_name",
+ "note": "backlog record exists only for the namesake | gold keys: P; P+cgpa | map: P=D20, cgpa=D8, SF_backlogs=D24"
+}

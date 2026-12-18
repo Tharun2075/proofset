@@ -1,0 +1,105 @@
+{
+ "case_id": "cw-bc-08",
+ "question": "Is Ruhi Kulvari (CS22-208) eligible for the Halvex Finance drive?",
+ "documents": [
+  {
+   "id": "D1",
+   "text": "Registrar transcript (official, issued 2026-11-03): Ruhi Kulvari (CS22-208) has a cumulative CGPA of 7.6."
+  },
+  {
+   "id": "D2",
+   "text": "Registrar transcript (official, issued 2026-11-03): Isha Dasgiri (EC22-183) has a cumulative CGPA of 6.0."
+  },
+  {
+   "id": "D3",
+   "text": "Placement office - eligibility policy for the Halvex Finance drive: candidates need a CGPA of at least 7.0 and graduation in 2026 and a completed AWS Cloud Practitioner certification."
+  },
+  {
+   "id": "D4",
+   "text": "Placement office - DRAFT eligibility policy (not final) for the Tarsel Robotics drive: candidates need zero active backlogs and graduation in 2027."
+  },
+  {
+   "id": "D5",
+   "text": "Placement office - DRAFT eligibility policy (not final) for the Mirelle Health drive: candidates need overall attendance of at least 75% and graduation in 2027."
+  },
+  {
+   "id": "D6",
+   "text": "Placement office - Eligibility policy (final) for the Zenkit Cloud drive: candidates need overall attendance of at least 80% and zero active backlogs."
+  },
+  {
+   "id": "D7",
+   "text": "Registrar transcript (official, issued 2026-11-03): Zara Gandhar (EE22-122) has a cumulative CGPA of 6.0."
+  },
+  {
+   "id": "D8",
+   "text": "Training and placement cell certificate register (official, issued 2026-11-03): Arjun Senthari (EC22-349) has completed the AWS Cloud Practitioner certification."
+  },
+  {
+   "id": "D9",
+   "text": "Placement office notice: Quillon Tech has postponed its drive by one week."
+  },
+  {
+   "id": "D10",
+   "text": "Sports committee: inter-branch cricket trials are on Saturday morning."
+  },
+  {
+   "id": "D11",
+   "text": "Exam cell notice: supplementary exam forms close on 25 November."
+  },
+  {
+   "id": "D12",
+   "text": "Training and placement cell certificate register (official, issued 2026-11-03): Ruhi Kulvari (CS22-208) has not completed the AWS Cloud Practitioner certification."
+  },
+  {
+   "id": "D13",
+   "text": "Registrar transcript (official, issued 2026-11-03): Zara Nairvel (IT22-302) has a cumulative CGPA of 6.2."
+  },
+  {
+   "id": "D14",
+   "text": "Club record: Ruhi Kulvari (CS22-208) is the treasurer of the robotics club."
+  },
+  {
+   "id": "D15",
+   "text": "Academic section record (official, issued 2026-11-03): Omar Mehtora (CS22-299) is expected to graduate in 2026."
+  },
+  {
+   "id": "D16",
+   "text": "Sports committee record: Ruhi Kulvari (CS22-208) played in the inter-branch football final."
+  },
+  {
+   "id": "D17",
+   "text": "Placement office notice: dress code for Tarsel Robotics interviews is formal."
+  },
+  {
+   "id": "D18",
+   "text": "Placement office notice: the aptitude test for Pravon Energy will be online; the link is shared on the portal."
+  },
+  {
+   "id": "D19",
+   "text": "Academic section record (official, issued 2026-11-03): Ruhi Kulvari (CS22-208) is expected to graduate in 2026."
+  },
+  {
+   "id": "D20",
+   "text": "Registrar transcript (official, issued 2026-11-03): Jai Pillaram (CS22-104) has a cumulative CGPA of 9.2."
+  },
+  {
+   "id": "D21",
+   "text": "Placement office notice: the aptitude test for Tarsel Robotics will be online; the link is shared on the portal."
+  },
+  {
+   "id": "D22",
+   "text": "Academic section record (official, issued 2026-11-03): Ravi Gandhar (IT22-349) is expected to graduate in 2026."
+  }
+ ],
+ "expected": {
+  "decision": "ineligible",
+  "accepted_evidence_sets": [
+   [
+    "D3",
+    "D12"
+   ]
+  ]
+ },
+ "category": "beyond_criteria",
+ "note": "cert register says not completed | gold keys: P+cert | map: P=D3, cgpa=D1, grad_year=D19, cert=D12"
+}

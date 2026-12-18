@@ -1,0 +1,125 @@
+{
+ "case_id": "cw-sf-04",
+ "question": "Sylvar Games drive: confirm if Priya Dasgiri (CS22-138) can be allowed in.",
+ "documents": [
+  {
+   "id": "D1",
+   "text": "Placement office notice: the aptitude test for Quillon Tech will be online; the link is shared on the portal."
+  },
+  {
+   "id": "D2",
+   "text": "Examination cell backlog report (official, issued 2026-11-03): Ilan Iyengarth (IT22-269) has 0 active backlogs."
+  },
+  {
+   "id": "D3",
+   "text": "Registrar transcript (official, issued 2026-11-03): Neel Kulvari (EE22-138) has a cumulative CGPA of 9.4."
+  },
+  {
+   "id": "D4",
+   "text": "Examination cell backlog report (official, issued 2026-11-03): Kunal Shahdev (EE22-354) has 0 active backlogs."
+  },
+  {
+   "id": "D5",
+   "text": "Examination cell backlog report (official, issued 2026-11-03): Ruhi Gandhar (ME22-285) has 1 active backlog."
+  },
+  {
+   "id": "D6",
+   "text": "Registrar transcript (official, issued 2026-11-03): Priya Gandhar (EC22-474) has a cumulative CGPA of 7.8."
+  },
+  {
+   "id": "D7",
+   "text": "Placement portal log: Priya Dasgiri (CS22-138) registered interest in the Halvex Finance drive."
+  },
+  {
+   "id": "D8",
+   "text": "Registrar transcript (official, issued 2026-11-03): Advik Pillaram (CV22-364) has a cumulative CGPA of 6.1."
+  },
+  {
+   "id": "D9",
+   "text": "Examination cell backlog report (official, issued 2026-11-03): Zara Kulvari (ME22-320) has 2 active backlogs."
+  },
+  {
+   "id": "D10",
+   "text": "Registrar transcript (official, issued 2026-11-03): Meera Kapradia (EE22-119) has a cumulative CGPA of 7.3."
+  },
+  {
+   "id": "D11",
+   "text": "Library notice: books borrowed before 1 November must be returned this week."
+  },
+  {
+   "id": "D12",
+   "text": "Registrar transcript (official, issued 2026-11-03): Devan Kulvari (EC22-170) has a cumulative CGPA of 7.3."
+  },
+  {
+   "id": "D13",
+   "text": "Placement office - eligibility policy for the Sylvar Games drive: candidates need a CGPA of at least 7.0 and zero active backlogs."
+  },
+  {
+   "id": "D14",
+   "text": "Examination cell backlog report (official, issued 2026-11-03): Priya Dasgiri (CS22-138) has 1 active backlog."
+  },
+  {
+   "id": "D15",
+   "text": "Placement office notice: dress code for Fernway Logistics interviews is formal."
+  },
+  {
+   "id": "D16",
+   "text": "Examination cell backlog report (official, issued 2026-11-03): Tara Dasgiri (CV22-173) has 0 active backlogs."
+  },
+  {
+   "id": "D17",
+   "text": "Registrar transcript (official, issued 2026-11-03): Keya Mehtora (CS22-273) has a cumulative CGPA of 5.5."
+  },
+  {
+   "id": "D18",
+   "text": "Placement office - Eligibility policy (final) for the Lumora Data drive: candidates need graduation in 2027 and overall attendance of at least 70%."
+  },
+  {
+   "id": "D19",
+   "text": "Registrar transcript (official, issued 2026-11-03): Tara Menonkar (ME22-257) has a cumulative CGPA of 6.6."
+  },
+  {
+   "id": "D20",
+   "text": "Examination cell backlog report (official, issued 2026-11-03): Keya Senthari (CV22-201) has 1 active backlog."
+  },
+  {
+   "id": "D21",
+   "text": "Cultural fest volunteers must report to the student activity centre at 5 PM."
+  },
+  {
+   "id": "D22",
+   "text": "Examination cell backlog report (official, issued 2026-11-03): Priya Gandhar (EC22-474) has 0 active backlogs."
+  },
+  {
+   "id": "D23",
+   "text": "Placement office notice: the aptitude test for Cobaltix will be online; the link is shared on the portal."
+  },
+  {
+   "id": "D24",
+   "text": "Exam cell notice: supplementary exam forms close on 25 November."
+  },
+  {
+   "id": "D25",
+   "text": "Registrar transcript (official, issued 2026-11-03): Priya Dasgiri (CS22-138) has a cumulative CGPA of 7.8."
+  },
+  {
+   "id": "D26",
+   "text": "Examination cell backlog report (official, issued 2026-11-03): Ilan Senthari (CV22-278) has 1 active backlog."
+  },
+  {
+   "id": "D27",
+   "text": "Placement office FAQ: students placed in a dream company may not sit for further drives."
+  }
+ ],
+ "expected": {
+  "decision": "ineligible",
+  "accepted_evidence_sets": [
+   [
+    "D13",
+    "D14"
+   ]
+  ]
+ },
+ "category": "same_first_name",
+ "note": "namesake clean, target has 1 backlog | gold keys: P+backlogs | map: P=D13, cgpa=D25, backlogs=D14, SF_backlogs=D22, SF_cgpa=D6"
+}

@@ -1,0 +1,126 @@
+{
+ "case_id": "cw-bc-05",
+ "question": "Has Yash Pillaram (CS22-397) cleared the Lumora Data eligibility criteria?",
+ "documents": [
+  {
+   "id": "D1",
+   "text": "Library notice: books borrowed before 1 November must be returned this week."
+  },
+  {
+   "id": "D2",
+   "text": "Placement office notice: dress code for Brightpath Software interviews is formal."
+  },
+  {
+   "id": "D3",
+   "text": "Training and placement cell certificate register (official, issued 2026-11-03): Kunal Kulvari (EE22-150) has completed the Oracle SQL Associate certification."
+  },
+  {
+   "id": "D4",
+   "text": "Registrar transcript (official, issued 2026-11-03): Tanvi Nairvel (ME22-152) has a cumulative CGPA of 9.1."
+  },
+  {
+   "id": "D5",
+   "text": "Placement office - eligibility policy for the Lumora Data drive: candidates need a CGPA of at least 6.5 and a completed Oracle SQL Associate certification."
+  },
+  {
+   "id": "D6",
+   "text": "Training and placement cell certificate register (official, issued 2026-11-03): Leela Shahdev (ME22-327) has completed the Oracle SQL Associate certification."
+  },
+  {
+   "id": "D7",
+   "text": "Examination cell backlog report (official, issued 2026-11-03): Arav Kapradia (IT22-189) has 0 active backlogs."
+  },
+  {
+   "id": "D8",
+   "text": "Registrar transcript (official, issued 2026-11-03): Isha Senthari (CS22-124) has a cumulative CGPA of 7.1."
+  },
+  {
+   "id": "D9",
+   "text": "Placement office notice: carry two printed copies of your resume to every interview."
+  },
+  {
+   "id": "D10",
+   "text": "Placement portal log: Yash Pillaram (CS22-397) registered interest in the Orbit Labs drive."
+  },
+  {
+   "id": "D11",
+   "text": "Placement office - Eligibility policy (final) for the Sylvar Games drive: candidates need zero active backlogs and overall attendance of at least 75%."
+  },
+  {
+   "id": "D12",
+   "text": "Placement portal log: Yash Pillaram (CS22-397) registered interest in the Nexa Systems drive."
+  },
+  {
+   "id": "D13",
+   "text": "Registrar transcript (official, issued 2026-11-03): Yash Pillaram (CS22-397) has a cumulative CGPA of 7.0."
+  },
+  {
+   "id": "D14",
+   "text": "Registrar transcript (official, issued 2026-11-03): Nila Verlekar (EC22-108) has a cumulative CGPA of 5.8."
+  },
+  {
+   "id": "D15",
+   "text": "Registrar transcript (official, issued 2026-11-03): Sana Pillaram (CS22-349) has a cumulative CGPA of 6.8."
+  },
+  {
+   "id": "D16",
+   "text": "Training and placement cell certificate register (official, issued 2026-11-03): Yash Pillaram (CS22-397) has completed the Oracle SQL Associate certification."
+  },
+  {
+   "id": "D17",
+   "text": "Training and placement cell certificate register (official, issued 2026-11-03): Farah Mehtora (IT22-200) has completed the Oracle SQL Associate certification."
+  },
+  {
+   "id": "D18",
+   "text": "Registrar transcript (official, issued 2026-11-03): Kunal Rathmore (ME22-399) has a cumulative CGPA of 8.0."
+  },
+  {
+   "id": "D19",
+   "text": "Placement office - Eligibility policy (final) for the Kestrel Soft drive: candidates need a CGPA of at least 6.5 and overall attendance of at least 70%."
+  },
+  {
+   "id": "D20",
+   "text": "Registrar transcript (official, issued 2026-11-03): Sahil Senthari (IT22-248) has a cumulative CGPA of 7.9."
+  },
+  {
+   "id": "D21",
+   "text": "Placement office - DRAFT eligibility policy (not final) for the Brightpath Software drive: candidates need overall attendance of at least 80% and graduation in 2026."
+  },
+  {
+   "id": "D22",
+   "text": "Cultural fest volunteers must report to the student activity centre at 5 PM."
+  },
+  {
+   "id": "D23",
+   "text": "Club record: Yash Pillaram (CS22-397) is the treasurer of the robotics club."
+  },
+  {
+   "id": "D24",
+   "text": "Examination cell backlog report (official, issued 2026-11-03): Leela Shahdev (ME22-206) has 0 active backlogs."
+  },
+  {
+   "id": "D25",
+   "text": "Exam cell notice: supplementary exam forms close on 25 November."
+  },
+  {
+   "id": "D26",
+   "text": "Registrar transcript (official, issued 2026-11-03): Tara Mehtora (CS22-318) has a cumulative CGPA of 6.3."
+  },
+  {
+   "id": "D27",
+   "text": "Training and placement cell certificate register (official, issued 2026-11-03): Jai Bosekar (CS22-101) has not completed the Oracle SQL Associate certification."
+  }
+ ],
+ "expected": {
+  "decision": "eligible",
+  "accepted_evidence_sets": [
+   [
+    "D5",
+    "D13",
+    "D16"
+   ]
+  ]
+ },
+ "category": "beyond_criteria",
+ "note": "cert completed | gold keys: P+cgpa+cert | map: P=D5, cgpa=D13, cert=D16"
+}

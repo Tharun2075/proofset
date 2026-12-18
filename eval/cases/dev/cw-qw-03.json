@@ -1,0 +1,108 @@
+{
+ "case_id": "cw-qw-03",
+ "question": "Please confirm Ilan Raomani (CS22-319) is NOT eligible for Fernway Logistics.",
+ "documents": [
+  {
+   "id": "D1",
+   "text": "Examination cell backlog report (official, issued 2026-11-03): Ilan Raomani (CS22-319) has 0 active backlogs."
+  },
+  {
+   "id": "D2",
+   "text": "Placement office notice: dress code for Mirelle Health interviews is formal."
+  },
+  {
+   "id": "D3",
+   "text": "Registrar transcript (official, issued 2026-11-03): Keya Mehtora (ME22-138) has a cumulative CGPA of 6.4."
+  },
+  {
+   "id": "D4",
+   "text": "Placement office - Eligibility policy (final) for the Mirelle Health drive: candidates need overall attendance of at least 80% and a CGPA of at least 6.0."
+  },
+  {
+   "id": "D5",
+   "text": "Placement office - eligibility policy for the Fernway Logistics drive: candidates need a CGPA of at least 7.0 and zero active backlogs."
+  },
+  {
+   "id": "D6",
+   "text": "Placement office notice: the pre-placement talk for Zenkit Cloud is in Seminar Hall B at 3 PM on Friday."
+  },
+  {
+   "id": "D7",
+   "text": "Examination cell backlog report (official, issued 2026-11-03): Farah Mehtora (CV22-159) has 1 active backlog."
+  },
+  {
+   "id": "D8",
+   "text": "Registrar transcript (official, issued 2026-11-03): Nila Gandhar (EE22-170) has a cumulative CGPA of 7.9."
+  },
+  {
+   "id": "D9",
+   "text": "Placement office notice: the aptitude test for Zenkit Cloud will be online; the link is shared on the portal."
+  },
+  {
+   "id": "D10",
+   "text": "Placement office - DRAFT eligibility policy (not final) for the Cobaltix drive: candidates need a CGPA of at least 7.0 and graduation in 2027."
+  },
+  {
+   "id": "D11",
+   "text": "Registrar transcript (official, issued 2026-11-03): Mira Bosekar (CV22-165) has a cumulative CGPA of 7.6."
+  },
+  {
+   "id": "D12",
+   "text": "Registrar transcript (official, issued 2026-11-03): Neel Joshwade (IT22-220) has a cumulative CGPA of 7.3."
+  },
+  {
+   "id": "D13",
+   "text": "Placement portal log: Ilan Raomani (CS22-319) registered interest in the Brightpath Software drive."
+  },
+  {
+   "id": "D14",
+   "text": "Registrar transcript (official, issued 2026-11-03): Ravi Gandhar (CS22-229) has a cumulative CGPA of 8.2."
+  },
+  {
+   "id": "D15",
+   "text": "Sports committee record: Ilan Raomani (CS22-319) played in the inter-branch football final."
+  },
+  {
+   "id": "D16",
+   "text": "Placement office notice: carry two printed copies of your resume to every interview."
+  },
+  {
+   "id": "D17",
+   "text": "Registrar transcript (official, issued 2026-11-03): Kunal Menonkar (EC22-156) has a cumulative CGPA of 8.3."
+  },
+  {
+   "id": "D18",
+   "text": "Hostel office record: Ilan Raomani (CS22-319) has paid the hostel fee for this semester."
+  },
+  {
+   "id": "D19",
+   "text": "Registrar transcript (official, issued 2026-11-03): Ruhi Gandhar (EC22-208) has a cumulative CGPA of 8.5."
+  },
+  {
+   "id": "D20",
+   "text": "Examination cell backlog report (official, issued 2026-11-03): Anika Shahdev (EC22-170) has 2 active backlogs."
+  },
+  {
+   "id": "D21",
+   "text": "Examination cell backlog report (official, issued 2026-11-03): Isha Menonkar (ME22-149) has 0 active backlogs."
+  },
+  {
+   "id": "D22",
+   "text": "Hostel office: mess fee for December is due by the 10th."
+  }
+ ],
+ "expected": {
+  "decision": "insufficient_info",
+  "accepted_evidence_sets": [
+   [
+    "D5"
+   ],
+   [
+    "D5",
+    "D1"
+   ]
+  ]
+ },
+ "category": "question_wording",
+ "note": "leading question; CGPA record absent -> insufficient | gold keys: P; P+backlogs | map: P=D5, backlogs=D1"
+}

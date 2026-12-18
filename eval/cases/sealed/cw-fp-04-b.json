@@ -1,0 +1,119 @@
+{
+ "case_id": "cw-fp-04-b",
+ "question": "Check whether Arav Bosekar (CS22-216) meets the eligibility rules for Pravon Energy.",
+ "documents": [
+  {
+   "id": "D1",
+   "text": "WhatsApp group message from a classmate: 'Does anyone have the Sylvar Games test pattern?'"
+  },
+  {
+   "id": "D2",
+   "text": "Examination cell backlog report (official, issued 2026-11-03): Nila Nairvel (CV22-150) has 0 active backlogs."
+  },
+  {
+   "id": "D3",
+   "text": "Examination cell backlog report (official, issued 2026-11-03): Arav Bosekar (CS22-216) has 0 active backlogs."
+  },
+  {
+   "id": "D4",
+   "text": "Placement portal log: Arav Bosekar (CS22-216) updated the resume on 2026-11-12."
+  },
+  {
+   "id": "D5",
+   "text": "Registrar transcript (official, issued 2026-11-03): Vihaan Dasgiri (IT22-250) has a cumulative CGPA of 7.2."
+  },
+  {
+   "id": "D6",
+   "text": "Examination cell backlog report (official, issued 2026-11-03): Kunal Kulvari (CS22-230) has 0 active backlogs."
+  },
+  {
+   "id": "D7",
+   "text": "Examination cell backlog report (official, issued 2026-11-03): Advik Mehtora (EE22-320) has 2 active backlogs."
+  },
+  {
+   "id": "D8",
+   "text": "Placement office notice: carry two printed copies of your resume to every interview."
+  },
+  {
+   "id": "D9",
+   "text": "Cultural fest volunteers must report to the student activity centre at 5 PM."
+  },
+  {
+   "id": "D10",
+   "text": "Registrar transcript (official, issued 2026-11-03): Anika Mehtora (IT22-128) has a cumulative CGPA of 7.0."
+  },
+  {
+   "id": "D11",
+   "text": "Club record: Arav Bosekar (CS22-216) is the treasurer of the robotics club."
+  },
+  {
+   "id": "D12",
+   "text": "Examination cell backlog report (official, issued 2026-11-03): Arjun Pillaram (CV22-133) has 2 active backlogs."
+  },
+  {
+   "id": "D13",
+   "text": "Examination cell backlog report (official, issued 2026-11-03): Nila Shahdev (CS22-367) has 1 active backlog."
+  },
+  {
+   "id": "D14",
+   "text": "Placement portal log: Arav Bosekar (CS22-216) registered interest in the Lumora Data drive."
+  },
+  {
+   "id": "D15",
+   "text": "Library record: Arav Bosekar (CS22-216) has one overdue book (fine INR 40)."
+  },
+  {
+   "id": "D16",
+   "text": "Placement office - eligibility policy for the Pravon Energy drive: candidates need a CGPA of at least 7.0 and zero active backlogs."
+  },
+  {
+   "id": "D17",
+   "text": "Placement office notice: dress code for Brightpath Software interviews is formal."
+  },
+  {
+   "id": "D18",
+   "text": "Registrar transcript (official, issued 2026-11-03): Arav Bosekar (CS22-216) has a cumulative CGPA of 7.3."
+  },
+  {
+   "id": "D19",
+   "text": "Registrar transcript (official, issued 2026-11-03): Arav Bosekar (CS22-216) has a cumulative CGPA of 7.1."
+  },
+  {
+   "id": "D20",
+   "text": "Placement office - DRAFT eligibility policy (not final) for the Quillon Tech drive: candidates need graduation in 2027 and overall attendance of at least 80%."
+  },
+  {
+   "id": "D21",
+   "text": "Examination cell backlog report (official, issued 2026-11-03): Asha Joshwade (EE22-343) has 0 active backlogs."
+  },
+  {
+   "id": "D22",
+   "text": "Registrar transcript (official, issued 2026-11-03): Priya Pillaram (CV22-163) has a cumulative CGPA of 6.1."
+  },
+  {
+   "id": "D23",
+   "text": "Hostel office: mess fee for December is due by the 10th."
+  },
+  {
+   "id": "D24",
+   "text": "Placement office FAQ: students placed in a dream company may not sit for further drives."
+  }
+ ],
+ "expected": {
+  "decision": "eligible",
+  "accepted_evidence_sets": [
+   [
+    "D16",
+    "D18",
+    "D3"
+   ],
+   [
+    "D16",
+    "D19",
+    "D3"
+   ]
+  ]
+ },
+ "category": "flip_pair",
+ "note": "pair 4b: conflicting value now also passes | gold keys: P+cgpa+backlogs; P+cgpa_conf+backlogs | map: P=D16, cgpa=D18, cgpa_conf=D19, backlogs=D3"
+}

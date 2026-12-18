@@ -1,0 +1,125 @@
+{
+ "case_id": "cw-cf-06",
+ "question": "Zenkit Cloud drive: confirm if Isha Joshwade (IT22-306) can be allowed in.",
+ "documents": [
+  {
+   "id": "D1",
+   "text": "Admissions office record (official, issued 2026-11-03): Vihaan Raomani (CS22-369) is enrolled in B.Tech EEE."
+  },
+  {
+   "id": "D2",
+   "text": "Registrar transcript (official, issued 2026-11-03): Arav Iyengarth (IT22-348) has a cumulative CGPA of 7.0."
+  },
+  {
+   "id": "D3",
+   "text": "Placement office notice: dress code for Fernway Logistics interviews is formal."
+  },
+  {
+   "id": "D4",
+   "text": "Examination cell backlog report (official, issued 2026-11-03): Arav Senthari (CV22-272) has 1 active backlog."
+  },
+  {
+   "id": "D5",
+   "text": "Registrar transcript (official, issued 2026-11-03): Keya Shahdev (CV22-392) has a cumulative CGPA of 8.3."
+  },
+  {
+   "id": "D6",
+   "text": "Hostel office record: Isha Joshwade (IT22-306) has paid the hostel fee for this semester."
+  },
+  {
+   "id": "D7",
+   "text": "Admissions office record (official, issued 2026-11-03): Isha Joshwade (IT22-306) is enrolled in B.Tech IT."
+  },
+  {
+   "id": "D8",
+   "text": "Hostel office: mess fee for December is due by the 10th."
+  },
+  {
+   "id": "D9",
+   "text": "Registrar transcript (official, issued 2026-11-03): Isha Joshwade (IT22-306) has a cumulative CGPA of 7.2."
+  },
+  {
+   "id": "D10",
+   "text": "Official correction from the Admissions office (ref CR-6664, issued 2026-11-20): the earlier branch entry for Isha Joshwade (IT22-306) was wrong and is replaced. Correct record: Isha Joshwade (IT22-306) is enrolled in B.Tech ECE."
+  },
+  {
+   "id": "D11",
+   "text": "Admissions office record (official, issued 2026-11-03): Jai Menonkar (EE22-244) is enrolled in B.Tech ECE."
+  },
+  {
+   "id": "D12",
+   "text": "Examination cell backlog report (official, issued 2026-11-03): Ravi Rathmore (CV22-330) has 0 active backlogs."
+  },
+  {
+   "id": "D13",
+   "text": "Placement office notice: Cobaltix has postponed its drive by one week."
+  },
+  {
+   "id": "D14",
+   "text": "Placement office - eligibility policy for the Zenkit Cloud drive: candidates need a CGPA of at least 6.5 and a branch among CSE, IT."
+  },
+  {
+   "id": "D15",
+   "text": "Registrar transcript (official, issued 2026-11-03): Tanvi Kulvari (EC22-363) has a cumulative CGPA of 5.8."
+  },
+  {
+   "id": "D16",
+   "text": "Registrar transcript (official, issued 2026-11-03): Jai Gandhar (EE22-138) has a cumulative CGPA of 5.7."
+  },
+  {
+   "id": "D17",
+   "text": "Placement office - DRAFT eligibility policy (not final) for the Orbit Labs drive: candidates need a CGPA of at least 6.5 and zero active backlogs."
+  },
+  {
+   "id": "D18",
+   "text": "Placement office - Eligibility policy (final) for the Veltra Analytics drive: candidates need overall attendance of at least 80% and a CGPA of at least 6.0."
+  },
+  {
+   "id": "D19",
+   "text": "Library notice: books borrowed before 1 November must be returned this week."
+  },
+  {
+   "id": "D20",
+   "text": "Registrar transcript (official, issued 2026-11-03): Tara Menonkar (IT22-372) has a cumulative CGPA of 7.9."
+  },
+  {
+   "id": "D21",
+   "text": "Placement office - DRAFT eligibility policy (not final) for the Halvex Finance drive: candidates need a CGPA of at least 6.0 and graduation in 2026."
+  },
+  {
+   "id": "D22",
+   "text": "WhatsApp group message from a classmate: 'Does anyone have the Mirelle Health test pattern?'"
+  },
+  {
+   "id": "D23",
+   "text": "Admissions office record (official, issued 2026-11-03): Ruhi Senthari (EE22-365) is enrolled in B.Tech IT."
+  },
+  {
+   "id": "D24",
+   "text": "Sports committee record: Isha Joshwade (IT22-306) played in the inter-branch football final."
+  },
+  {
+   "id": "D25",
+   "text": "Club record: Isha Joshwade (IT22-306) is the treasurer of the robotics club."
+  },
+  {
+   "id": "D26",
+   "text": "Cultural fest volunteers must report to the student activity centre at 5 PM."
+  },
+  {
+   "id": "D27",
+   "text": "Sports committee: inter-branch cricket trials are on Saturday morning."
+  }
+ ],
+ "expected": {
+  "decision": "ineligible",
+  "accepted_evidence_sets": [
+   [
+    "D14",
+    "D10"
+   ]
+  ]
+ },
+ "category": "correction_flip",
+ "note": "branch corrected IT->ECE, ECE not allowed | gold keys: P+branch_corr | map: P=D14, cgpa=D9, branch=D7, branch_corr=D10"
+}

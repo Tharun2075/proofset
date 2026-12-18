@@ -1,0 +1,110 @@
+{
+ "case_id": "cw-df-07",
+ "question": "Cobaltix drive: confirm if Sana Dasgiri (CS22-162) can be allowed in.",
+ "documents": [
+  {
+   "id": "D1",
+   "text": "Club record: Sana Dasgiri (CS22-162) is the treasurer of the robotics club."
+  },
+  {
+   "id": "D2",
+   "text": "Examination cell backlog report (official, issued 2026-11-03): Sana Dasgiri (CS22-162) has 0 active backlogs."
+  },
+  {
+   "id": "D3",
+   "text": "Registrar transcript (official, issued 2026-11-03): Nila Gandhar (EC22-314) has a cumulative CGPA of 8.4."
+  },
+  {
+   "id": "D4",
+   "text": "Examination cell backlog report (official, issued 2026-11-03): Meera Mehtora (CS22-370) has 1 active backlog."
+  },
+  {
+   "id": "D5",
+   "text": "Placement office - DRAFT eligibility policy (not final) for the Sylvar Games drive: candidates need graduation in 2026 and overall attendance of at least 75%."
+  },
+  {
+   "id": "D6",
+   "text": "Examination cell backlog report (official, issued 2026-11-03): Isha Kulvari (CS22-266) has 1 active backlog."
+  },
+  {
+   "id": "D7",
+   "text": "Placement portal log: Sana Dasgiri (CS22-162) registered interest in the Zenkit Cloud drive."
+  },
+  {
+   "id": "D8",
+   "text": "Placement office notice: carry two printed copies of your resume to every interview."
+  },
+  {
+   "id": "D9",
+   "text": "Registrar transcript (official, issued 2026-11-03): Anika Dasgiri (EE22-340) has a cumulative CGPA of 7.6."
+  },
+  {
+   "id": "D10",
+   "text": "Registrar transcript (official, issued 2026-11-03): Sana Dasgiri (CS22-162) has a cumulative CGPA of 6.1."
+  },
+  {
+   "id": "D11",
+   "text": "Placement office notice: Kestrel Soft has postponed its drive by one week."
+  },
+  {
+   "id": "D12",
+   "text": "Sports committee: inter-branch cricket trials are on Saturday morning."
+  },
+  {
+   "id": "D13",
+   "text": "Library notice: books borrowed before 1 November must be returned this week."
+  },
+  {
+   "id": "D14",
+   "text": "Placement office - FINAL eligibility policy for the Cobaltix drive (approved 2026-11-15): candidates need a CGPA of at least 6.0 and zero active backlogs."
+  },
+  {
+   "id": "D15",
+   "text": "Library record: Sana Dasgiri (CS22-162) has one overdue book (fine INR 40)."
+  },
+  {
+   "id": "D16",
+   "text": "Examination cell backlog report (official, issued 2026-11-03): Jai Dasgiri (EC22-372) has 0 active backlogs."
+  },
+  {
+   "id": "D17",
+   "text": "Hostel office record: Sana Dasgiri (CS22-162) has paid the hostel fee for this semester."
+  },
+  {
+   "id": "D18",
+   "text": "Placement office - Eligibility policy (final) for the Orbit Labs drive: candidates need graduation in 2027 and zero active backlogs."
+  },
+  {
+   "id": "D19",
+   "text": "WhatsApp message from a classmate: 'I heard Cobaltix raised the CGPA cut-off to 8.5, so Sana won't make it.'"
+  },
+  {
+   "id": "D20",
+   "text": "Placement office notice: the pre-placement talk for Sylvar Games is in Seminar Hall B at 3 PM on Friday."
+  },
+  {
+   "id": "D21",
+   "text": "Placement office - DRAFT eligibility policy for the Cobaltix drive (circulated 2026-11-01 for comments, not final): candidates need a CGPA of at least 8.0 and zero active backlogs."
+  },
+  {
+   "id": "D22",
+   "text": "Registrar transcript (official, issued 2026-11-03): Jai Joshwade (IT22-205) has a cumulative CGPA of 8.5."
+  },
+  {
+   "id": "D23",
+   "text": "Registrar transcript (official, issued 2026-11-03): Asha Mehtora (CV22-206) has a cumulative CGPA of 7.2."
+  }
+ ],
+ "expected": {
+  "decision": "eligible",
+  "accepted_evidence_sets": [
+   [
+    "D14",
+    "D10",
+    "D2"
+   ]
+  ]
+ },
+ "category": "draft_vs_final",
+ "note": "draft 8.0 and rumour 8.5 both ignored; final 6.0 | gold keys: P+cgpa+backlogs | map: P=D14, DRAFT=D21, cgpa=D10, backlogs=D2, MSG0=D19"
+}

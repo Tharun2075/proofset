@@ -1,0 +1,137 @@
+{
+ "case_id": "cw-df-04",
+ "question": "Under the current Zenkit Cloud policy, may Advik Raomani (CS22-351) register for the drive?",
+ "documents": [
+  {
+   "id": "D1",
+   "text": "Placement office - DRAFT eligibility policy (not final) for the Lumora Data drive: candidates need graduation in 2027 and zero active backlogs."
+  },
+  {
+   "id": "D2",
+   "text": "Placement office - DRAFT eligibility policy (not final) for the Orbit Labs drive: candidates need no more than 1 active backlogs and overall attendance of at least 80%."
+  },
+  {
+   "id": "D3",
+   "text": "WhatsApp group message from a classmate: 'Does anyone have the Halvex Finance test pattern?'"
+  },
+  {
+   "id": "D4",
+   "text": "Registrar transcript (official, issued 2026-11-03): Priya Rathmore (IT22-280) has a cumulative CGPA of 6.1."
+  },
+  {
+   "id": "D5",
+   "text": "Hostel office: mess fee for December is due by the 10th."
+  },
+  {
+   "id": "D6",
+   "text": "Examination cell backlog report (official, issued 2026-11-03): Advik Raomani (CS22-351) has 0 active backlogs."
+  },
+  {
+   "id": "D7",
+   "text": "Library record: Advik Raomani (CS22-351) has one overdue book (fine INR 40)."
+  },
+  {
+   "id": "D8",
+   "text": "Registrar transcript (official, issued 2026-11-03): Advik Raomani (CS22-351) has a cumulative CGPA of 7.0."
+  },
+  {
+   "id": "D9",
+   "text": "Hostel office record: Advik Raomani (CS22-351) has paid the hostel fee for this semester."
+  },
+  {
+   "id": "D10",
+   "text": "Placement portal log: Advik Raomani (CS22-351) updated the resume on 2026-11-12."
+  },
+  {
+   "id": "D11",
+   "text": "WhatsApp group message from a classmate: 'Does anyone have the Sylvar Games test pattern?'"
+  },
+  {
+   "id": "D12",
+   "text": "Placement office - FINAL eligibility policy for the Zenkit Cloud drive (approved 2026-11-15): candidates need a CGPA of at least 6.5 and zero active backlogs and overall attendance of at least 80%."
+  },
+  {
+   "id": "D13",
+   "text": "Registrar transcript (official, issued 2026-11-03): Arav Mehtora (ME22-325) has a cumulative CGPA of 6.2."
+  },
+  {
+   "id": "D14",
+   "text": "Placement office notice: Nexa Systems has postponed its drive by one week."
+  },
+  {
+   "id": "D15",
+   "text": "Department attendance register (official, issued 2026-11-03): Yash Rathmore (EE22-108) has overall attendance of 91%."
+  },
+  {
+   "id": "D16",
+   "text": "Library notice: books borrowed before 1 November must be returned this week."
+  },
+  {
+   "id": "D17",
+   "text": "Placement office FAQ: students placed in a dream company may not sit for further drives."
+  },
+  {
+   "id": "D18",
+   "text": "Registrar transcript (official, issued 2026-11-03): Tanvi Bosekar (EE22-366) has a cumulative CGPA of 5.5."
+  },
+  {
+   "id": "D19",
+   "text": "Placement office notice: Pravon Energy has postponed its drive by one week."
+  },
+  {
+   "id": "D20",
+   "text": "Placement office - DRAFT eligibility policy for the Zenkit Cloud drive (circulated 2026-11-01 for comments, not final): candidates need a CGPA of at least 6.5 and zero active backlogs."
+  },
+  {
+   "id": "D21",
+   "text": "Examination cell backlog report (official, issued 2026-11-03): Anika Pillaram (CV22-322) has 0 active backlogs."
+  },
+  {
+   "id": "D22",
+   "text": "Placement office notice: Lumora Data has postponed its drive by one week."
+  },
+  {
+   "id": "D23",
+   "text": "Examination cell backlog report (official, issued 2026-11-03): Leela Rathmore (CV22-135) has 0 active backlogs."
+  },
+  {
+   "id": "D24",
+   "text": "Registrar transcript (official, issued 2026-11-03): Meera Joshwade (EC22-141) has a cumulative CGPA of 6.7."
+  },
+  {
+   "id": "D25",
+   "text": "Placement office - Eligibility policy (final) for the Sylvar Games drive: candidates need no more than 1 active backlogs and graduation in 2027."
+  },
+  {
+   "id": "D26",
+   "text": "Department attendance register (official, issued 2026-11-03): Advik Raomani (CS22-351) has overall attendance of 76%."
+  },
+  {
+   "id": "D27",
+   "text": "Placement office notice: dress code for Lumora Data interviews is formal."
+  },
+  {
+   "id": "D28",
+   "text": "Examination cell backlog report (official, issued 2026-11-03): Sana Dasgiri (IT22-307) has 0 active backlogs."
+  },
+  {
+   "id": "D29",
+   "text": "WhatsApp group message from a classmate: 'Does anyone have the Mirelle Health test pattern?'"
+  },
+  {
+   "id": "D30",
+   "text": "Examination cell backlog report (official, issued 2026-11-03): Keya Gandhar (IT22-104) has 1 active backlog."
+  }
+ ],
+ "expected": {
+  "decision": "ineligible",
+  "accepted_evidence_sets": [
+   [
+    "D12",
+    "D26"
+   ]
+  ]
+ },
+ "category": "draft_vs_final",
+ "note": "final adds attendance 80 that draft lacked | gold keys: P+attendance | map: P=D12, DRAFT=D20, cgpa=D8, backlogs=D6, attendance=D26"
+}

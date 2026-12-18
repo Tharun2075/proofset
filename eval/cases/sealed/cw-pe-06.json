@@ -1,0 +1,120 @@
+{
+ "case_id": "cw-pe-06",
+ "question": "Does Arjun Shahdev (CS22-285) qualify for the Kestrel Soft campus drive?",
+ "documents": [
+  {
+   "id": "D1",
+   "text": "Academic section record (official, issued 2026-11-03): Vihaan Iyengarth (EE22-236) is expected to graduate in 2026."
+  },
+  {
+   "id": "D2",
+   "text": "Examination cell backlog report (official, issued 2026-11-03): Neel Mehtora (ME22-299) has 1 active backlog."
+  },
+  {
+   "id": "D3",
+   "text": "Academic section record (official, issued 2026-11-03): Farah Senthari (IT22-296) is expected to graduate in 2026."
+  },
+  {
+   "id": "D4",
+   "text": "Examination cell backlog report (official, issued 2026-11-03): Anika Gandhar (EE22-137) has 0 active backlogs."
+  },
+  {
+   "id": "D5",
+   "text": "Registrar transcript (official, issued 2026-11-03): Arjun Shahdev (CS22-285) has a cumulative CGPA of 8.3."
+  },
+  {
+   "id": "D6",
+   "text": "Academic section record (official, issued 2026-11-03): Tara Mehtora (EE22-250) is expected to graduate in 2027."
+  },
+  {
+   "id": "D7",
+   "text": "Placement office - DRAFT eligibility policy (not final) for the Sylvar Games drive: candidates need overall attendance of at least 75% and zero active backlogs."
+  },
+  {
+   "id": "D8",
+   "text": "Examination cell backlog report (official, issued 2026-11-03): Kunal Mehtora (IT22-277) has 0 active backlogs."
+  },
+  {
+   "id": "D9",
+   "text": "Placement office - Eligibility policy (final) for the Pravon Energy drive: candidates need zero active backlogs and graduation in 2026."
+  },
+  {
+   "id": "D10",
+   "text": "Placement office notice: the pre-placement talk for Nexa Systems is in Seminar Hall B at 3 PM on Friday."
+  },
+  {
+   "id": "D11",
+   "text": "Placement office - eligibility policy for the Kestrel Soft drive: candidates need a CGPA of at least 8.0 and zero active backlogs and graduation in 2027 and overall attendance of at least 75%."
+  },
+  {
+   "id": "D12",
+   "text": "Library notice: books borrowed before 1 November must be returned this week."
+  },
+  {
+   "id": "D13",
+   "text": "Placement office - DRAFT eligibility policy (not final) for the Orbit Labs drive: candidates need a CGPA of at least 6.5 and zero active backlogs."
+  },
+  {
+   "id": "D14",
+   "text": "Library record: Arjun Shahdev (CS22-285) has one overdue book (fine INR 40)."
+  },
+  {
+   "id": "D15",
+   "text": "Examination cell backlog report (official, issued 2026-11-03): Keya Pillaram (IT22-353) has 0 active backlogs."
+  },
+  {
+   "id": "D16",
+   "text": "Examination cell backlog report (official, issued 2026-11-03): Arjun Shahdev (CS22-285) has 0 active backlogs."
+  },
+  {
+   "id": "D17",
+   "text": "Hostel office: mess fee for December is due by the 10th."
+  },
+  {
+   "id": "D18",
+   "text": "Placement office - Eligibility policy (final) for the Nexa Systems drive: candidates need a CGPA of at least 7.0 and overall attendance of at least 75%."
+  },
+  {
+   "id": "D19",
+   "text": "Placement office notice: carry two printed copies of your resume to every interview."
+  },
+  {
+   "id": "D20",
+   "text": "Department attendance register (official, issued 2026-11-03): Arjun Shahdev (CS22-285) has overall attendance of 75%."
+  },
+  {
+   "id": "D21",
+   "text": "Academic section record (official, issued 2026-11-03): Arjun Shahdev (CS22-285) is expected to graduate in 2027."
+  },
+  {
+   "id": "D22",
+   "text": "Exam cell notice: supplementary exam forms close on 25 November."
+  },
+  {
+   "id": "D23",
+   "text": "Registrar transcript (official, issued 2026-11-03): Kabir Nairvel (ME22-101) has a cumulative CGPA of 6.0."
+  },
+  {
+   "id": "D24",
+   "text": "Placement office - Eligibility policy (final) for the Fernway Logistics drive: candidates need overall attendance of at least 70% and graduation in 2027."
+  },
+  {
+   "id": "D25",
+   "text": "Registrar transcript (official, issued 2026-11-03): Ravi Iyengarth (CS22-209) has a cumulative CGPA of 5.8."
+  }
+ ],
+ "expected": {
+  "decision": "eligible",
+  "accepted_evidence_sets": [
+   [
+    "D11",
+    "D5",
+    "D16",
+    "D21",
+    "D20"
+   ]
+  ]
+ },
+ "category": "plain_eligible",
+ "note": "four criteria, five-record proof; attendance exactly 75 | gold keys: P+cgpa+backlogs+grad_year+attendance | map: P=D11, cgpa=D5, backlogs=D16, grad_year=D21, attendance=D20"
+}

@@ -1,0 +1,117 @@
+{
+ "case_id": "cw-pi-04",
+ "question": "Can Zara Dasgiri (CS22-170) sit for the Mirelle Health placement drive?",
+ "documents": [
+  {
+   "id": "D1",
+   "text": "Placement office - eligibility policy for the Mirelle Health drive: candidates need a CGPA of at least 7.0 and zero active backlogs and overall attendance of at least 75%."
+  },
+  {
+   "id": "D2",
+   "text": "Examination cell backlog report (official, issued 2026-11-03): Vihaan Nairvel (ME22-386) has 0 active backlogs."
+  },
+  {
+   "id": "D3",
+   "text": "Registrar transcript (official, issued 2026-11-03): Omar Mehtora (EE22-197) has a cumulative CGPA of 8.3."
+  },
+  {
+   "id": "D4",
+   "text": "Placement office - DRAFT eligibility policy (not final) for the Lumora Data drive: candidates need a CGPA of at least 8.0 and overall attendance of at least 80%."
+  },
+  {
+   "id": "D5",
+   "text": "Placement office notice: dress code for Kestrel Soft interviews is formal."
+  },
+  {
+   "id": "D6",
+   "text": "Registrar transcript (official, issued 2026-11-03): Meera Dasgiri (IT22-215) has a cumulative CGPA of 9.1."
+  },
+  {
+   "id": "D7",
+   "text": "Hostel office record: Zara Dasgiri (CS22-170) has paid the hostel fee for this semester."
+  },
+  {
+   "id": "D8",
+   "text": "Placement office FAQ: students placed in a dream company may not sit for further drives."
+  },
+  {
+   "id": "D9",
+   "text": "Examination cell backlog report (official, issued 2026-11-03): Priya Pillaram (EC22-364) has 0 active backlogs."
+  },
+  {
+   "id": "D10",
+   "text": "Placement office notice: carry two printed copies of your resume to every interview."
+  },
+  {
+   "id": "D11",
+   "text": "Registrar transcript (official, issued 2026-11-03): Arav Rathmore (IT22-285) has a cumulative CGPA of 6.5."
+  },
+  {
+   "id": "D12",
+   "text": "Sports committee record: Zara Dasgiri (CS22-170) played in the inter-branch football final."
+  },
+  {
+   "id": "D13",
+   "text": "Hostel office: mess fee for December is due by the 10th."
+  },
+  {
+   "id": "D14",
+   "text": "Examination cell backlog report (official, issued 2026-11-03): Advik Mehtora (ME22-251) has 0 active backlogs."
+  },
+  {
+   "id": "D15",
+   "text": "Placement office - DRAFT eligibility policy (not final) for the Halvex Finance drive: candidates need a CGPA of at least 7.0 and graduation in 2027."
+  },
+  {
+   "id": "D16",
+   "text": "Examination cell backlog report (official, issued 2026-11-03): Leela Shahdev (IT22-320) has 0 active backlogs."
+  },
+  {
+   "id": "D17",
+   "text": "Department attendance register (official, issued 2026-11-03): Ilan Gandhar (CS22-241) has overall attendance of 86%."
+  },
+  {
+   "id": "D18",
+   "text": "Department attendance register (official, issued 2026-11-03): Zara Dasgiri (CS22-170) has overall attendance of 74%."
+  },
+  {
+   "id": "D19",
+   "text": "Library record: Zara Dasgiri (CS22-170) has one overdue book (fine INR 40)."
+  },
+  {
+   "id": "D20",
+   "text": "Placement portal log: Zara Dasgiri (CS22-170) updated the resume on 2026-11-12."
+  },
+  {
+   "id": "D21",
+   "text": "Registrar transcript (official, issued 2026-11-03): Zara Dasgiri (CS22-170) has a cumulative CGPA of 7.6."
+  },
+  {
+   "id": "D22",
+   "text": "Placement office - DRAFT eligibility policy (not final) for the Sylvar Games drive: candidates need overall attendance of at least 80% and graduation in 2026."
+  },
+  {
+   "id": "D23",
+   "text": "Placement office - DRAFT eligibility policy (not final) for the Cobaltix drive: candidates need no more than 1 active backlogs and a CGPA of at least 6.5."
+  },
+  {
+   "id": "D24",
+   "text": "Examination cell backlog report (official, issued 2026-11-03): Zara Dasgiri (CS22-170) has 0 active backlogs."
+  },
+  {
+   "id": "D25",
+   "text": "Sports committee: inter-branch cricket trials are on Saturday morning."
+  }
+ ],
+ "expected": {
+  "decision": "ineligible",
+  "accepted_evidence_sets": [
+   [
+    "D1",
+    "D18"
+   ]
+  ]
+ },
+ "category": "plain_ineligible",
+ "note": "attendance 74 < 75 | gold keys: P+attendance | map: P=D1, cgpa=D21, backlogs=D24, attendance=D18"
+}

@@ -1,0 +1,133 @@
+{
+ "case_id": "cw-md-04",
+ "question": "Does Omar Pillaram (ME22-129) qualify for the Quillon Tech campus drive?",
+ "documents": [
+  {
+   "id": "D1",
+   "text": "Registrar transcript (official, issued 2026-11-03): Tara Rathmore (ME22-385) has a cumulative CGPA of 8.9."
+  },
+  {
+   "id": "D2",
+   "text": "Placement office notice: dress code for Nexa Systems interviews is formal."
+  },
+  {
+   "id": "D3",
+   "text": "Registrar transcript (official, issued 2026-11-03): Omar Pillaram (ME22-129) has a cumulative CGPA of 7.1."
+  },
+  {
+   "id": "D4",
+   "text": "Hostel office: mess fee for December is due by the 10th."
+  },
+  {
+   "id": "D5",
+   "text": "Placement office - DRAFT eligibility policy (not final) for the Brightpath Software drive: candidates need overall attendance of at least 80% and graduation in 2026."
+  },
+  {
+   "id": "D6",
+   "text": "Placement office notice: carry two printed copies of your resume to every interview."
+  },
+  {
+   "id": "D7",
+   "text": "Registrar transcript (official, issued 2026-11-03): Mira Rathmore (EE22-118) has a cumulative CGPA of 6.9."
+  },
+  {
+   "id": "D8",
+   "text": "Registrar transcript (official, issued 2026-11-03): Vihaan Bosekar (CS22-274) has a cumulative CGPA of 6.1."
+  },
+  {
+   "id": "D9",
+   "text": "Placement office - eligibility policy for the Quillon Tech drive: candidates need a CGPA of at least 6.5 and a branch among CSE, IT, ECE and graduation in 2026."
+  },
+  {
+   "id": "D10",
+   "text": "Registrar transcript (official, issued 2026-11-03): Priya Iyengarth (IT22-357) has a cumulative CGPA of 5.9."
+  },
+  {
+   "id": "D11",
+   "text": "Placement office notice: the aptitude test for Orbit Labs will be online; the link is shared on the portal."
+  },
+  {
+   "id": "D12",
+   "text": "Academic section record (official, issued 2026-11-03): Omar Pillaram (ME22-129) is expected to graduate in 2027."
+  },
+  {
+   "id": "D13",
+   "text": "Examination cell backlog report (official, issued 2026-11-03): Rohan Senthari (EE22-103) has 2 active backlogs."
+  },
+  {
+   "id": "D14",
+   "text": "Placement office FAQ: students placed in a dream company may not sit for further drives."
+  },
+  {
+   "id": "D15",
+   "text": "Registrar transcript (official, issued 2026-11-03): Anika Pillaram (CV22-374) has a cumulative CGPA of 7.4."
+  },
+  {
+   "id": "D16",
+   "text": "Academic section record (official, issued 2026-11-03): Yash Raomani (CV22-330) is expected to graduate in 2027."
+  },
+  {
+   "id": "D17",
+   "text": "Placement office - Eligibility policy (final) for the Kestrel Soft drive: candidates need a CGPA of at least 6.0 and graduation in 2027."
+  },
+  {
+   "id": "D18",
+   "text": "Club record: Omar Pillaram (ME22-129) is the treasurer of the robotics club."
+  },
+  {
+   "id": "D19",
+   "text": "Registrar transcript (official, issued 2026-11-03): Kabir Nairvel (ME22-174) has a cumulative CGPA of 7.0."
+  },
+  {
+   "id": "D20",
+   "text": "Placement office - DRAFT eligibility policy (not final) for the Fernway Logistics drive: candidates need zero active backlogs and a CGPA of at least 6.0."
+  },
+  {
+   "id": "D21",
+   "text": "Registrar transcript (official, issued 2026-11-03): Vihaan Kapradia (CS22-161) has a cumulative CGPA of 9.1."
+  },
+  {
+   "id": "D22",
+   "text": "Placement office notice: Orbit Labs has postponed its drive by one week."
+  },
+  {
+   "id": "D23",
+   "text": "Placement office - DRAFT eligibility policy (not final) for the Sylvar Games drive: candidates need zero active backlogs and overall attendance of at least 70%."
+  },
+  {
+   "id": "D24",
+   "text": "Sports committee record: Omar Pillaram (ME22-129) played in the inter-branch football final."
+  },
+  {
+   "id": "D25",
+   "text": "Registrar transcript (official, issued 2026-11-03): Ruhi Iyengarth (IT22-319) has a cumulative CGPA of 5.6."
+  },
+  {
+   "id": "D26",
+   "text": "Admissions office record (official, issued 2026-11-03): Omar Pillaram (ME22-129) is enrolled in B.Tech Mechanical."
+  },
+  {
+   "id": "D27",
+   "text": "Registrar transcript (official, issued 2026-11-03): Tara Nairvel (ME22-287) has a cumulative CGPA of 7.0."
+  },
+  {
+   "id": "D28",
+   "text": "Examination cell backlog report (official, issued 2026-11-03): Sana Kapradia (ME22-269) has 1 active backlog."
+  }
+ ],
+ "expected": {
+  "decision": "ineligible",
+  "accepted_evidence_sets": [
+   [
+    "D9",
+    "D26"
+   ],
+   [
+    "D9",
+    "D12"
+   ]
+  ]
+ },
+ "category": "multi_disqualifier",
+ "note": "branch and year both fail | gold keys: P+branch; P+grad_year | map: P=D9, cgpa=D3, branch=D26, grad_year=D12"
+}

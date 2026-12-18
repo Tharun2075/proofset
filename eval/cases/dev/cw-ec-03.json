@@ -1,0 +1,144 @@
+{
+ "case_id": "cw-ec-03",
+ "question": "Check whether Sana Bosekar (CS22-372) meets the eligibility rules for Cobaltix.",
+ "documents": [
+  {
+   "id": "D1",
+   "text": "Placement portal log: Sana Bosekar (CS22-372) registered interest in the Tarsel Robotics drive."
+  },
+  {
+   "id": "D2",
+   "text": "Library record: Sana Bosekar (CS22-372) has one overdue book (fine INR 40)."
+  },
+  {
+   "id": "D3",
+   "text": "Club record: Sana Bosekar (CS22-372) is the treasurer of the robotics club."
+  },
+  {
+   "id": "D4",
+   "text": "Registrar transcript (official, issued 2026-11-03): Nila Kulvari (CV22-302) has a cumulative CGPA of 6.6."
+  },
+  {
+   "id": "D5",
+   "text": "Registrar transcript (official, issued 2026-11-03): Advik Menonkar (CS22-294) has a cumulative CGPA of 6.6."
+  },
+  {
+   "id": "D6",
+   "text": "Placement portal log: Sana Bosekar (CS22-372) updated the resume on 2026-11-12."
+  },
+  {
+   "id": "D7",
+   "text": "Examination cell backlog report (official, issued 2026-11-03): Tanvi Shahdev (CS22-202) has 0 active backlogs."
+  },
+  {
+   "id": "D8",
+   "text": "Registrar transcript (official, issued 2026-11-03): Sana Bosekar (CS22-372) has a cumulative CGPA of 7.1."
+  },
+  {
+   "id": "D9",
+   "text": "Placement office - DRAFT eligibility policy (not final) for the Tarsel Robotics drive: candidates need a CGPA of at least 8.0 and overall attendance of at least 70%."
+  },
+  {
+   "id": "D10",
+   "text": "Hostel office: mess fee for December is due by the 10th."
+  },
+  {
+   "id": "D11",
+   "text": "Registrar transcript (official, issued 2026-11-03): Omar Iyengarth (CV22-383) has a cumulative CGPA of 8.0."
+  },
+  {
+   "id": "D12",
+   "text": "Cultural fest volunteers must report to the student activity centre at 5 PM."
+  },
+  {
+   "id": "D13",
+   "text": "Department attendance register (official, issued 2026-11-03): Sana Bosekar (CS22-372) has overall attendance of 78%."
+  },
+  {
+   "id": "D14",
+   "text": "Placement portal log: Sana Bosekar (CS22-372) registered interest in the Lumora Data drive."
+  },
+  {
+   "id": "D15",
+   "text": "Placement office - DRAFT eligibility policy (not final) for the Fernway Logistics drive: candidates need a CGPA of at least 7.5 and overall attendance of at least 80%."
+  },
+  {
+   "id": "D16",
+   "text": "Registrar transcript (official, issued 2026-11-03): Tanvi Gandhar (CS22-101) has a cumulative CGPA of 9.1."
+  },
+  {
+   "id": "D17",
+   "text": "Placement office notice: Fernway Logistics has postponed its drive by one week."
+  },
+  {
+   "id": "D18",
+   "text": "Examination cell backlog report (official, issued 2026-11-03): Ravi Menonkar (CS22-151) has 1 active backlog."
+  },
+  {
+   "id": "D19",
+   "text": "Registrar transcript (official, issued 2026-11-03): Meera Menonkar (EC22-104) has a cumulative CGPA of 7.1."
+  },
+  {
+   "id": "D20",
+   "text": "Registrar transcript (official, issued 2026-11-03): Kabir Mehtora (CV22-352) has a cumulative CGPA of 5.7."
+  },
+  {
+   "id": "D21",
+   "text": "WhatsApp group message from a classmate: 'Does anyone have the Lumora Data test pattern?'"
+  },
+  {
+   "id": "D22",
+   "text": "Registrar transcript (official, issued 2026-11-03): Vihaan Raomani (ME22-234) has a cumulative CGPA of 6.5."
+  },
+  {
+   "id": "D23",
+   "text": "Department attendance register (official, issued 2026-11-03): Farah Dasgiri (EC22-332) has overall attendance of 88%."
+  },
+  {
+   "id": "D24",
+   "text": "Placement office - eligibility policy for the Cobaltix drive: candidates need a CGPA of at least 6.5 and overall attendance of at least 75%."
+  },
+  {
+   "id": "D25",
+   "text": "Registrar transcript (official, issued 2026-11-03): Farah Joshwade (CV22-395) has a cumulative CGPA of 6.7."
+  },
+  {
+   "id": "D26",
+   "text": "Examination cell backlog report (official, issued 2026-11-03): Priya Raomani (ME22-271) has 0 active backlogs."
+  },
+  {
+   "id": "D27",
+   "text": "Department attendance register (official, issued 2026-11-03): Sana Bosekar (CS22-372) has overall attendance of 71%."
+  },
+  {
+   "id": "D28",
+   "text": "Placement office - Eligibility policy (final) for the Quillon Tech drive: candidates need graduation in 2026 and no more than 1 active backlogs."
+  },
+  {
+   "id": "D29",
+   "text": "Placement office - Eligibility policy (final) for the Pravon Energy drive: candidates need zero active backlogs and overall attendance of at least 75%."
+  },
+  {
+   "id": "D30",
+   "text": "Placement office - DRAFT eligibility policy (not final) for the Quillon Tech drive: candidates need overall attendance of at least 75% and no more than 1 active backlogs."
+  }
+ ],
+ "expected": {
+  "decision": "insufficient_info",
+  "accepted_evidence_sets": [
+   [
+    "D24",
+    "D13",
+    "D27"
+   ],
+   [
+    "D24",
+    "D13",
+    "D27",
+    "D8"
+   ]
+  ]
+ },
+ "category": "equal_conflict",
+ "note": "attendance 78 vs 71, equal authority | gold keys: P+attendance+attendance_conf; P+attendance+attendance_conf+cgpa | map: P=D24, cgpa=D8, attendance=D13, attendance_conf=D27"
+}

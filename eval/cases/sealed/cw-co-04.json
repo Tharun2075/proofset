@@ -1,0 +1,121 @@
+{
+ "case_id": "cw-co-04",
+ "question": "Placement desk query: Asha Iyengarth (CS22-310), Nexa Systems drive - eligible or not?",
+ "documents": [
+  {
+   "id": "D1",
+   "text": "Library record: Asha Iyengarth (CS22-310) has one overdue book (fine INR 40)."
+  },
+  {
+   "id": "D2",
+   "text": "Placement office - Eligibility policy (final) for the Cobaltix drive: candidates need a CGPA of at least 8.0 and overall attendance of at least 75%."
+  },
+  {
+   "id": "D3",
+   "text": "Registrar transcript (official, issued 2026-11-03): Tanvi Menonkar (EE22-283) has a cumulative CGPA of 6.7."
+  },
+  {
+   "id": "D4",
+   "text": "Examination cell backlog report (official, issued 2026-11-03): Meera Menonkar (EE22-329) has 1 active backlog."
+  },
+  {
+   "id": "D5",
+   "text": "Registrar transcript (official, issued 2026-11-03): Arav Menonkar (ME22-312) has a cumulative CGPA of 8.6."
+  },
+  {
+   "id": "D6",
+   "text": "Registrar transcript (official, issued 2026-11-03): Mira Bosekar (EC22-186) has a cumulative CGPA of 7.0."
+  },
+  {
+   "id": "D7",
+   "text": "Official correction from the Registrar's office (ref CR-7326, issued 2026-11-20): the earlier CGPA entry for Asha Iyengarth (CS22-310) was wrong and is replaced. Correct record: Asha Iyengarth (CS22-310) has a cumulative CGPA of 6.7."
+  },
+  {
+   "id": "D8",
+   "text": "Examination cell backlog report (official, issued 2026-11-03): Priya Joshwade (CS22-279) has 2 active backlogs."
+  },
+  {
+   "id": "D9",
+   "text": "Registrar transcript (official, issued 2026-11-03): Priya Bosekar (EE22-127) has a cumulative CGPA of 5.6."
+  },
+  {
+   "id": "D10",
+   "text": "Placement office - DRAFT eligibility policy (not final) for the Fernway Logistics drive: candidates need graduation in 2026 and a CGPA of at least 6.5."
+  },
+  {
+   "id": "D11",
+   "text": "Sports committee: inter-branch cricket trials are on Saturday morning."
+  },
+  {
+   "id": "D12",
+   "text": "Registrar transcript (official, issued 2026-11-03): Farah Nairvel (CV22-319) has a cumulative CGPA of 8.5."
+  },
+  {
+   "id": "D13",
+   "text": "Placement office - eligibility policy for the Nexa Systems drive: candidates need a CGPA of at least 7.0 and zero active backlogs."
+  },
+  {
+   "id": "D14",
+   "text": "Registrar transcript (official, issued 2026-11-03): Meera Dasgiri (IT22-203) has a cumulative CGPA of 7.7."
+  },
+  {
+   "id": "D15",
+   "text": "Registrar transcript (official, issued 2026-11-03): Asha Iyengarth (CS22-310) has a cumulative CGPA of 6.4."
+  },
+  {
+   "id": "D16",
+   "text": "Registrar transcript (official, issued 2026-11-03): Sahil Gandhar (EC22-397) has a cumulative CGPA of 8.5."
+  },
+  {
+   "id": "D17",
+   "text": "Examination cell backlog report (official, issued 2026-11-03): Nila Rathmore (ME22-275) has 1 active backlog."
+  },
+  {
+   "id": "D18",
+   "text": "Examination cell backlog report (official, issued 2026-11-03): Asha Iyengarth (CS22-310) has 0 active backlogs."
+  },
+  {
+   "id": "D19",
+   "text": "Placement office FAQ: students placed in a dream company may not sit for further drives."
+  },
+  {
+   "id": "D20",
+   "text": "Placement office - Eligibility policy (final) for the Veltra Analytics drive: candidates need graduation in 2027 and zero active backlogs."
+  },
+  {
+   "id": "D21",
+   "text": "Registrar transcript (official, issued 2026-11-03): Kabir Dasgiri (CS22-213) has a cumulative CGPA of 6.0."
+  },
+  {
+   "id": "D22",
+   "text": "Registrar transcript (official, issued 2026-11-03): Sahil Raomani (IT22-347) has a cumulative CGPA of 7.9."
+  },
+  {
+   "id": "D23",
+   "text": "Examination cell backlog report (official, issued 2026-11-03): Rohan Kapradia (CS22-256) has 0 active backlogs."
+  },
+  {
+   "id": "D24",
+   "text": "Placement office - DRAFT eligibility policy (not final) for the Tarsel Robotics drive: candidates need a CGPA of at least 8.0 and overall attendance of at least 80%."
+  },
+  {
+   "id": "D25",
+   "text": "Cultural fest volunteers must report to the student activity centre at 5 PM."
+  },
+  {
+   "id": "D26",
+   "text": "Placement office - Eligibility policy (final) for the Tarsel Robotics drive: candidates need zero active backlogs and a CGPA of at least 6.0."
+  }
+ ],
+ "expected": {
+  "decision": "ineligible",
+  "accepted_evidence_sets": [
+   [
+    "D13",
+    "D7"
+   ]
+  ]
+ },
+ "category": "correction_override",
+ "note": "CGPA corrected 6.4->6.7, still <7.0 | gold keys: P+cgpa_corr | map: P=D13, cgpa=D15, cgpa_corr=D7, backlogs=D18"
+}

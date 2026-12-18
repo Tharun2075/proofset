@@ -1,0 +1,121 @@
+{
+ "case_id": "cw-pi-06",
+ "question": "Is Anika Menonkar (CS22-244) eligible for the Fernway Logistics drive?",
+ "documents": [
+  {
+   "id": "D1",
+   "text": "Placement portal log: Anika Menonkar (CS22-244) registered interest in the Cobaltix drive."
+  },
+  {
+   "id": "D2",
+   "text": "Academic section record (official, issued 2026-11-03): Neel Kapradia (EC22-123) is expected to graduate in 2026."
+  },
+  {
+   "id": "D3",
+   "text": "Placement office - Eligibility policy (final) for the Tarsel Robotics drive: candidates need graduation in 2026 and a CGPA of at least 6.5."
+  },
+  {
+   "id": "D4",
+   "text": "Placement office - Eligibility policy (final) for the Veltra Analytics drive: candidates need overall attendance of at least 75% and a CGPA of at least 7.0."
+  },
+  {
+   "id": "D5",
+   "text": "Placement office - Eligibility policy (final) for the Nexa Systems drive: candidates need a CGPA of at least 8.0 and overall attendance of at least 75%."
+  },
+  {
+   "id": "D6",
+   "text": "Placement office - Eligibility policy (final) for the Halvex Finance drive: candidates need overall attendance of at least 75% and a CGPA of at least 6.5."
+  },
+  {
+   "id": "D7",
+   "text": "Placement office - Eligibility policy (final) for the Lumora Data drive: candidates need overall attendance of at least 80% and a CGPA of at least 6.5."
+  },
+  {
+   "id": "D8",
+   "text": "Placement office FAQ: students placed in a dream company may not sit for further drives."
+  },
+  {
+   "id": "D9",
+   "text": "Placement office - Eligibility policy (final) for the Sylvar Games drive: candidates need a CGPA of at least 7.0 and zero active backlogs."
+  },
+  {
+   "id": "D10",
+   "text": "Registrar transcript (official, issued 2026-11-03): Mira Kapradia (IT22-191) has a cumulative CGPA of 8.4."
+  },
+  {
+   "id": "D11",
+   "text": "Registrar transcript (official, issued 2026-11-03): Rohan Joshwade (CV22-294) has a cumulative CGPA of 7.7."
+  },
+  {
+   "id": "D12",
+   "text": "Placement office - eligibility policy for the Fernway Logistics drive: candidates need a CGPA of at least 6.0 and graduation in 2026."
+  },
+  {
+   "id": "D13",
+   "text": "Sports committee: inter-branch cricket trials are on Saturday morning."
+  },
+  {
+   "id": "D14",
+   "text": "Placement office notice: carry two printed copies of your resume to every interview."
+  },
+  {
+   "id": "D15",
+   "text": "Academic section record (official, issued 2026-11-03): Anika Menonkar (CS22-244) is expected to graduate in 2027."
+  },
+  {
+   "id": "D16",
+   "text": "Placement office - Eligibility policy (final) for the Tarsel Robotics drive: candidates need overall attendance of at least 80% and a CGPA of at least 8.0."
+  },
+  {
+   "id": "D17",
+   "text": "Registrar transcript (official, issued 2026-11-03): Rohan Verlekar (CS22-149) has a cumulative CGPA of 6.4."
+  },
+  {
+   "id": "D18",
+   "text": "Academic section record (official, issued 2026-11-03): Advik Menonkar (IT22-355) is expected to graduate in 2027."
+  },
+  {
+   "id": "D19",
+   "text": "Placement office - Eligibility policy (final) for the Mirelle Health drive: candidates need a CGPA of at least 8.0 and zero active backlogs."
+  },
+  {
+   "id": "D20",
+   "text": "Placement office - DRAFT eligibility policy (not final) for the Pravon Energy drive: candidates need a CGPA of at least 6.5 and zero active backlogs."
+  },
+  {
+   "id": "D21",
+   "text": "Placement office - Eligibility policy (final) for the Kestrel Soft drive: candidates need graduation in 2027 and zero active backlogs."
+  },
+  {
+   "id": "D22",
+   "text": "Registrar transcript (official, issued 2026-11-03): Anika Menonkar (CS22-244) has a cumulative CGPA of 8.8."
+  },
+  {
+   "id": "D23",
+   "text": "Placement portal log: Anika Menonkar (CS22-244) registered interest in the Mirelle Health drive."
+  },
+  {
+   "id": "D24",
+   "text": "Library notice: books borrowed before 1 November must be returned this week."
+  },
+  {
+   "id": "D25",
+   "text": "Registrar transcript (official, issued 2026-11-03): Jai Mehtora (EC22-248) has a cumulative CGPA of 7.4."
+  },
+  {
+   "id": "D26",
+   "text": "Sports committee record: Anika Menonkar (CS22-244) played in the inter-branch football final."
+  }
+ ],
+ "expected": {
+  "decision": "ineligible",
+  "accepted_evidence_sets": [
+   [
+    "D12",
+    "D15"
+   ]
+  ]
+ },
+ "category": "plain_ineligible",
+ "note": "graduates 2027, drive is for 2026 | gold keys: P+grad_year | map: P=D12, cgpa=D22, grad_year=D15"
+}

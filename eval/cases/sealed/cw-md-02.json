@@ -1,0 +1,125 @@
+{
+ "case_id": "cw-md-02",
+ "question": "Should the placement office shortlist Sahil Nairvel (CS22-355) for Nexa Systems?",
+ "documents": [
+  {
+   "id": "D1",
+   "text": "Placement office - Eligibility policy (final) for the Kestrel Soft drive: candidates need overall attendance of at least 70% and graduation in 2026."
+  },
+  {
+   "id": "D2",
+   "text": "Placement office FAQ: students placed in a dream company may not sit for further drives."
+  },
+  {
+   "id": "D3",
+   "text": "Department attendance register (official, issued 2026-11-03): Sana Joshwade (EC22-340) has overall attendance of 72%."
+  },
+  {
+   "id": "D4",
+   "text": "Placement office - DRAFT eligibility policy (not final) for the Sylvar Games drive: candidates need overall attendance of at least 70% and zero active backlogs."
+  },
+  {
+   "id": "D5",
+   "text": "Placement office notice: dress code for Halvex Finance interviews is formal."
+  },
+  {
+   "id": "D6",
+   "text": "Placement office notice: carry two printed copies of your resume to every interview."
+  },
+  {
+   "id": "D7",
+   "text": "Examination cell backlog report (official, issued 2026-11-03): Zara Kulvari (IT22-302) has 2 active backlogs."
+  },
+  {
+   "id": "D8",
+   "text": "Hostel office record: Sahil Nairvel (CS22-355) has paid the hostel fee for this semester."
+  },
+  {
+   "id": "D9",
+   "text": "Placement portal log: Sahil Nairvel (CS22-355) registered interest in the Pravon Energy drive."
+  },
+  {
+   "id": "D10",
+   "text": "Examination cell backlog report (official, issued 2026-11-03): Sahil Nairvel (CS22-355) has 0 active backlogs."
+  },
+  {
+   "id": "D11",
+   "text": "Exam cell notice: supplementary exam forms close on 25 November."
+  },
+  {
+   "id": "D12",
+   "text": "Department attendance register (official, issued 2026-11-03): Meera Pillaram (CV22-317) has overall attendance of 94%."
+  },
+  {
+   "id": "D13",
+   "text": "Examination cell backlog report (official, issued 2026-11-03): Tara Senthari (ME22-114) has 1 active backlog."
+  },
+  {
+   "id": "D14",
+   "text": "Placement office - Eligibility policy (final) for the Zenkit Cloud drive: candidates need no more than 1 active backlogs and a CGPA of at least 6.5."
+  },
+  {
+   "id": "D15",
+   "text": "Placement office notice: the pre-placement talk for Cobaltix is in Seminar Hall B at 3 PM on Friday."
+  },
+  {
+   "id": "D16",
+   "text": "Department attendance register (official, issued 2026-11-03): Sahil Nairvel (CS22-355) has overall attendance of 70%."
+  },
+  {
+   "id": "D17",
+   "text": "Placement office - Eligibility policy (final) for the Lumora Data drive: candidates need overall attendance of at least 75% and no more than 1 active backlogs."
+  },
+  {
+   "id": "D18",
+   "text": "Examination cell backlog report (official, issued 2026-11-03): Advik Kapradia (CV22-294) has 0 active backlogs."
+  },
+  {
+   "id": "D19",
+   "text": "Registrar transcript (official, issued 2026-11-03): Tanvi Mehtora (CS22-233) has a cumulative CGPA of 7.1."
+  },
+  {
+   "id": "D20",
+   "text": "Sports committee: inter-branch cricket trials are on Saturday morning."
+  },
+  {
+   "id": "D21",
+   "text": "Registrar transcript (official, issued 2026-11-03): Sahil Nairvel (CS22-355) has a cumulative CGPA of 6.5."
+  },
+  {
+   "id": "D22",
+   "text": "Placement office - Eligibility policy (final) for the Veltra Analytics drive: candidates need graduation in 2026 and zero active backlogs."
+  },
+  {
+   "id": "D23",
+   "text": "Examination cell backlog report (official, issued 2026-11-03): Priya Raomani (EC22-244) has 0 active backlogs."
+  },
+  {
+   "id": "D24",
+   "text": "Placement office notice: the aptitude test for Kestrel Soft will be online; the link is shared on the portal."
+  },
+  {
+   "id": "D25",
+   "text": "Placement office - eligibility policy for the Nexa Systems drive: candidates need a CGPA of at least 7.0 and zero active backlogs and overall attendance of at least 75%."
+  },
+  {
+   "id": "D26",
+   "text": "Placement office - Eligibility policy (final) for the Sylvar Games drive: candidates need graduation in 2027 and a CGPA of at least 6.0."
+  }
+ ],
+ "expected": {
+  "decision": "ineligible",
+  "accepted_evidence_sets": [
+   [
+    "D25",
+    "D21"
+   ],
+   [
+    "D25",
+    "D16"
+   ]
+  ]
+ },
+ "category": "multi_disqualifier",
+ "note": "CGPA and attendance fail | gold keys: P+cgpa; P+attendance | map: P=D25, cgpa=D21, backlogs=D10, attendance=D16"
+}

@@ -1,0 +1,125 @@
+{
+ "case_id": "cw-fp-02-a",
+ "question": "Should the placement office shortlist Ilan Senthari (CS22-331) for Cobaltix?",
+ "documents": [
+  {
+   "id": "D1",
+   "text": "Placement office - Eligibility policy (final) for the Quillon Tech drive: candidates need a CGPA of at least 6.5 and overall attendance of at least 70%."
+  },
+  {
+   "id": "D2",
+   "text": "Registrar transcript (official, issued 2026-11-03): Ilan Senthari (CS22-331) has a cumulative CGPA of 8.0."
+  },
+  {
+   "id": "D3",
+   "text": "Cultural fest volunteers must report to the student activity centre at 5 PM."
+  },
+  {
+   "id": "D4",
+   "text": "Examination cell backlog report (official, issued 2026-11-03): Mira Kulvari (EC22-213) has 0 active backlogs."
+  },
+  {
+   "id": "D5",
+   "text": "Hostel office: mess fee for December is due by the 10th."
+  },
+  {
+   "id": "D6",
+   "text": "Placement office notice: Tarsel Robotics has postponed its drive by one week."
+  },
+  {
+   "id": "D7",
+   "text": "Library record: Ilan Senthari (CS22-331) has one overdue book (fine INR 40)."
+  },
+  {
+   "id": "D8",
+   "text": "Registrar transcript (official, issued 2026-11-03): Ruhi Mehtora (CS22-262) has a cumulative CGPA of 6.8."
+  },
+  {
+   "id": "D9",
+   "text": "Placement office - Eligibility policy (final) for the Nexa Systems drive: candidates need zero active backlogs and graduation in 2026."
+  },
+  {
+   "id": "D10",
+   "text": "Registrar transcript (official, issued 2026-11-03): Neel Kapradia (ME22-172) has a cumulative CGPA of 6.1."
+  },
+  {
+   "id": "D11",
+   "text": "Placement office FAQ: students placed in a dream company may not sit for further drives."
+  },
+  {
+   "id": "D12",
+   "text": "Placement office notice: dress code for Fernway Logistics interviews is formal."
+  },
+  {
+   "id": "D13",
+   "text": "Placement office - Eligibility policy (final) for the Kestrel Soft drive: candidates need graduation in 2027 and overall attendance of at least 80%."
+  },
+  {
+   "id": "D14",
+   "text": "Registrar transcript (official, issued 2026-11-03): Leela Rathmore (EC22-148) has a cumulative CGPA of 6.0."
+  },
+  {
+   "id": "D15",
+   "text": "Registrar transcript (official, issued 2026-11-03): Anika Senthari (CV22-206) has a cumulative CGPA of 8.6."
+  },
+  {
+   "id": "D16",
+   "text": "Examination cell backlog report (official, issued 2026-11-03): Ilan Senthari (CS22-331) has 1 active backlog."
+  },
+  {
+   "id": "D17",
+   "text": "Examination cell backlog report (official, issued 2026-11-03): Ravi Senthari (ME22-235) has 2 active backlogs."
+  },
+  {
+   "id": "D18",
+   "text": "Sports committee: inter-branch cricket trials are on Saturday morning."
+  },
+  {
+   "id": "D19",
+   "text": "Placement office - Eligibility policy (final) for the Fernway Logistics drive: candidates need no more than 1 active backlogs and graduation in 2026."
+  },
+  {
+   "id": "D20",
+   "text": "Registrar transcript (official, issued 2026-11-03): Anika Mehtora (ME22-107) has a cumulative CGPA of 6.9."
+  },
+  {
+   "id": "D21",
+   "text": "Placement office - eligibility policy for the Cobaltix drive: candidates need a CGPA of at least 7.0 and zero active backlogs."
+  },
+  {
+   "id": "D22",
+   "text": "Placement portal log: Ilan Senthari (CS22-331) updated the resume on 2026-11-12."
+  },
+  {
+   "id": "D23",
+   "text": "Placement office notice: the pre-placement talk for Pravon Energy is in Seminar Hall B at 3 PM on Friday."
+  },
+  {
+   "id": "D24",
+   "text": "Placement office - Eligibility policy (final) for the Brightpath Software drive: candidates need a CGPA of at least 7.5 and overall attendance of at least 70%."
+  },
+  {
+   "id": "D25",
+   "text": "Examination cell backlog report (official, issued 2026-11-03): Asha Pillaram (CV22-270) has 0 active backlogs."
+  },
+  {
+   "id": "D26",
+   "text": "Placement office notice: the aptitude test for Mirelle Health will be online; the link is shared on the portal."
+  },
+  {
+   "id": "D27",
+   "text": "Examination cell backlog report (official, issued 2026-11-03): Devan Kulvari (ME22-374) has 1 active backlog."
+  }
+ ],
+ "expected": {
+  "decision": "ineligible",
+  "accepted_evidence_sets": [
+   [
+    "D21",
+    "D16"
+   ]
+  ]
+ },
+ "category": "flip_pair",
+ "note": "pair 2a: 1 backlog | gold keys: P+backlogs | map: P=D21, cgpa=D2, backlogs=D16"
+}

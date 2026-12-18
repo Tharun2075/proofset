@@ -1,0 +1,109 @@
+{
+ "case_id": "cw-df-02",
+ "question": "Has Yash Shahdev (CS22-277) cleared the Lumora Data eligibility criteria?",
+ "documents": [
+  {
+   "id": "D1",
+   "text": "Placement office - DRAFT eligibility policy for the Lumora Data drive (circulated 2026-11-01 for comments, not final): candidates need a CGPA of at least 7.0 and zero active backlogs."
+  },
+  {
+   "id": "D2",
+   "text": "Placement office - Eligibility policy (final) for the Kestrel Soft drive: candidates need zero active backlogs and graduation in 2027."
+  },
+  {
+   "id": "D3",
+   "text": "Library notice: books borrowed before 1 November must be returned this week."
+  },
+  {
+   "id": "D4",
+   "text": "Exam cell notice: supplementary exam forms close on 25 November."
+  },
+  {
+   "id": "D5",
+   "text": "Examination cell backlog report (official, issued 2026-11-03): Advik Pillaram (EE22-372) has 1 active backlog."
+  },
+  {
+   "id": "D6",
+   "text": "Placement office - FINAL eligibility policy for the Lumora Data drive (approved 2026-11-15): candidates need a CGPA of at least 7.5 and zero active backlogs."
+  },
+  {
+   "id": "D7",
+   "text": "Placement office - DRAFT eligibility policy (not final) for the Zenkit Cloud drive: candidates need graduation in 2027 and zero active backlogs."
+  },
+  {
+   "id": "D8",
+   "text": "Registrar transcript (official, issued 2026-11-03): Yash Shahdev (CS22-277) has a cumulative CGPA of 7.2."
+  },
+  {
+   "id": "D9",
+   "text": "Placement office - DRAFT eligibility policy (not final) for the Orbit Labs drive: candidates need graduation in 2026 and overall attendance of at least 70%."
+  },
+  {
+   "id": "D10",
+   "text": "Placement portal log: Yash Shahdev (CS22-277) updated the resume on 2026-11-12."
+  },
+  {
+   "id": "D11",
+   "text": "WhatsApp group message from a classmate: 'Does anyone have the Halvex Finance test pattern?'"
+  },
+  {
+   "id": "D12",
+   "text": "Hostel office: mess fee for December is due by the 10th."
+  },
+  {
+   "id": "D13",
+   "text": "Placement office - Eligibility policy (final) for the Veltra Analytics drive: candidates need zero active backlogs and a CGPA of at least 7.0."
+  },
+  {
+   "id": "D14",
+   "text": "Examination cell backlog report (official, issued 2026-11-03): Ruhi Mehtora (EC22-322) has 0 active backlogs."
+  },
+  {
+   "id": "D15",
+   "text": "Placement office - Eligibility policy (final) for the Orbit Labs drive: candidates need overall attendance of at least 70% and a CGPA of at least 7.0."
+  },
+  {
+   "id": "D16",
+   "text": "Library record: Yash Shahdev (CS22-277) has one overdue book (fine INR 40)."
+  },
+  {
+   "id": "D17",
+   "text": "Placement office - DRAFT eligibility policy (not final) for the Sylvar Games drive: candidates need graduation in 2027 and zero active backlogs."
+  },
+  {
+   "id": "D18",
+   "text": "Placement office notice: the aptitude test for Halvex Finance will be online; the link is shared on the portal."
+  },
+  {
+   "id": "D19",
+   "text": "Placement office notice: dress code for Pravon Energy interviews is formal."
+  },
+  {
+   "id": "D20",
+   "text": "Examination cell backlog report (official, issued 2026-11-03): Yash Shahdev (CS22-277) has 0 active backlogs."
+  },
+  {
+   "id": "D21",
+   "text": "Placement office notice: carry two printed copies of your resume to every interview."
+  },
+  {
+   "id": "D22",
+   "text": "Registrar transcript (official, issued 2026-11-03): Advik Shahdev (EC22-114) has a cumulative CGPA of 9.2."
+  },
+  {
+   "id": "D23",
+   "text": "Registrar transcript (official, issued 2026-11-03): Arjun Rathmore (EE22-375) has a cumulative CGPA of 7.2."
+  }
+ ],
+ "expected": {
+  "decision": "ineligible",
+  "accepted_evidence_sets": [
+   [
+    "D6",
+    "D8"
+   ]
+  ]
+ },
+ "category": "draft_vs_final",
+ "note": "final raised to 7.5; draft 7.0 would pass | gold keys: P+cgpa | map: P=D6, DRAFT=D1, cgpa=D8, backlogs=D20"
+}

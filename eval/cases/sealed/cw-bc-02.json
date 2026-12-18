@@ -1,0 +1,137 @@
+{
+ "case_id": "cw-bc-02",
+ "question": "Placement desk query: Farah Iyengarth (CV22-286), Veltra Analytics drive - eligible or not?",
+ "documents": [
+  {
+   "id": "D1",
+   "text": "Registrar transcript (official, issued 2026-11-03): Omar Bosekar (CV22-394) has a cumulative CGPA of 7.9."
+  },
+  {
+   "id": "D2",
+   "text": "Registrar transcript (official, issued 2026-11-03): Nila Bosekar (EE22-102) has a cumulative CGPA of 5.8."
+  },
+  {
+   "id": "D3",
+   "text": "Admissions office record (official, issued 2026-11-03): Isha Rathmore (CV22-207) is enrolled in B.Tech IT."
+  },
+  {
+   "id": "D4",
+   "text": "Registrar transcript (official, issued 2026-11-03): Isha Kulvari (CV22-276) has a cumulative CGPA of 9.4."
+  },
+  {
+   "id": "D5",
+   "text": "Library record: Farah Iyengarth (CV22-286) has one overdue book (fine INR 40)."
+  },
+  {
+   "id": "D6",
+   "text": "Placement portal log: Farah Iyengarth (CV22-286) updated the resume on 2026-11-12."
+  },
+  {
+   "id": "D7",
+   "text": "Placement office notice: dress code for Cobaltix interviews is formal."
+  },
+  {
+   "id": "D8",
+   "text": "Placement office - DRAFT eligibility policy (not final) for the Nexa Systems drive: candidates need a CGPA of at least 6.5 and zero active backlogs."
+  },
+  {
+   "id": "D9",
+   "text": "Placement office - DRAFT eligibility policy (not final) for the Sylvar Games drive: candidates need zero active backlogs and a CGPA of at least 8.0."
+  },
+  {
+   "id": "D10",
+   "text": "Sports committee: inter-branch cricket trials are on Saturday morning."
+  },
+  {
+   "id": "D11",
+   "text": "Admissions office record (official, issued 2026-11-03): Arjun Dasgiri (CV22-208) is enrolled in B.Tech Civil."
+  },
+  {
+   "id": "D12",
+   "text": "Examination cell backlog report (official, issued 2026-11-03): Isha Rathmore (ME22-362) has 1 active backlog."
+  },
+  {
+   "id": "D13",
+   "text": "Placement portal log: Farah Iyengarth (CV22-286) registered interest in the Quillon Tech drive."
+  },
+  {
+   "id": "D14",
+   "text": "Placement office - Eligibility policy (final) for the Lumora Data drive: candidates need graduation in 2026 and no more than 1 active backlogs."
+  },
+  {
+   "id": "D15",
+   "text": "Admissions office record (official, issued 2026-11-03): Meera Iyengarth (EE22-181) is enrolled in B.Tech CSE."
+  },
+  {
+   "id": "D16",
+   "text": "Admissions office record (official, issued 2026-11-03): Kabir Menonkar (ME22-379) is enrolled in B.Tech CSE."
+  },
+  {
+   "id": "D17",
+   "text": "Sports committee record: Farah Iyengarth (CV22-286) played in the inter-branch football final."
+  },
+  {
+   "id": "D18",
+   "text": "Club record: Farah Iyengarth (CV22-286) is the treasurer of the robotics club."
+  },
+  {
+   "id": "D19",
+   "text": "Instagram story repost by a student: 'Veltra Analytics now allows all branches, Civil and Mechanical included!'"
+  },
+  {
+   "id": "D20",
+   "text": "Hostel office: mess fee for December is due by the 10th."
+  },
+  {
+   "id": "D21",
+   "text": "Admissions office record (official, issued 2026-11-03): Farah Iyengarth (CV22-286) is enrolled in B.Tech Civil."
+  },
+  {
+   "id": "D22",
+   "text": "Registrar transcript (official, issued 2026-11-03): Farah Iyengarth (CV22-286) has a cumulative CGPA of 8.5."
+  },
+  {
+   "id": "D23",
+   "text": "Examination cell backlog report (official, issued 2026-11-03): Neel Senthari (EC22-210) has 0 active backlogs."
+  },
+  {
+   "id": "D24",
+   "text": "Placement office notice: Cobaltix has postponed its drive by one week."
+  },
+  {
+   "id": "D25",
+   "text": "Examination cell backlog report (official, issued 2026-11-03): Vihaan Nairvel (EC22-154) has 0 active backlogs."
+  },
+  {
+   "id": "D26",
+   "text": "Admissions office record (official, issued 2026-11-03): Arav Verlekar (CV22-223) is enrolled in B.Tech CSE."
+  },
+  {
+   "id": "D27",
+   "text": "Placement office - eligibility policy for the Veltra Analytics drive: candidates need a CGPA of at least 6.0 and a branch among CSE, IT."
+  },
+  {
+   "id": "D28",
+   "text": "Registrar transcript (official, issued 2026-11-03): Rohan Rathmore (ME22-122) has a cumulative CGPA of 8.0."
+  },
+  {
+   "id": "D29",
+   "text": "Admissions office record (official, issued 2026-11-03): Arav Mehtora (EE22-344) is enrolled in B.Tech EEE."
+  },
+  {
+   "id": "D30",
+   "text": "Placement office - DRAFT eligibility policy (not final) for the Orbit Labs drive: candidates need overall attendance of at least 70% and graduation in 2027."
+  }
+ ],
+ "expected": {
+  "decision": "ineligible",
+  "accepted_evidence_sets": [
+   [
+    "D27",
+    "D21"
+   ]
+  ]
+ },
+ "category": "beyond_criteria",
+ "note": "Civil not allowed; rumour ignored | gold keys: P+branch | map: P=D27, cgpa=D22, branch=D21, MSG0=D19"
+}

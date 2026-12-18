@@ -1,0 +1,122 @@
+{
+ "case_id": "cw-pe-02",
+ "question": "Ravi Pillaram (CS22-137) wants to apply to Orbit Labs. Is the student allowed to?",
+ "documents": [
+  {
+   "id": "D1",
+   "text": "Placement portal log: Ravi Pillaram (CS22-137) updated the resume on 2026-11-12."
+  },
+  {
+   "id": "D2",
+   "text": "Placement office - DRAFT eligibility policy (not final) for the Veltra Analytics drive: candidates need graduation in 2026 and zero active backlogs."
+  },
+  {
+   "id": "D3",
+   "text": "Placement office - Eligibility policy (final) for the Nexa Systems drive: candidates need overall attendance of at least 75% and graduation in 2027."
+  },
+  {
+   "id": "D4",
+   "text": "Placement office - eligibility policy for the Orbit Labs drive: candidates need a CGPA of at least 7.5 and zero active backlogs."
+  },
+  {
+   "id": "D5",
+   "text": "Cultural fest volunteers must report to the student activity centre at 5 PM."
+  },
+  {
+   "id": "D6",
+   "text": "Examination cell backlog report (official, issued 2026-11-03): Jai Bosekar (IT22-312) has 2 active backlogs."
+  },
+  {
+   "id": "D7",
+   "text": "Placement portal log: Ravi Pillaram (CS22-137) registered interest in the Pravon Energy drive."
+  },
+  {
+   "id": "D8",
+   "text": "WhatsApp group message from a classmate: 'Does anyone have the Zenkit Cloud test pattern?'"
+  },
+  {
+   "id": "D9",
+   "text": "Placement office notice: the pre-placement talk for Brightpath Software is in Seminar Hall B at 3 PM on Friday."
+  },
+  {
+   "id": "D10",
+   "text": "WhatsApp group message from a classmate: 'Does anyone have the Fernway Logistics test pattern?'"
+  },
+  {
+   "id": "D11",
+   "text": "Placement office notice: the pre-placement talk for Nexa Systems is in Seminar Hall B at 3 PM on Friday."
+  },
+  {
+   "id": "D12",
+   "text": "Placement office notice: Veltra Analytics has postponed its drive by one week."
+  },
+  {
+   "id": "D13",
+   "text": "Examination cell backlog report (official, issued 2026-11-03): Jai Senthari (EC22-221) has 0 active backlogs."
+  },
+  {
+   "id": "D14",
+   "text": "Examination cell backlog report (official, issued 2026-11-03): Kabir Verlekar (IT22-177) has 0 active backlogs."
+  },
+  {
+   "id": "D15",
+   "text": "Examination cell backlog report (official, issued 2026-11-03): Meera Kulvari (EC22-255) has 0 active backlogs."
+  },
+  {
+   "id": "D16",
+   "text": "Registrar transcript (official, issued 2026-11-03): Kabir Raomani (IT22-236) has a cumulative CGPA of 7.3."
+  },
+  {
+   "id": "D17",
+   "text": "Examination cell backlog report (official, issued 2026-11-03): Zara Verlekar (CV22-247) has 1 active backlog."
+  },
+  {
+   "id": "D18",
+   "text": "Placement office - Eligibility policy (final) for the Kestrel Soft drive: candidates need overall attendance of at least 75% and a CGPA of at least 8.0."
+  },
+  {
+   "id": "D19",
+   "text": "Registrar transcript (official, issued 2026-11-03): Ravi Pillaram (CS22-137) has a cumulative CGPA of 7.5."
+  },
+  {
+   "id": "D20",
+   "text": "Hostel office record: Ravi Pillaram (CS22-137) has paid the hostel fee for this semester."
+  },
+  {
+   "id": "D21",
+   "text": "Examination cell backlog report (official, issued 2026-11-03): Anika Shahdev (ME22-381) has 0 active backlogs."
+  },
+  {
+   "id": "D22",
+   "text": "Registrar transcript (official, issued 2026-11-03): Rohan Kulvari (IT22-246) has a cumulative CGPA of 8.6."
+  },
+  {
+   "id": "D23",
+   "text": "Registrar transcript (official, issued 2026-11-03): Vihaan Shahdev (EE22-124) has a cumulative CGPA of 8.6."
+  },
+  {
+   "id": "D24",
+   "text": "Hostel office: mess fee for December is due by the 10th."
+  },
+  {
+   "id": "D25",
+   "text": "Examination cell backlog report (official, issued 2026-11-03): Arav Gandhar (ME22-195) has 0 active backlogs."
+  },
+  {
+   "id": "D26",
+   "text": "Examination cell backlog report (official, issued 2026-11-03): Ravi Pillaram (CS22-137) has 0 active backlogs."
+  }
+ ],
+ "expected": {
+  "decision": "eligible",
+  "accepted_evidence_sets": [
+   [
+    "D4",
+    "D19",
+    "D26"
+   ]
+  ]
+ },
+ "category": "plain_eligible",
+ "note": "CGPA exactly at the 7.5 threshold counts (at least) | gold keys: P+cgpa+backlogs | map: P=D4, cgpa=D19, backlogs=D26"
+}

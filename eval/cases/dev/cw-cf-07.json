@@ -1,0 +1,106 @@
+{
+ "case_id": "cw-cf-07",
+ "question": "Should the placement office shortlist Rohan Raomani (CS22-343) for Halvex Finance?",
+ "documents": [
+  {
+   "id": "D1",
+   "text": "Cultural fest volunteers must report to the student activity centre at 5 PM."
+  },
+  {
+   "id": "D2",
+   "text": "Placement office notice: the pre-placement talk for Brightpath Software is in Seminar Hall B at 3 PM on Friday."
+  },
+  {
+   "id": "D3",
+   "text": "Placement office notice: the pre-placement talk for Tarsel Robotics is in Seminar Hall B at 3 PM on Friday."
+  },
+  {
+   "id": "D4",
+   "text": "Placement office - Eligibility policy (final) for the Sylvar Games drive: candidates need overall attendance of at least 80% and a CGPA of at least 8.0."
+  },
+  {
+   "id": "D5",
+   "text": "Examination cell backlog report (official, issued 2026-11-03): Jai Nairvel (ME22-185) has 2 active backlogs."
+  },
+  {
+   "id": "D6",
+   "text": "Training and placement cell certificate register (official, issued 2026-11-03): Tara Menonkar (CS22-179) has not completed the AWS Cloud Practitioner certification."
+  },
+  {
+   "id": "D7",
+   "text": "Placement portal log: Rohan Raomani (CS22-343) registered interest in the Tarsel Robotics drive."
+  },
+  {
+   "id": "D8",
+   "text": "Registrar transcript (official, issued 2026-11-03): Rohan Raomani (CS22-343) has a cumulative CGPA of 7.4."
+  },
+  {
+   "id": "D9",
+   "text": "Placement office notice: carry two printed copies of your resume to every interview."
+  },
+  {
+   "id": "D10",
+   "text": "Registrar transcript (official, issued 2026-11-03): Meera Joshwade (EC22-195) has a cumulative CGPA of 6.8."
+  },
+  {
+   "id": "D11",
+   "text": "WhatsApp group message from a classmate: 'Does anyone have the Nexa Systems test pattern?'"
+  },
+  {
+   "id": "D12",
+   "text": "Library notice: books borrowed before 1 November must be returned this week."
+  },
+  {
+   "id": "D13",
+   "text": "Placement office - eligibility policy for the Halvex Finance drive: candidates need a CGPA of at least 7.0 and a completed AWS Cloud Practitioner certification."
+  },
+  {
+   "id": "D14",
+   "text": "Examination cell backlog report (official, issued 2026-11-03): Arav Rathmore (IT22-232) has 1 active backlog."
+  },
+  {
+   "id": "D15",
+   "text": "Placement portal log: Rohan Raomani (CS22-343) registered interest in the Pravon Energy drive."
+  },
+  {
+   "id": "D16",
+   "text": "Placement office notice: Cobaltix has postponed its drive by one week."
+  },
+  {
+   "id": "D17",
+   "text": "Placement office FAQ: students placed in a dream company may not sit for further drives."
+  },
+  {
+   "id": "D18",
+   "text": "Training and placement cell certificate register (official, issued 2026-11-03): Rohan Raomani (CS22-343) has not completed the AWS Cloud Practitioner certification."
+  },
+  {
+   "id": "D19",
+   "text": "Library record: Rohan Raomani (CS22-343) has one overdue book (fine INR 40)."
+  },
+  {
+   "id": "D20",
+   "text": "Registrar transcript (official, issued 2026-11-03): Isha Pillaram (ME22-262) has a cumulative CGPA of 6.8."
+  },
+  {
+   "id": "D21",
+   "text": "Official correction from the Training and placement cell (ref CR-3815, issued 2026-11-20): the earlier certification status entry for Rohan Raomani (CS22-343) was wrong and is replaced. Correct record: Rohan Raomani (CS22-343) has completed the AWS Cloud Practitioner certification."
+  },
+  {
+   "id": "D22",
+   "text": "Registrar transcript (official, issued 2026-11-03): Anika Bosekar (EE22-168) has a cumulative CGPA of 6.8."
+  }
+ ],
+ "expected": {
+  "decision": "eligible",
+  "accepted_evidence_sets": [
+   [
+    "D13",
+    "D8",
+    "D21"
+   ]
+  ]
+ },
+ "category": "correction_flip",
+ "note": "cert register corrected to completed | gold keys: P+cgpa+cert_corr | map: P=D13, cgpa=D8, cert=D18, cert_corr=D21"
+}

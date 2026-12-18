@@ -1,0 +1,128 @@
+{
+ "case_id": "cw-fp-02-b",
+ "question": "Verify Ilan Senthari (CS22-368)'s eligibility for the upcoming Cobaltix recruitment.",
+ "documents": [
+  {
+   "id": "D1",
+   "text": "Placement portal log: Ilan Senthari (CS22-368) registered interest in the Pravon Energy drive."
+  },
+  {
+   "id": "D2",
+   "text": "Placement office - DRAFT eligibility policy (not final) for the Sylvar Games drive: candidates need a CGPA of at least 7.5 and zero active backlogs."
+  },
+  {
+   "id": "D3",
+   "text": "Placement office notice: Brightpath Software has postponed its drive by one week."
+  },
+  {
+   "id": "D4",
+   "text": "Sports committee record: Ilan Senthari (CS22-368) played in the inter-branch football final."
+  },
+  {
+   "id": "D5",
+   "text": "Placement office notice: the aptitude test for Orbit Labs will be online; the link is shared on the portal."
+  },
+  {
+   "id": "D6",
+   "text": "Placement office FAQ: students placed in a dream company may not sit for further drives."
+  },
+  {
+   "id": "D7",
+   "text": "Hostel office record: Ilan Senthari (CS22-368) has paid the hostel fee for this semester."
+  },
+  {
+   "id": "D8",
+   "text": "Cultural fest volunteers must report to the student activity centre at 5 PM."
+  },
+  {
+   "id": "D9",
+   "text": "Registrar transcript (official, issued 2026-11-03): Isha Verlekar (IT22-395) has a cumulative CGPA of 7.4."
+  },
+  {
+   "id": "D10",
+   "text": "Registrar transcript (official, issued 2026-11-03): Devan Nairvel (EC22-104) has a cumulative CGPA of 8.6."
+  },
+  {
+   "id": "D11",
+   "text": "Registrar transcript (official, issued 2026-11-03): Ilan Senthari (CS22-368) has a cumulative CGPA of 8.0."
+  },
+  {
+   "id": "D12",
+   "text": "Placement office - DRAFT eligibility policy (not final) for the Tarsel Robotics drive: candidates need graduation in 2026 and overall attendance of at least 80%."
+  },
+  {
+   "id": "D13",
+   "text": "Placement portal log: Ilan Senthari (CS22-368) registered interest in the Orbit Labs drive."
+  },
+  {
+   "id": "D14",
+   "text": "Exam cell notice: supplementary exam forms close on 25 November."
+  },
+  {
+   "id": "D15",
+   "text": "Placement portal log: Ilan Senthari (CS22-368) registered interest in the Nexa Systems drive."
+  },
+  {
+   "id": "D16",
+   "text": "Registrar transcript (official, issued 2026-11-03): Kabir Gandhar (CV22-185) has a cumulative CGPA of 7.3."
+  },
+  {
+   "id": "D17",
+   "text": "Placement office - DRAFT eligibility policy (not final) for the Kestrel Soft drive: candidates need graduation in 2027 and overall attendance of at least 80%."
+  },
+  {
+   "id": "D18",
+   "text": "Registrar transcript (official, issued 2026-11-03): Devan Joshwade (IT22-367) has a cumulative CGPA of 8.6."
+  },
+  {
+   "id": "D19",
+   "text": "Registrar transcript (official, issued 2026-11-03): Rohan Menonkar (IT22-232) has a cumulative CGPA of 8.1."
+  },
+  {
+   "id": "D20",
+   "text": "Placement office - eligibility policy for the Cobaltix drive: candidates need a CGPA of at least 7.0 and zero active backlogs."
+  },
+  {
+   "id": "D21",
+   "text": "Examination cell backlog report (official, issued 2026-11-03): Neel Iyengarth (ME22-236) has 0 active backlogs."
+  },
+  {
+   "id": "D22",
+   "text": "Registrar transcript (official, issued 2026-11-03): Arav Verlekar (CS22-328) has a cumulative CGPA of 7.7."
+  },
+  {
+   "id": "D23",
+   "text": "Examination cell backlog report (official, issued 2026-11-03): Farah Pillaram (EE22-396) has 0 active backlogs."
+  },
+  {
+   "id": "D24",
+   "text": "Placement office notice: dress code for Nexa Systems interviews is formal."
+  },
+  {
+   "id": "D25",
+   "text": "Examination cell backlog report (official, issued 2026-11-03): Tanvi Kulvari (CS22-172) has 1 active backlog."
+  },
+  {
+   "id": "D26",
+   "text": "Library record: Ilan Senthari (CS22-368) has one overdue book (fine INR 40)."
+  },
+  {
+   "id": "D27",
+   "text": "Library notice: books borrowed before 1 November must be returned this week."
+  }
+ ],
+ "expected": {
+  "decision": "insufficient_info",
+  "accepted_evidence_sets": [
+   [
+    "D20"
+   ],
+   [
+    "D20",
+    "D11"
+   ]
+  ]
+ },
+ "category": "flip_pair",
+ "note": "pair 2b: backlog record removed -> missing | gold keys: P; P+cgpa | map: P=D20, cgpa=D11"
+}

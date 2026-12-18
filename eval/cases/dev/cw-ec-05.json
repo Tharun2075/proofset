@@ -1,0 +1,109 @@
+{
+ "case_id": "cw-ec-05",
+ "question": "Can Keya Dasgiri (CS22-146) sit for the Pravon Energy placement drive?",
+ "documents": [
+  {
+   "id": "D1",
+   "text": "Placement office - Eligibility policy (final) for the Kestrel Soft drive: candidates need overall attendance of at least 70% and a CGPA of at least 8.0."
+  },
+  {
+   "id": "D2",
+   "text": "Placement office - DRAFT eligibility policy (not final) for the Halvex Finance drive: candidates need no more than 1 active backlogs and overall attendance of at least 70%."
+  },
+  {
+   "id": "D3",
+   "text": "Registrar transcript (official, issued 2026-11-03): Arav Iyengarth (ME22-302) has a cumulative CGPA of 8.3."
+  },
+  {
+   "id": "D4",
+   "text": "Placement office notice: Cobaltix has postponed its drive by one week."
+  },
+  {
+   "id": "D5",
+   "text": "Examination cell backlog report (official, issued 2026-11-03): Tara Nairvel (CV22-369) has 1 active backlog."
+  },
+  {
+   "id": "D6",
+   "text": "Placement office notice: the aptitude test for Brightpath Software will be online; the link is shared on the portal."
+  },
+  {
+   "id": "D7",
+   "text": "Registrar transcript (official, issued 2026-11-03): Keya Dasgiri (CS22-146) has a cumulative CGPA of 7.5."
+  },
+  {
+   "id": "D8",
+   "text": "Club record: Keya Dasgiri (CS22-146) is the treasurer of the robotics club."
+  },
+  {
+   "id": "D9",
+   "text": "Placement office - Eligibility policy (final) for the Orbit Labs drive: candidates need overall attendance of at least 80% and no more than 1 active backlogs."
+  },
+  {
+   "id": "D10",
+   "text": "Library notice: books borrowed before 1 November must be returned this week."
+  },
+  {
+   "id": "D11",
+   "text": "Placement office - eligibility policy for the Pravon Energy drive: candidates need a CGPA of at least 7.0 and zero active backlogs."
+  },
+  {
+   "id": "D12",
+   "text": "Library record: Keya Dasgiri (CS22-146) has one overdue book (fine INR 40)."
+  },
+  {
+   "id": "D13",
+   "text": "Hostel office: mess fee for December is due by the 10th."
+  },
+  {
+   "id": "D14",
+   "text": "Placement office notice: the pre-placement talk for Mirelle Health is in Seminar Hall B at 3 PM on Friday."
+  },
+  {
+   "id": "D15",
+   "text": "Examination cell backlog report (official, issued 2026-11-03): Leela Gandhar (IT22-272) has 2 active backlogs."
+  },
+  {
+   "id": "D16",
+   "text": "Registrar transcript (official, issued 2026-11-03): Keya Dasgiri (CS22-146) has a cumulative CGPA of 6.9."
+  },
+  {
+   "id": "D17",
+   "text": "Examination cell backlog report (official, issued 2026-11-03): Keya Dasgiri (CS22-146) has 2 active backlogs."
+  },
+  {
+   "id": "D18",
+   "text": "Examination cell backlog report (official, issued 2026-11-03): Devan Shahdev (EE22-237) has 0 active backlogs."
+  },
+  {
+   "id": "D19",
+   "text": "Exam cell notice: supplementary exam forms close on 25 November."
+  },
+  {
+   "id": "D20",
+   "text": "Placement office notice: the pre-placement talk for Cobaltix is in Seminar Hall B at 3 PM on Friday."
+  },
+  {
+   "id": "D21",
+   "text": "Examination cell backlog report (official, issued 2026-11-03): Ilan Joshwade (EE22-295) has 0 active backlogs."
+  },
+  {
+   "id": "D22",
+   "text": "Registrar transcript (official, issued 2026-11-03): Kabir Iyengarth (CV22-106) has a cumulative CGPA of 8.8."
+  },
+  {
+   "id": "D23",
+   "text": "Placement office notice: Nexa Systems has postponed its drive by one week."
+  }
+ ],
+ "expected": {
+  "decision": "ineligible",
+  "accepted_evidence_sets": [
+   [
+    "D11",
+    "D17"
+   ]
+  ]
+ },
+ "category": "equal_conflict",
+ "note": "CGPA conflict but backlog 2 is a proven disqualifier -> ineligible | gold keys: P+backlogs | map: P=D11, cgpa=D7, cgpa_conf=D16, backlogs=D17"
+}

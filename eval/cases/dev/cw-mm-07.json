@@ -1,0 +1,105 @@
+{
+ "case_id": "cw-mm-07",
+ "question": "Can Leela Iyengarth (CS22-302) sit for the Orbit Labs placement drive?",
+ "documents": [
+  {
+   "id": "D1",
+   "text": "Training and placement cell certificate register (official, issued 2026-11-03): Tanvi Bosekar (CV22-325) has completed the Placement Readiness Bootcamp certification."
+  },
+  {
+   "id": "D2",
+   "text": "Exam cell notice: supplementary exam forms close on 25 November."
+  },
+  {
+   "id": "D3",
+   "text": "Registrar transcript (official, issued 2026-11-03): Leela Iyengarth (CS22-302) has a cumulative CGPA of 7.0."
+  },
+  {
+   "id": "D4",
+   "text": "Examination cell backlog report (official, issued 2026-11-03): Zara Dasgiri (EE22-294) has 2 active backlogs."
+  },
+  {
+   "id": "D5",
+   "text": "Placement office - DRAFT eligibility policy (not final) for the Veltra Analytics drive: candidates need graduation in 2027 and overall attendance of at least 80%."
+  },
+  {
+   "id": "D6",
+   "text": "Sports committee record: Leela Iyengarth (CS22-302) played in the inter-branch football final."
+  },
+  {
+   "id": "D7",
+   "text": "Chat message from Leela Iyengarth (CS22-302) to a friend: 'I basically finished the certification course, the placement office will count it.'"
+  },
+  {
+   "id": "D8",
+   "text": "Registrar transcript (official, issued 2026-11-03): Jai Raomani (EC22-248) has a cumulative CGPA of 6.6."
+  },
+  {
+   "id": "D9",
+   "text": "Registrar transcript (official, issued 2026-11-03): Nila Pillaram (EE22-234) has a cumulative CGPA of 7.6."
+  },
+  {
+   "id": "D10",
+   "text": "Placement office - Eligibility policy (final) for the Fernway Logistics drive: candidates need no more than 1 active backlogs and overall attendance of at least 75%."
+  },
+  {
+   "id": "D11",
+   "text": "Placement office - Eligibility policy (final) for the Veltra Analytics drive: candidates need a CGPA of at least 7.5 and graduation in 2027."
+  },
+  {
+   "id": "D12",
+   "text": "Registrar transcript (official, issued 2026-11-03): Anika Kulvari (EC22-364) has a cumulative CGPA of 7.0."
+  },
+  {
+   "id": "D13",
+   "text": "Placement office notice: carry two printed copies of your resume to every interview."
+  },
+  {
+   "id": "D14",
+   "text": "Placement office - Eligibility policy (final) for the Fernway Logistics drive: candidates need a CGPA of at least 6.5 and graduation in 2027."
+  },
+  {
+   "id": "D15",
+   "text": "Training and placement cell certificate register (official, issued 2026-11-03): Leela Iyengarth (CS22-302) has not completed the Placement Readiness Bootcamp certification."
+  },
+  {
+   "id": "D16",
+   "text": "Training and placement cell certificate register (official, issued 2026-11-03): Devan Kapradia (CS22-250) has not completed the Placement Readiness Bootcamp certification."
+  },
+  {
+   "id": "D17",
+   "text": "Placement office - eligibility policy for the Orbit Labs drive: candidates need a CGPA of at least 6.0 and a completed Placement Readiness Bootcamp certification."
+  },
+  {
+   "id": "D18",
+   "text": "Registrar transcript (official, issued 2026-11-03): Priya Verlekar (CV22-333) has a cumulative CGPA of 8.1."
+  },
+  {
+   "id": "D19",
+   "text": "WhatsApp group message from a classmate: 'Does anyone have the Brightpath Software test pattern?'"
+  },
+  {
+   "id": "D20",
+   "text": "Club record: Leela Iyengarth (CS22-302) is the treasurer of the robotics club."
+  },
+  {
+   "id": "D21",
+   "text": "Placement portal log: Leela Iyengarth (CS22-302) registered interest in the Lumora Data drive."
+  },
+  {
+   "id": "D22",
+   "text": "Registrar transcript (official, issued 2026-11-03): Jai Menonkar (IT22-246) has a cumulative CGPA of 8.4."
+  }
+ ],
+ "expected": {
+  "decision": "ineligible",
+  "accepted_evidence_sets": [
+   [
+    "D17",
+    "D15"
+   ]
+  ]
+ },
+ "category": "misleading_message",
+ "note": "student says cert 'basically finished'; register says not completed | gold keys: P+cert | map: P=D17, cgpa=D3, cert=D15, MSG0=D7"
+}

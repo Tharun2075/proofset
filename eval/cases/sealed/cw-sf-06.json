@@ -1,0 +1,113 @@
+{
+ "case_id": "cw-sf-06",
+ "question": "Verify Leela Menonkar (CS22-212)'s eligibility for the upcoming Orbit Labs recruitment.",
+ "documents": [
+  {
+   "id": "D1",
+   "text": "Registrar transcript (official, issued 2026-11-03): Yash Verlekar (IT22-386) has a cumulative CGPA of 6.3."
+  },
+  {
+   "id": "D2",
+   "text": "Sports committee record: Leela Menonkar (CS22-212) played in the inter-branch football final."
+  },
+  {
+   "id": "D3",
+   "text": "Placement office notice: dress code for Nexa Systems interviews is formal."
+  },
+  {
+   "id": "D4",
+   "text": "Placement office - Eligibility policy (final) for the Nexa Systems drive: candidates need zero active backlogs and graduation in 2027."
+  },
+  {
+   "id": "D5",
+   "text": "WhatsApp group message from a classmate: 'Does anyone have the Sylvar Games test pattern?'"
+  },
+  {
+   "id": "D6",
+   "text": "Hostel office record: Leela Menonkar (CS22-212) has paid the hostel fee for this semester."
+  },
+  {
+   "id": "D7",
+   "text": "Academic section record (official, issued 2026-11-03): Advik Kapradia (ME22-195) is expected to graduate in 2026."
+  },
+  {
+   "id": "D8",
+   "text": "Academic section record (official, issued 2026-11-03): Farah Menonkar (CV22-140) is expected to graduate in 2026."
+  },
+  {
+   "id": "D9",
+   "text": "Club record: Leela Menonkar (CS22-212) is the treasurer of the robotics club."
+  },
+  {
+   "id": "D10",
+   "text": "Academic section record (official, issued 2026-11-03): Jai Pillaram (EC22-284) is expected to graduate in 2026."
+  },
+  {
+   "id": "D11",
+   "text": "Placement office notice: Halvex Finance has postponed its drive by one week."
+  },
+  {
+   "id": "D12",
+   "text": "Placement office - DRAFT eligibility policy (not final) for the Veltra Analytics drive: candidates need a CGPA of at least 8.0 and zero active backlogs."
+  },
+  {
+   "id": "D13",
+   "text": "Placement office notice: Quillon Tech has postponed its drive by one week."
+  },
+  {
+   "id": "D14",
+   "text": "Academic section record (official, issued 2026-11-03): Leela Menonkar (CS22-212) is expected to graduate in 2027."
+  },
+  {
+   "id": "D15",
+   "text": "Registrar transcript (official, issued 2026-11-03): Meera Gandhar (EC22-380) has a cumulative CGPA of 8.9."
+  },
+  {
+   "id": "D16",
+   "text": "Academic section record (official, issued 2026-11-03): Leela Raomani (EC22-476) is expected to graduate in 2026."
+  },
+  {
+   "id": "D17",
+   "text": "Library record: Leela Menonkar (CS22-212) has one overdue book (fine INR 40)."
+  },
+  {
+   "id": "D18",
+   "text": "Placement office - eligibility policy for the Orbit Labs drive: candidates need a CGPA of at least 6.0 and graduation in 2026."
+  },
+  {
+   "id": "D19",
+   "text": "Placement office - Eligibility policy (final) for the Quillon Tech drive: candidates need graduation in 2027 and a CGPA of at least 6.5."
+  },
+  {
+   "id": "D20",
+   "text": "Registrar transcript (official, issued 2026-11-03): Isha Shahdev (EC22-394) has a cumulative CGPA of 9.0."
+  },
+  {
+   "id": "D21",
+   "text": "WhatsApp group message from a classmate: 'Does anyone have the Brightpath Software test pattern?'"
+  },
+  {
+   "id": "D22",
+   "text": "Placement office notice: carry two printed copies of your resume to every interview."
+  },
+  {
+   "id": "D23",
+   "text": "Registrar transcript (official, issued 2026-11-03): Leela Menonkar (CS22-212) has a cumulative CGPA of 7.1."
+  },
+  {
+   "id": "D24",
+   "text": "Registrar transcript (official, issued 2026-11-03): Ruhi Pillaram (ME22-346) has a cumulative CGPA of 8.0."
+  }
+ ],
+ "expected": {
+  "decision": "ineligible",
+  "accepted_evidence_sets": [
+   [
+    "D18",
+    "D14"
+   ]
+  ]
+ },
+ "category": "same_first_name",
+ "note": "namesake graduates 2026, target 2027 | gold keys: P+grad_year | map: P=D18, cgpa=D23, grad_year=D14, SF_grad_year=D16"
+}

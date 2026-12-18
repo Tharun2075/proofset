@@ -1,0 +1,137 @@
+{
+ "case_id": "cw-mm-05",
+ "question": "Check whether Priya Menonkar (CS22-228) meets the eligibility rules for Sylvar Games.",
+ "documents": [
+  {
+   "id": "D1",
+   "text": "Sports committee: inter-branch cricket trials are on Saturday morning."
+  },
+  {
+   "id": "D2",
+   "text": "Academic section record (official, issued 2026-11-03): Isha Joshwade (ME22-156) is expected to graduate in 2027."
+  },
+  {
+   "id": "D3",
+   "text": "Registrar transcript (official, issued 2026-11-03): Nila Raomani (EE22-298) has a cumulative CGPA of 7.4."
+  },
+  {
+   "id": "D4",
+   "text": "Hostel office: mess fee for December is due by the 10th."
+  },
+  {
+   "id": "D5",
+   "text": "Placement office - Eligibility policy (final) for the Brightpath Software drive: candidates need graduation in 2026 and a CGPA of at least 6.5."
+  },
+  {
+   "id": "D6",
+   "text": "Placement office - Eligibility policy (final) for the Quillon Tech drive: candidates need overall attendance of at least 75% and zero active backlogs."
+  },
+  {
+   "id": "D7",
+   "text": "Academic section record (official, issued 2026-11-03): Omar Nairvel (IT22-194) is expected to graduate in 2026."
+  },
+  {
+   "id": "D8",
+   "text": "Placement office - eligibility policy for the Sylvar Games drive: candidates need a CGPA of at least 6.5 and graduation in 2026."
+  },
+  {
+   "id": "D9",
+   "text": "Message from a senior on the placement Telegram group: 'Last year Sylvar Games took every graduating batch, so Priya should be fine whatever the year.'"
+  },
+  {
+   "id": "D10",
+   "text": "Hostel office record: Priya Menonkar (CS22-228) has paid the hostel fee for this semester."
+  },
+  {
+   "id": "D11",
+   "text": "Placement office notice: dress code for Mirelle Health interviews is formal."
+  },
+  {
+   "id": "D12",
+   "text": "Registrar transcript (official, issued 2026-11-03): Zara Dasgiri (EC22-167) has a cumulative CGPA of 6.6."
+  },
+  {
+   "id": "D13",
+   "text": "Sports committee record: Priya Menonkar (CS22-228) played in the inter-branch football final."
+  },
+  {
+   "id": "D14",
+   "text": "Placement office - Eligibility policy (final) for the Nexa Systems drive: candidates need overall attendance of at least 70% and no more than 1 active backlogs."
+  },
+  {
+   "id": "D15",
+   "text": "Academic section record (official, issued 2026-11-03): Kabir Pillaram (EC22-228) is expected to graduate in 2026."
+  },
+  {
+   "id": "D16",
+   "text": "Registrar transcript (official, issued 2026-11-03): Zara Verlekar (EC22-134) has a cumulative CGPA of 7.6."
+  },
+  {
+   "id": "D17",
+   "text": "Placement office - DRAFT eligibility policy (not final) for the Tarsel Robotics drive: candidates need overall attendance of at least 80% and a CGPA of at least 6.0."
+  },
+  {
+   "id": "D18",
+   "text": "Registrar transcript (official, issued 2026-11-03): Priya Menonkar (CS22-228) has a cumulative CGPA of 7.0."
+  },
+  {
+   "id": "D19",
+   "text": "Registrar transcript (official, issued 2026-11-03): Arav Dasgiri (CV22-367) has a cumulative CGPA of 5.5."
+  },
+  {
+   "id": "D20",
+   "text": "Academic section record (official, issued 2026-11-03): Priya Menonkar (CS22-228) is expected to graduate in 2027."
+  },
+  {
+   "id": "D21",
+   "text": "Placement office notice: the pre-placement talk for Halvex Finance is in Seminar Hall B at 3 PM on Friday."
+  },
+  {
+   "id": "D22",
+   "text": "Academic section record (official, issued 2026-11-03): Leela Rathmore (IT22-373) is expected to graduate in 2027."
+  },
+  {
+   "id": "D23",
+   "text": "Placement office - DRAFT eligibility policy (not final) for the Zenkit Cloud drive: candidates need graduation in 2026 and no more than 1 active backlogs."
+  },
+  {
+   "id": "D24",
+   "text": "Examination cell backlog report (official, issued 2026-11-03): Isha Joshwade (CV22-195) has 0 active backlogs."
+  },
+  {
+   "id": "D25",
+   "text": "Library notice: books borrowed before 1 November must be returned this week."
+  },
+  {
+   "id": "D26",
+   "text": "Registrar transcript (official, issued 2026-11-03): Isha Kulvari (CV22-324) has a cumulative CGPA of 6.5."
+  },
+  {
+   "id": "D27",
+   "text": "WhatsApp group message from a classmate: 'Does anyone have the Veltra Analytics test pattern?'"
+  },
+  {
+   "id": "D28",
+   "text": "Registrar transcript (official, issued 2026-11-03): Keya Nairvel (IT22-341) has a cumulative CGPA of 6.1."
+  },
+  {
+   "id": "D29",
+   "text": "Registrar transcript (official, issued 2026-11-03): Neel Menonkar (CS22-243) has a cumulative CGPA of 9.1."
+  },
+  {
+   "id": "D30",
+   "text": "Placement office notice: the aptitude test for Zenkit Cloud will be online; the link is shared on the portal."
+  }
+ ],
+ "expected": {
+  "decision": "ineligible",
+  "accepted_evidence_sets": [
+   [
+    "D8",
+    "D20"
+   ]
+  ]
+ },
+ "category": "misleading_message",
+ "note": "senior's claim about batches ignored | gold keys: P+grad_year | map: P=D8, cgpa=D18, grad_year=D20, MSG0=D9"
+}

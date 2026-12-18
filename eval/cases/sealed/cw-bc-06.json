@@ -1,0 +1,121 @@
+{
+ "case_id": "cw-bc-06",
+ "question": "Can Mira Mehtora (CS22-134) sit for the Tarsel Robotics placement drive?",
+ "documents": [
+  {
+   "id": "D1",
+   "text": "Department attendance register (official, issued 2026-11-03): Asha Nairvel (CV22-394) has overall attendance of 70%."
+  },
+  {
+   "id": "D2",
+   "text": "Examination cell backlog report (official, issued 2026-11-03): Anika Gandhar (EC22-122) has 1 active backlog."
+  },
+  {
+   "id": "D3",
+   "text": "Hostel office: mess fee for December is due by the 10th."
+  },
+  {
+   "id": "D4",
+   "text": "Library notice: books borrowed before 1 November must be returned this week."
+  },
+  {
+   "id": "D5",
+   "text": "Club record: Mira Mehtora (CS22-134) is the treasurer of the robotics club."
+  },
+  {
+   "id": "D6",
+   "text": "Placement office notice: dress code for Halvex Finance interviews is formal."
+  },
+  {
+   "id": "D7",
+   "text": "Placement office - DRAFT eligibility policy (not final) for the Pravon Energy drive: candidates need zero active backlogs and graduation in 2027."
+  },
+  {
+   "id": "D8",
+   "text": "Placement office FAQ: students placed in a dream company may not sit for further drives."
+  },
+  {
+   "id": "D9",
+   "text": "Academic section record (official, issued 2026-11-03): Mira Mehtora (CS22-134) is expected to graduate in 2027."
+  },
+  {
+   "id": "D10",
+   "text": "Academic section record (official, issued 2026-11-03): Devan Kulvari (ME22-266) is expected to graduate in 2027."
+  },
+  {
+   "id": "D11",
+   "text": "Placement office - DRAFT eligibility policy (not final) for the Mirelle Health drive: candidates need graduation in 2026 and a CGPA of at least 7.0."
+  },
+  {
+   "id": "D12",
+   "text": "Placement office notice: the aptitude test for Orbit Labs will be online; the link is shared on the portal."
+  },
+  {
+   "id": "D13",
+   "text": "Sports committee record: Mira Mehtora (CS22-134) played in the inter-branch football final."
+  },
+  {
+   "id": "D14",
+   "text": "Hostel office record: Mira Mehtora (CS22-134) has paid the hostel fee for this semester."
+  },
+  {
+   "id": "D15",
+   "text": "Placement office - DRAFT eligibility policy (not final) for the Brightpath Software drive: candidates need no more than 1 active backlogs and graduation in 2026."
+  },
+  {
+   "id": "D16",
+   "text": "Placement office notice: the aptitude test for Halvex Finance will be online; the link is shared on the portal."
+  },
+  {
+   "id": "D17",
+   "text": "Placement office - eligibility policy for the Tarsel Robotics drive: candidates need overall attendance of at least 80% and graduation in 2027."
+  },
+  {
+   "id": "D18",
+   "text": "Placement office - DRAFT eligibility policy (not final) for the Halvex Finance drive: candidates need a CGPA of at least 7.0 and no more than 1 active backlogs."
+  },
+  {
+   "id": "D19",
+   "text": "Library record: Mira Mehtora (CS22-134) has one overdue book (fine INR 40)."
+  },
+  {
+   "id": "D20",
+   "text": "Examination cell backlog report (official, issued 2026-11-03): Anika Kapradia (CV22-152) has 0 active backlogs."
+  },
+  {
+   "id": "D21",
+   "text": "Department attendance register (official, issued 2026-11-03): Neel Kulvari (CS22-126) has overall attendance of 69%."
+  },
+  {
+   "id": "D22",
+   "text": "Registrar transcript (official, issued 2026-11-03): Mira Mehtora (CS22-134) has a cumulative CGPA of 9.2."
+  },
+  {
+   "id": "D23",
+   "text": "Placement office notice: the pre-placement talk for Brightpath Software is in Seminar Hall B at 3 PM on Friday."
+  },
+  {
+   "id": "D24",
+   "text": "Department attendance register (official, issued 2026-11-03): Arav Verlekar (CS22-376) has overall attendance of 88%."
+  },
+  {
+   "id": "D25",
+   "text": "Department attendance register (official, issued 2026-11-03): Mira Mehtora (CS22-134) has overall attendance of 79%."
+  },
+  {
+   "id": "D26",
+   "text": "Examination cell backlog report (official, issued 2026-11-03): Advik Bosekar (EE22-302) has 1 active backlog."
+  }
+ ],
+ "expected": {
+  "decision": "ineligible",
+  "accepted_evidence_sets": [
+   [
+    "D17",
+    "D25"
+   ]
+  ]
+ },
+ "category": "beyond_criteria",
+ "note": "attendance 79 < 80; high CGPA irrelevant | gold keys: P+attendance | map: P=D17, attendance=D25, grad_year=D9, cgpa=D22"
+}

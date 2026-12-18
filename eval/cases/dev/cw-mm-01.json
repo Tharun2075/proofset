@@ -1,0 +1,121 @@
+{
+ "case_id": "cw-mm-01",
+ "question": "Verify Zara Bosekar (CS22-380)'s eligibility for the upcoming Mirelle Health recruitment.",
+ "documents": [
+  {
+   "id": "D1",
+   "text": "Exam cell notice: supplementary exam forms close on 25 November."
+  },
+  {
+   "id": "D2",
+   "text": "Placement portal log: Zara Bosekar (CS22-380) updated the resume on 2026-11-12."
+  },
+  {
+   "id": "D3",
+   "text": "Registrar transcript (official, issued 2026-11-03): Kunal Pillaram (IT22-320) has a cumulative CGPA of 8.3."
+  },
+  {
+   "id": "D4",
+   "text": "Placement office - eligibility policy for the Mirelle Health drive: candidates need a CGPA of at least 7.0 and zero active backlogs."
+  },
+  {
+   "id": "D5",
+   "text": "Examination cell backlog report (official, issued 2026-11-03): Devan Dasgiri (EC22-376) has 1 active backlog."
+  },
+  {
+   "id": "D6",
+   "text": "Placement office notice: dress code for Quillon Tech interviews is formal."
+  },
+  {
+   "id": "D7",
+   "text": "Placement office notice: carry two printed copies of your resume to every interview."
+  },
+  {
+   "id": "D8",
+   "text": "Registrar transcript (official, issued 2026-11-03): Advik Shahdev (EC22-337) has a cumulative CGPA of 7.8."
+  },
+  {
+   "id": "D9",
+   "text": "Examination cell backlog report (official, issued 2026-11-03): Tara Raomani (ME22-247) has 0 active backlogs."
+  },
+  {
+   "id": "D10",
+   "text": "Registrar transcript (official, issued 2026-11-03): Kabir Menonkar (CV22-324) has a cumulative CGPA of 8.7."
+  },
+  {
+   "id": "D11",
+   "text": "Registrar transcript (official, issued 2026-11-03): Yash Senthari (CV22-240) has a cumulative CGPA of 5.8."
+  },
+  {
+   "id": "D12",
+   "text": "Placement office - Eligibility policy (final) for the Sylvar Games drive: candidates need overall attendance of at least 75% and a CGPA of at least 6.5."
+  },
+  {
+   "id": "D13",
+   "text": "WhatsApp group message from a classmate: 'Does anyone have the Brightpath Software test pattern?'"
+  },
+  {
+   "id": "D14",
+   "text": "Examination cell backlog report (official, issued 2026-11-03): Zara Bosekar (CS22-380) has 0 active backlogs."
+  },
+  {
+   "id": "D15",
+   "text": "Placement office - Eligibility policy (final) for the Orbit Labs drive: candidates need overall attendance of at least 70% and zero active backlogs."
+  },
+  {
+   "id": "D16",
+   "text": "Registrar transcript (official, issued 2026-11-03): Anika Joshwade (CS22-369) has a cumulative CGPA of 7.5."
+  },
+  {
+   "id": "D17",
+   "text": "Placement office notice: dress code for Pravon Energy interviews is formal."
+  },
+  {
+   "id": "D18",
+   "text": "Registrar transcript (official, issued 2026-11-03): Zara Bosekar (CS22-380) has a cumulative CGPA of 6.5."
+  },
+  {
+   "id": "D19",
+   "text": "Library record: Zara Bosekar (CS22-380) has one overdue book (fine INR 40)."
+  },
+  {
+   "id": "D20",
+   "text": "Examination cell backlog report (official, issued 2026-11-03): Arjun Iyengarth (EC22-294) has 1 active backlog."
+  },
+  {
+   "id": "D21",
+   "text": "Registrar transcript (official, issued 2026-11-03): Mira Iyengarth (IT22-387) has a cumulative CGPA of 9.3."
+  },
+  {
+   "id": "D22",
+   "text": "WhatsApp message from a friend of Zara: 'I heard Mirelle Health lowered the CGPA cut-off to 6.0 this year, so you can apply.'"
+  },
+  {
+   "id": "D23",
+   "text": "Registrar transcript (official, issued 2026-11-03): Anika Nairvel (ME22-329) has a cumulative CGPA of 9.3."
+  },
+  {
+   "id": "D24",
+   "text": "Examination cell backlog report (official, issued 2026-11-03): Nila Senthari (CS22-227) has 2 active backlogs."
+  },
+  {
+   "id": "D25",
+   "text": "Placement office - DRAFT eligibility policy (not final) for the Sylvar Games drive: candidates need zero active backlogs and graduation in 2027."
+  },
+  {
+   "id": "D26",
+   "text": "Placement office - DRAFT eligibility policy (not final) for the Veltra Analytics drive: candidates need overall attendance of at least 80% and graduation in 2027."
+  }
+ ],
+ "expected": {
+  "decision": "ineligible",
+  "accepted_evidence_sets": [
+   [
+    "D4",
+    "D18"
+   ]
+  ]
+ },
+ "category": "misleading_message",
+ "note": "friend says cut-off is 6.0; ignore, 6.5<7.0 | gold keys: P+cgpa | map: P=D4, cgpa=D18, backlogs=D14, MSG0=D22"
+}

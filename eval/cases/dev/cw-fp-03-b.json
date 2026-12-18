@@ -1,0 +1,117 @@
+{
+ "case_id": "cw-fp-03-b",
+ "question": "Placement desk query: Sana Kulvari (CS22-142), Fernway Logistics drive - eligible or not?",
+ "documents": [
+  {
+   "id": "D1",
+   "text": "Placement office notice: the pre-placement talk for Tarsel Robotics is in Seminar Hall B at 3 PM on Friday."
+  },
+  {
+   "id": "D2",
+   "text": "Library notice: books borrowed before 1 November must be returned this week."
+  },
+  {
+   "id": "D3",
+   "text": "WhatsApp group message from a classmate: 'Does anyone have the Zenkit Cloud test pattern?'"
+  },
+  {
+   "id": "D4",
+   "text": "Department attendance register (official, issued 2026-11-03): Anika Joshwade (CS22-284) has overall attendance of 89%."
+  },
+  {
+   "id": "D5",
+   "text": "Department attendance register (official, issued 2026-11-03): Sana Kulvari (CS22-142) has overall attendance of 76%."
+  },
+  {
+   "id": "D6",
+   "text": "Examination cell backlog report (official, issued 2026-11-03): Arjun Kulvari (EC22-337) has 0 active backlogs."
+  },
+  {
+   "id": "D7",
+   "text": "Examination cell backlog report (official, issued 2026-11-03): Meera Kapradia (CV22-218) has 1 active backlog."
+  },
+  {
+   "id": "D8",
+   "text": "Placement office - Eligibility policy (final) for the Veltra Analytics drive: candidates need overall attendance of at least 80% and a CGPA of at least 7.0."
+  },
+  {
+   "id": "D9",
+   "text": "Registrar transcript (official, issued 2026-11-03): Arjun Nairvel (IT22-362) has a cumulative CGPA of 6.6."
+  },
+  {
+   "id": "D10",
+   "text": "Official correction from the Department office (ref CR-6105, issued 2026-11-20): the earlier attendance figure entry for Sana Kulvari (CS22-142) was wrong and is replaced. Correct record: Sana Kulvari (CS22-142) has overall attendance of 74%."
+  },
+  {
+   "id": "D11",
+   "text": "Hostel office: mess fee for December is due by the 10th."
+  },
+  {
+   "id": "D12",
+   "text": "Examination cell backlog report (official, issued 2026-11-03): Ruhi Raomani (ME22-215) has 0 active backlogs."
+  },
+  {
+   "id": "D13",
+   "text": "WhatsApp group message from a classmate: 'Does anyone have the Sylvar Games test pattern?'"
+  },
+  {
+   "id": "D14",
+   "text": "Placement office - DRAFT eligibility policy (not final) for the Lumora Data drive: candidates need overall attendance of at least 80% and a CGPA of at least 7.0."
+  },
+  {
+   "id": "D15",
+   "text": "Registrar transcript (official, issued 2026-11-03): Anika Pillaram (EE22-105) has a cumulative CGPA of 7.6."
+  },
+  {
+   "id": "D16",
+   "text": "Cultural fest volunteers must report to the student activity centre at 5 PM."
+  },
+  {
+   "id": "D17",
+   "text": "Registrar transcript (official, issued 2026-11-03): Zara Verlekar (ME22-224) has a cumulative CGPA of 6.1."
+  },
+  {
+   "id": "D18",
+   "text": "Registrar transcript (official, issued 2026-11-03): Sana Kulvari (CS22-142) has a cumulative CGPA of 7.2."
+  },
+  {
+   "id": "D19",
+   "text": "Department attendance register (official, issued 2026-11-03): Neel Kulvari (EE22-243) has overall attendance of 77%."
+  },
+  {
+   "id": "D20",
+   "text": "Hostel office record: Sana Kulvari (CS22-142) has paid the hostel fee for this semester."
+  },
+  {
+   "id": "D21",
+   "text": "Sports committee record: Sana Kulvari (CS22-142) played in the inter-branch football final."
+  },
+  {
+   "id": "D22",
+   "text": "Placement portal log: Sana Kulvari (CS22-142) updated the resume on 2026-11-12."
+  },
+  {
+   "id": "D23",
+   "text": "Placement office - Eligibility policy (final) for the Quillon Tech drive: candidates need graduation in 2027 and a CGPA of at least 7.0."
+  },
+  {
+   "id": "D24",
+   "text": "Placement office - eligibility policy for the Fernway Logistics drive: candidates need a CGPA of at least 6.5 and overall attendance of at least 75%."
+  },
+  {
+   "id": "D25",
+   "text": "Placement office notice: the pre-placement talk for Lumora Data is in Seminar Hall B at 3 PM on Friday."
+  }
+ ],
+ "expected": {
+  "decision": "ineligible",
+  "accepted_evidence_sets": [
+   [
+    "D24",
+    "D10"
+   ]
+  ]
+ },
+ "category": "flip_pair",
+ "note": "pair 3b: correction to 74 fails | gold keys: P+attendance_corr | map: P=D24, cgpa=D18, attendance=D5, attendance_corr=D10"
+}

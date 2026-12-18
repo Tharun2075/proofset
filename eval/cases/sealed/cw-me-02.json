@@ -1,0 +1,120 @@
+{
+ "case_id": "cw-me-02",
+ "question": "Is Farah Verlekar (CS22-376) eligible for the Veltra Analytics drive?",
+ "documents": [
+  {
+   "id": "D1",
+   "text": "Registrar transcript (official, issued 2026-11-03): Keya Kulvari (CS22-170) has a cumulative CGPA of 8.2."
+  },
+  {
+   "id": "D2",
+   "text": "Hostel office record: Farah Verlekar (CS22-376) has paid the hostel fee for this semester."
+  },
+  {
+   "id": "D3",
+   "text": "Placement office - eligibility policy for the Veltra Analytics drive: candidates need a CGPA of at least 7.0 and zero active backlogs."
+  },
+  {
+   "id": "D4",
+   "text": "Placement portal log: Farah Verlekar (CS22-376) updated the resume on 2026-11-12."
+  },
+  {
+   "id": "D5",
+   "text": "Placement office notice: Zenkit Cloud has postponed its drive by one week."
+  },
+  {
+   "id": "D6",
+   "text": "Placement portal log: Farah Verlekar (CS22-376) registered interest in the Brightpath Software drive."
+  },
+  {
+   "id": "D7",
+   "text": "Examination cell backlog report (official, issued 2026-11-03): Tanvi Bosekar (CV22-345) has 2 active backlogs."
+  },
+  {
+   "id": "D8",
+   "text": "Placement office notice: the aptitude test for Mirelle Health will be online; the link is shared on the portal."
+  },
+  {
+   "id": "D9",
+   "text": "WhatsApp group message from a classmate: 'Does anyone have the Sylvar Games test pattern?'"
+  },
+  {
+   "id": "D10",
+   "text": "Placement office notice: the aptitude test for Sylvar Games will be online; the link is shared on the portal."
+  },
+  {
+   "id": "D11",
+   "text": "Placement office notice: the pre-placement talk for Sylvar Games is in Seminar Hall B at 3 PM on Friday."
+  },
+  {
+   "id": "D12",
+   "text": "Sports committee: inter-branch cricket trials are on Saturday morning."
+  },
+  {
+   "id": "D13",
+   "text": "Examination cell backlog report (official, issued 2026-11-03): Vihaan Bosekar (CV22-136) has 0 active backlogs."
+  },
+  {
+   "id": "D14",
+   "text": "Placement office notice: the pre-placement talk for Zenkit Cloud is in Seminar Hall B at 3 PM on Friday."
+  },
+  {
+   "id": "D15",
+   "text": "Examination cell backlog report (official, issued 2026-11-03): Farah Verlekar (CS22-376) has 0 active backlogs."
+  },
+  {
+   "id": "D16",
+   "text": "Placement portal log: Farah Verlekar (CS22-376) registered interest in the Mirelle Health drive."
+  },
+  {
+   "id": "D17",
+   "text": "Placement office notice: the aptitude test for Orbit Labs will be online; the link is shared on the portal."
+  },
+  {
+   "id": "D18",
+   "text": "Sports committee record: Farah Verlekar (CS22-376) played in the inter-branch football final."
+  },
+  {
+   "id": "D19",
+   "text": "Placement office - Eligibility policy (final) for the Nexa Systems drive: candidates need a CGPA of at least 7.0 and overall attendance of at least 75%."
+  },
+  {
+   "id": "D20",
+   "text": "Examination cell backlog report (official, issued 2026-11-03): Yash Verlekar (CV22-184) has 1 active backlog."
+  },
+  {
+   "id": "D21",
+   "text": "Placement office notice: dress code for Orbit Labs interviews is formal."
+  },
+  {
+   "id": "D22",
+   "text": "Examination cell backlog report (official, issued 2026-11-03): Ravi Menonkar (EE22-276) has 0 active backlogs."
+  },
+  {
+   "id": "D23",
+   "text": "Placement office - Eligibility policy (final) for the Brightpath Software drive: candidates need zero active backlogs and a CGPA of at least 6.0."
+  },
+  {
+   "id": "D24",
+   "text": "Registrar transcript (official, issued 2026-11-03): Mira Joshwade (CV22-276) has a cumulative CGPA of 7.4."
+  },
+  {
+   "id": "D25",
+   "text": "Registrar transcript (official, issued 2026-11-03): Devan Menonkar (IT22-215) has a cumulative CGPA of 7.5."
+  }
+ ],
+ "expected": {
+  "decision": "insufficient_info",
+  "accepted_evidence_sets": [
+   [
+    "D3"
+   ],
+   [
+    "D3",
+    "D15"
+   ]
+  ]
+ },
+ "category": "missing_evidence",
+ "note": "no CGPA record | gold keys: P; P+backlogs | map: P=D3, backlogs=D15"
+}

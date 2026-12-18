@@ -1,0 +1,116 @@
+{
+ "case_id": "cw-me-01",
+ "question": "Under the current Quillon Tech policy, may Omar Nairvel (CS22-339) register for the drive?",
+ "documents": [
+  {
+   "id": "D1",
+   "text": "Examination cell backlog report (official, issued 2026-11-03): Neel Menonkar (ME22-128) has 2 active backlogs."
+  },
+  {
+   "id": "D2",
+   "text": "Placement office notice: the pre-placement talk for Sylvar Games is in Seminar Hall B at 3 PM on Friday."
+  },
+  {
+   "id": "D3",
+   "text": "Sports committee: inter-branch cricket trials are on Saturday morning."
+  },
+  {
+   "id": "D4",
+   "text": "Club record: Omar Nairvel (CS22-339) is the treasurer of the robotics club."
+  },
+  {
+   "id": "D5",
+   "text": "Examination cell backlog report (official, issued 2026-11-03): Rohan Menonkar (IT22-129) has 0 active backlogs."
+  },
+  {
+   "id": "D6",
+   "text": "Placement office - Eligibility policy (final) for the Lumora Data drive: candidates need graduation in 2026 and overall attendance of at least 75%."
+  },
+  {
+   "id": "D7",
+   "text": "Placement office - Eligibility policy (final) for the Lumora Data drive: candidates need graduation in 2027 and overall attendance of at least 70%."
+  },
+  {
+   "id": "D8",
+   "text": "Examination cell backlog report (official, issued 2026-11-03): Neel Raomani (IT22-254) has 1 active backlog."
+  },
+  {
+   "id": "D9",
+   "text": "Examination cell backlog report (official, issued 2026-11-03): Nila Shahdev (EC22-178) has 0 active backlogs."
+  },
+  {
+   "id": "D10",
+   "text": "Examination cell backlog report (official, issued 2026-11-03): Zara Dasgiri (EE22-153) has 2 active backlogs."
+  },
+  {
+   "id": "D11",
+   "text": "Cultural fest volunteers must report to the student activity centre at 5 PM."
+  },
+  {
+   "id": "D12",
+   "text": "Placement office notice: the pre-placement talk for Mirelle Health is in Seminar Hall B at 3 PM on Friday."
+  },
+  {
+   "id": "D13",
+   "text": "Placement office - DRAFT eligibility policy (not final) for the Veltra Analytics drive: candidates need a CGPA of at least 7.5 and graduation in 2026."
+  },
+  {
+   "id": "D14",
+   "text": "Placement office notice: the aptitude test for Cobaltix will be online; the link is shared on the portal."
+  },
+  {
+   "id": "D15",
+   "text": "Exam cell notice: supplementary exam forms close on 25 November."
+  },
+  {
+   "id": "D16",
+   "text": "Placement office - eligibility policy for the Quillon Tech drive: candidates need a CGPA of at least 7.0 and zero active backlogs."
+  },
+  {
+   "id": "D17",
+   "text": "Placement office - DRAFT eligibility policy (not final) for the Halvex Finance drive: candidates need overall attendance of at least 75% and no more than 1 active backlogs."
+  },
+  {
+   "id": "D18",
+   "text": "Placement office notice: Veltra Analytics has postponed its drive by one week."
+  },
+  {
+   "id": "D19",
+   "text": "WhatsApp group message from a classmate: 'Does anyone have the Mirelle Health test pattern?'"
+  },
+  {
+   "id": "D20",
+   "text": "WhatsApp group message from a classmate: 'Does anyone have the Nexa Systems test pattern?'"
+  },
+  {
+   "id": "D21",
+   "text": "Registrar transcript (official, issued 2026-11-03): Omar Nairvel (CS22-339) has a cumulative CGPA of 7.4."
+  },
+  {
+   "id": "D22",
+   "text": "Sports committee record: Omar Nairvel (CS22-339) played in the inter-branch football final."
+  },
+  {
+   "id": "D23",
+   "text": "Placement office - DRAFT eligibility policy (not final) for the Tarsel Robotics drive: candidates need a CGPA of at least 6.5 and overall attendance of at least 75%."
+  },
+  {
+   "id": "D24",
+   "text": "Library record: Omar Nairvel (CS22-339) has one overdue book (fine INR 40)."
+  }
+ ],
+ "expected": {
+  "decision": "insufficient_info",
+  "accepted_evidence_sets": [
+   [
+    "D16"
+   ],
+   [
+    "D16",
+    "D21"
+   ]
+  ]
+ },
+ "category": "missing_evidence",
+ "note": "no backlog record for the student | gold keys: P; P+cgpa | map: P=D16, cgpa=D21"
+}

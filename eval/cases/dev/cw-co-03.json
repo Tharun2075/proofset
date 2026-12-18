@@ -1,0 +1,110 @@
+{
+ "case_id": "cw-co-03",
+ "question": "Does Arav Senthari (CS22-273) qualify for the Sylvar Games campus drive?",
+ "documents": [
+  {
+   "id": "D1",
+   "text": "Examination cell backlog report (official, issued 2026-11-03): Tanvi Verlekar (CS22-185) has 0 active backlogs."
+  },
+  {
+   "id": "D2",
+   "text": "Registrar transcript (official, issued 2026-11-03): Neel Joshwade (EC22-301) has a cumulative CGPA of 7.1."
+  },
+  {
+   "id": "D3",
+   "text": "Placement office - eligibility policy for the Sylvar Games drive: candidates need a CGPA of at least 6.5 and overall attendance of at least 75%."
+  },
+  {
+   "id": "D4",
+   "text": "Placement office notice: dress code for Mirelle Health interviews is formal."
+  },
+  {
+   "id": "D5",
+   "text": "Registrar transcript (official, issued 2026-11-03): Arav Senthari (CS22-273) has a cumulative CGPA of 7.0."
+  },
+  {
+   "id": "D6",
+   "text": "Placement office notice: Quillon Tech has postponed its drive by one week."
+  },
+  {
+   "id": "D7",
+   "text": "Examination cell backlog report (official, issued 2026-11-03): Kunal Menonkar (EC22-157) has 0 active backlogs."
+  },
+  {
+   "id": "D8",
+   "text": "Placement portal log: Arav Senthari (CS22-273) updated the resume on 2026-11-12."
+  },
+  {
+   "id": "D9",
+   "text": "Sports committee: inter-branch cricket trials are on Saturday morning."
+  },
+  {
+   "id": "D10",
+   "text": "Examination cell backlog report (official, issued 2026-11-03): Ruhi Senthari (CV22-197) has 0 active backlogs."
+  },
+  {
+   "id": "D11",
+   "text": "Hostel office: mess fee for December is due by the 10th."
+  },
+  {
+   "id": "D12",
+   "text": "Registrar transcript (official, issued 2026-11-03): Tanvi Kulvari (CV22-209) has a cumulative CGPA of 5.7."
+  },
+  {
+   "id": "D13",
+   "text": "Examination cell backlog report (official, issued 2026-11-03): Isha Nairvel (CV22-390) has 1 active backlog."
+  },
+  {
+   "id": "D14",
+   "text": "Placement office - Eligibility policy (final) for the Nexa Systems drive: candidates need a CGPA of at least 6.0 and overall attendance of at least 80%."
+  },
+  {
+   "id": "D15",
+   "text": "Placement office - DRAFT eligibility policy (not final) for the Orbit Labs drive: candidates need a CGPA of at least 6.5 and overall attendance of at least 75%."
+  },
+  {
+   "id": "D16",
+   "text": "Placement office - Eligibility policy (final) for the Pravon Energy drive: candidates need no more than 1 active backlogs and a CGPA of at least 8.0."
+  },
+  {
+   "id": "D17",
+   "text": "Registrar transcript (official, issued 2026-11-03): Advik Rathmore (CS22-379) has a cumulative CGPA of 8.4."
+  },
+  {
+   "id": "D18",
+   "text": "Placement office notice: dress code for Quillon Tech interviews is formal."
+  },
+  {
+   "id": "D19",
+   "text": "Department attendance register (official, issued 2026-11-03): Arav Senthari (CS22-273) has overall attendance of 88%."
+  },
+  {
+   "id": "D20",
+   "text": "Placement office notice: dress code for Fernway Logistics interviews is formal."
+  },
+  {
+   "id": "D21",
+   "text": "Official correction from the Department office (ref CR-4778, issued 2026-11-20): the earlier attendance figure entry for Arav Senthari (CS22-273) was wrong and is replaced. Correct record: Arav Senthari (CS22-273) has overall attendance of 79%."
+  },
+  {
+   "id": "D22",
+   "text": "Registrar transcript (official, issued 2026-11-03): Sahil Pillaram (CS22-226) has a cumulative CGPA of 8.8."
+  },
+  {
+   "id": "D23",
+   "text": "Registrar transcript (official, issued 2026-11-03): Rohan Senthari (IT22-354) has a cumulative CGPA of 8.6."
+  }
+ ],
+ "expected": {
+  "decision": "eligible",
+  "accepted_evidence_sets": [
+   [
+    "D3",
+    "D5",
+    "D21"
+   ]
+  ]
+ },
+ "category": "correction_override",
+ "note": "attendance corrected 88->79, still >=75 | gold keys: P+cgpa+attendance_corr | map: P=D3, cgpa=D5, attendance=D19, attendance_corr=D21"
+}

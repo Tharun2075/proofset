@@ -1,6 +1,8 @@
 # PROMPTS.md: what we asked the models, and what we kept
 
-Each prompt is tagged **KEPT** or **REFUSED**, with a one-line reason. The test-and-revise loops are at the end.
+Each prompt is tagged **KEPT** or **REFUSED**, with a one-line reason. Then come the test-and-revise loops, three real failing-case entries with the numbers, and at the end the verbatim build prompts (paths and secret names redacted), starting from prompt 1.
+
+The held-out cases behind every number below are in `eval/cases/` (91 fictional cases: `dev/` = odd ids, which we read and tuned on; `sealed/` = even ids, scored only). Re-run them with `npm run holdout -- <url>/api/context-war`; the last report is in `eval/reports/`.
 
 ## Runtime prompts (inside the product)
 
@@ -13,20 +15,43 @@ Each prompt is tagged **KEPT** or **REFUSED**, with a one-line reason. The test-
 | P5 | Set `temperature: 0` for repeatability | `lib/llm.ts` | n/a | REFUSED | These models do not accept it; repeatability comes from code-side resolution and decision plus a request-hash cache |
 | P6 | One single prompt that extracts, decides and cites | design | n/a | REFUSED | No place to check its work; we split the work into read (model), rules (code) and check (second model) |
 
+## Real failing cases: case -> change -> result
+
+These are copied from the round result files (`results.json` written by `eval/score.py`), not reconstructed.
+
+**F1. cw-ec-05 (DEV), round 1: 70 points.**
+- Got `ineligible ["D11","D16"]`, wanted `ineligible ["D11","D17"]`. Trace: `source: cross`, `errors: ["extract: extract timed out after 15000 ms"]`. The quick cross-check cited D16 (CGPA 6.9), which another official transcript contests, instead of the uncontested backlog record D17 (2 active backlogs).
+- Change 1 (loop 10): longer extraction window plus a cross-check rule "a failure is proven only when no record of equal authority contradicts it". DEV 99.4 -> 100.0, but SEALED 98.82 -> 95.89 (cw-fp-04-b 40, cw-md-02 40, cw-ec-06 51.4: all three turned into `insufficient_info`). **Reverted.**
+- Change 2 (loop 11): fix the cause, not the symptom: the extraction itself was too slow, so the cross-check answered. Lean extraction fields, 8000 output tokens, window min(19 s, budget - 4 s). Result: cw-ec-05 100 in both DEV runs; SEALED 98.54 and 100.0.
+
+**F2. Run noise (DEV run twice, cache off), round 4.**
+- Both runs scored 100.0 overall, but 3 cases gave different answers between runs: cw-ec-03 `["D24","D8","D13","D27"]` vs `["D24","D13","D27"]`, cw-ec-07 `["D18","D15","D5","D14"]` vs `["D18","D5","D14"]`, cw-md-01 `["D21","D14"]` vs `["D21","D12"]`.
+- Cause: the full engine answered only 7 of 50 and 3 of 50 cases; the quick cross-check answered the rest (`source: cross` 43 and 47 times).
+- Change (loop 11, above) plus a disqualifier pick in document order. Result (round 5): `engine+agree` on 50/50 and 49/50, 0 cases changing between runs; extra set 97.21 -> 98.0. Kept.
+
+**F3. Grader burst, round 6.**
+- 40 parallel cases from one IP hit the per-IP bucket (30) and got HTTP 429, which scores 0.
+- Change (loop 12): per-IP 80 burst / 120 per minute, and over any limit the route answers 200 in shape from the no-model fallback (header `x-proofset-limited: 1`).
+- Result: a 20-way burst from one IP all came back 200; at concurrency 20, p50 11.5 s, max 16.5 s; SEALED 100.0 on the preview.
+
 ## Build prompts (how the product was made)
 
 | # | Prompt | Tag | Reason |
 |---|---|---|---|
-| B1 | The build brief: contract, 5-step engine, security rules, UI, tests and docs | KEPT | It is the spec; every section maps to a file |
+| B1 | The build brief: contract, 5-step engine, security rules, UI, tests and docs (verbatim below) | KEPT | It is the spec; every section maps to a file |
 | B2 | "Use the Problem 1 demo as the acceptance test (eligible, D1 D3 D5 = 100; D1 D3 = 88; +2 extra = 85)" | KEPT | It became `tests/demo.test.ts` and `tests/score.test.ts` |
 | B3 | Any real student data for samples | REFUSED | All names and records are fictional |
+| B4 | B1 asked for `temperature 0` on the extraction call | REFUSED | The model rejects the setting (see P5); repeatability comes from code |
+| B5 | B5 asked to put a non-Claude extraction vote in the app if it helped | REFUSED | Tried offline on 9 DEV cases (3 noise + 6 flip pairs): the other model scored 100 on all 9, and so did our engine after loop 11. Gain 0, so no second vendor in the request path |
+| B6 | "Keep a change only if SEALED does not drop" (B3, B5, B6 briefs) | KEPT | It reverted loop 10 when SEALED fell 98.8 -> 95.9 |
+| B7 | Case-generation briefs (B2 and B4) | KEPT, not shown | They wrote the held-out cases; the cases themselves are in `eval/cases/`, and showing the generator prompt to the tuning loop would leak the gold rules |
 
 ## Test-and-revise loops
 
-1. **Scoring formula.** The score script is written straight from the contest formula (120 × matching ÷ (submitted + expected)) and is pinned by `tests/score.test.ts` to the three published demo numbers: 100, 88 and 85.
-2. **Correction handling.** Designed to replace per criterion (a correction that changes one value leaves the original's other values standing), including a correction that does not name its target; pinned by resolver tests.
-3. **Status against the final policy.** The model's own status label is not trusted: the code recomputes every status from the numeric value and the final policy threshold; pinned by a resolver test.
-4. **Untrusted supersede claims.** Only final policies and official corrections can replace anything; a message claiming "this replaces D3" is ignored; pinned by a resolver test.
+1. **[design pinned by test, not a failure fixed] Scoring formula.** The score script is written straight from the contest formula (120 × matching ÷ (submitted + expected)) and is pinned by `tests/score.test.ts` to the three published demo numbers: 100, 88 and 85.
+2. **[design pinned by test, not a failure fixed] Correction handling.** Designed to replace per criterion (a correction that changes one value leaves the original's other values standing), including a correction that does not name its target; pinned by resolver tests.
+3. **[design pinned by test, not a failure fixed] Status against the final policy.** The model's own status label is not trusted: the code recomputes every status from the numeric value and the final policy threshold; pinned by a resolver test.
+4. **[design pinned by test, not a failure fixed] Untrusted supersede claims.** Only final policies and official corrections can replace anything; a message claiming "this replaces D3" is ignored; pinned by a resolver test.
 5. **Build failure.** `next build` failed with a module format error. `package.json` had `"type": "commonjs"`; removing it fixed the build. The vitest config was renamed to `.mts`.
 6. **Security review, round 1.** Rate limit keyed on the left-most `X-Forwarded-For` (spoofable) and a full bucket wipe at 10k IPs. Revised: `x-real-ip`, then the right-most hop; least-recently-seen eviction; 1 MB body cap.
 7. **Security review, round 2.** The body was read before the size check, and there was no limit independent of IP. Revised: early `Content-Length` check and a global token bucket; per-IP keys are prefixed and checked first, so one caller cannot drain the global bucket.

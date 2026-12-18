@@ -1,0 +1,130 @@
+{
+ "case_id": "cw-cf-01",
+ "question": "Has Kabir Pillaram (CS22-121) cleared the Veltra Analytics eligibility criteria?",
+ "documents": [
+  {
+   "id": "D1",
+   "text": "Club record: Kabir Pillaram (CS22-121) is the treasurer of the robotics club."
+  },
+  {
+   "id": "D2",
+   "text": "Placement office - Eligibility policy (final) for the Nexa Systems drive: candidates need a CGPA of at least 6.0 and zero active backlogs."
+  },
+  {
+   "id": "D3",
+   "text": "Registrar transcript (official, issued 2026-11-03): Anika Nairvel (EC22-300) has a cumulative CGPA of 9.4."
+  },
+  {
+   "id": "D4",
+   "text": "Placement office - DRAFT eligibility policy (not final) for the Quillon Tech drive: candidates need no more than 1 active backlogs and graduation in 2027."
+  },
+  {
+   "id": "D5",
+   "text": "Examination cell backlog report (official, issued 2026-11-03): Kabir Pillaram (CS22-121) has 0 active backlogs."
+  },
+  {
+   "id": "D6",
+   "text": "Registrar transcript (official, issued 2026-11-03): Isha Raomani (ME22-328) has a cumulative CGPA of 7.0."
+  },
+  {
+   "id": "D7",
+   "text": "Registrar transcript (official, issued 2026-11-03): Rohan Shahdev (EC22-129) has a cumulative CGPA of 7.6."
+  },
+  {
+   "id": "D8",
+   "text": "Sports committee record: Kabir Pillaram (CS22-121) played in the inter-branch football final."
+  },
+  {
+   "id": "D9",
+   "text": "Placement office FAQ: students placed in a dream company may not sit for further drives."
+  },
+  {
+   "id": "D10",
+   "text": "Registrar transcript (official, issued 2026-11-03): Kabir Pillaram (CS22-121) has a cumulative CGPA of 6.8."
+  },
+  {
+   "id": "D11",
+   "text": "WhatsApp group message from a classmate: 'Does anyone have the Orbit Labs test pattern?'"
+  },
+  {
+   "id": "D12",
+   "text": "Official correction from the Registrar's office (ref CR-5044, issued 2026-11-20): the earlier CGPA entry for Kabir Pillaram (CS22-121) was wrong and is replaced. Correct record: Kabir Pillaram (CS22-121) has a cumulative CGPA of 7.1."
+  },
+  {
+   "id": "D13",
+   "text": "Hostel office: mess fee for December is due by the 10th."
+  },
+  {
+   "id": "D14",
+   "text": "Placement office notice: the aptitude test for Tarsel Robotics will be online; the link is shared on the portal."
+  },
+  {
+   "id": "D15",
+   "text": "Examination cell backlog report (official, issued 2026-11-03): Ilan Nairvel (EE22-301) has 2 active backlogs."
+  },
+  {
+   "id": "D16",
+   "text": "Exam cell notice: supplementary exam forms close on 25 November."
+  },
+  {
+   "id": "D17",
+   "text": "Examination cell backlog report (official, issued 2026-11-03): Advik Gandhar (CV22-166) has 2 active backlogs."
+  },
+  {
+   "id": "D18",
+   "text": "Placement office - eligibility policy for the Veltra Analytics drive: candidates need a CGPA of at least 7.0 and zero active backlogs."
+  },
+  {
+   "id": "D19",
+   "text": "Registrar transcript (official, issued 2026-11-03): Yash Menonkar (CS22-392) has a cumulative CGPA of 9.1."
+  },
+  {
+   "id": "D20",
+   "text": "Placement office notice: carry two printed copies of your resume to every interview."
+  },
+  {
+   "id": "D21",
+   "text": "Examination cell backlog report (official, issued 2026-11-03): Arjun Iyengarth (CV22-219) has 0 active backlogs."
+  },
+  {
+   "id": "D22",
+   "text": "Placement office - DRAFT eligibility policy (not final) for the Fernway Logistics drive: candidates need zero active backlogs and a CGPA of at least 7.0."
+  },
+  {
+   "id": "D23",
+   "text": "Placement portal log: Kabir Pillaram (CS22-121) updated the resume on 2026-11-12."
+  },
+  {
+   "id": "D24",
+   "text": "Registrar transcript (official, issued 2026-11-03): Priya Shahdev (CS22-335) has a cumulative CGPA of 8.4."
+  },
+  {
+   "id": "D25",
+   "text": "Placement office - Eligibility policy (final) for the Brightpath Software drive: candidates need no more than 1 active backlogs and graduation in 2026."
+  },
+  {
+   "id": "D26",
+   "text": "WhatsApp group message from a classmate: 'Does anyone have the Mirelle Health test pattern?'"
+  },
+  {
+   "id": "D27",
+   "text": "Placement office - DRAFT eligibility policy (not final) for the Lumora Data drive: candidates need graduation in 2026 and overall attendance of at least 80%."
+  },
+  {
+   "id": "D28",
+   "text": "Examination cell backlog report (official, issued 2026-11-03): Farah Kulvari (IT22-388) has 0 active backlogs."
+  }
+ ],
+ "expected": {
+  "decision": "eligible",
+  "accepted_evidence_sets": [
+   [
+    "D18",
+    "D12",
+    "D5"
+   ]
+  ]
+ },
+ "category": "correction_flip",
+ "note": "original 6.8 fails; correction 7.1 passes | gold keys: P+cgpa_corr+backlogs | map: P=D18, cgpa=D10, cgpa_corr=D12, backlogs=D5"
+}

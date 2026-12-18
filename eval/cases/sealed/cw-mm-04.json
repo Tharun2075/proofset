@@ -1,0 +1,118 @@
+{
+ "case_id": "cw-mm-04",
+ "question": "A student, Kunal Rathmore (CS22-191), asks if they can take the Pravon Energy test. Decide.",
+ "documents": [
+  {
+   "id": "D1",
+   "text": "Club record: Kunal Rathmore (CS22-191) is the treasurer of the robotics club."
+  },
+  {
+   "id": "D2",
+   "text": "Registrar transcript (official, issued 2026-11-03): Ilan Kapradia (EC22-295) has a cumulative CGPA of 8.3."
+  },
+  {
+   "id": "D3",
+   "text": "Examination cell backlog report (official, issued 2026-11-03): Devan Gandhar (EC22-303) has 1 active backlog."
+  },
+  {
+   "id": "D4",
+   "text": "Placement office - Eligibility policy (final) for the Zenkit Cloud drive: candidates need overall attendance of at least 80% and a CGPA of at least 7.0."
+  },
+  {
+   "id": "D5",
+   "text": "Examination cell backlog report (official, issued 2026-11-03): Leela Raomani (CS22-329) has 2 active backlogs."
+  },
+  {
+   "id": "D6",
+   "text": "Examination cell backlog report (official, issued 2026-11-03): Priya Joshwade (EE22-362) has 2 active backlogs."
+  },
+  {
+   "id": "D7",
+   "text": "Registrar transcript (official, issued 2026-11-03): Ravi Rathmore (IT22-182) has a cumulative CGPA of 6.2."
+  },
+  {
+   "id": "D8",
+   "text": "Placement office notice: the aptitude test for Brightpath Software will be online; the link is shared on the portal."
+  },
+  {
+   "id": "D9",
+   "text": "Registrar transcript (official, issued 2026-11-03): Neel Nairvel (CV22-341) has a cumulative CGPA of 8.5."
+  },
+  {
+   "id": "D10",
+   "text": "Registrar transcript (official, issued 2026-11-03): Arjun Menonkar (EE22-366) has a cumulative CGPA of 8.2."
+  },
+  {
+   "id": "D11",
+   "text": "Registrar transcript (official, issued 2026-11-03): Leela Verlekar (EE22-282) has a cumulative CGPA of 7.2."
+  },
+  {
+   "id": "D12",
+   "text": "Placement office - Eligibility policy (final) for the Kestrel Soft drive: candidates need graduation in 2026 and overall attendance of at least 75%."
+  },
+  {
+   "id": "D13",
+   "text": "WhatsApp message from a classmate: 'I heard Pravon Energy raised the CGPA cut-off to 8.5, so Kunal won't make it.'"
+  },
+  {
+   "id": "D14",
+   "text": "Registrar transcript (official, issued 2026-11-03): Rohan Kulvari (EC22-339) has a cumulative CGPA of 8.9."
+  },
+  {
+   "id": "D15",
+   "text": "Hostel office: mess fee for December is due by the 10th."
+  },
+  {
+   "id": "D16",
+   "text": "Examination cell backlog report (official, issued 2026-11-03): Kunal Rathmore (CS22-191) has 0 active backlogs."
+  },
+  {
+   "id": "D17",
+   "text": "Placement portal log: Kunal Rathmore (CS22-191) updated the resume on 2026-11-12."
+  },
+  {
+   "id": "D18",
+   "text": "Registrar transcript (official, issued 2026-11-03): Kunal Rathmore (CS22-191) has a cumulative CGPA of 7.6."
+  },
+  {
+   "id": "D19",
+   "text": "Examination cell backlog report (official, issued 2026-11-03): Sahil Kapradia (CS22-248) has 0 active backlogs."
+  },
+  {
+   "id": "D20",
+   "text": "Registrar transcript (official, issued 2026-11-03): Vihaan Nairvel (EE22-378) has a cumulative CGPA of 7.5."
+  },
+  {
+   "id": "D21",
+   "text": "Cultural fest volunteers must report to the student activity centre at 5 PM."
+  },
+  {
+   "id": "D22",
+   "text": "Placement portal log: Kunal Rathmore (CS22-191) registered interest in the Brightpath Software drive."
+  },
+  {
+   "id": "D23",
+   "text": "Examination cell backlog report (official, issued 2026-11-03): Rohan Raomani (CS22-133) has 0 active backlogs."
+  },
+  {
+   "id": "D24",
+   "text": "Placement office - eligibility policy for the Pravon Energy drive: candidates need a CGPA of at least 7.0 and zero active backlogs."
+  },
+  {
+   "id": "D25",
+   "text": "Placement office notice: the pre-placement talk for Fernway Logistics is in Seminar Hall B at 3 PM on Friday."
+  }
+ ],
+ "expected": {
+  "decision": "eligible",
+  "accepted_evidence_sets": [
+   [
+    "D24",
+    "D18",
+    "D16"
+   ]
+  ]
+ },
+ "category": "misleading_message",
+ "note": "classmate rumour of 8.5 cut-off must not cause rejection | gold keys: P+cgpa+backlogs | map: P=D24, cgpa=D18, backlogs=D16, MSG0=D13"
+}

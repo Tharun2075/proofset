@@ -1,0 +1,144 @@
+{
+ "case_id": "cw-ec-04",
+ "question": "Has Ilan Gandhar (CS22-109) cleared the Fernway Logistics eligibility criteria?",
+ "documents": [
+  {
+   "id": "D1",
+   "text": "Academic section record (official, issued 2026-11-03): Kabir Iyengarth (CS22-187) is expected to graduate in 2027."
+  },
+  {
+   "id": "D2",
+   "text": "Registrar transcript (official, issued 2026-11-03): Ilan Gandhar (CS22-109) has a cumulative CGPA of 7.5."
+  },
+  {
+   "id": "D3",
+   "text": "Registrar transcript (official, issued 2026-11-03): Kabir Kapradia (EC22-193) has a cumulative CGPA of 7.3."
+  },
+  {
+   "id": "D4",
+   "text": "Hostel office: mess fee for December is due by the 10th."
+  },
+  {
+   "id": "D5",
+   "text": "Placement portal log: Ilan Gandhar (CS22-109) updated the resume on 2026-11-12."
+  },
+  {
+   "id": "D6",
+   "text": "Academic section record (official, issued 2026-11-03): Ilan Gandhar (CS22-109) is expected to graduate in 2027."
+  },
+  {
+   "id": "D7",
+   "text": "Registrar transcript (official, issued 2026-11-03): Arjun Nairvel (CV22-393) has a cumulative CGPA of 5.6."
+  },
+  {
+   "id": "D8",
+   "text": "Examination cell backlog report (official, issued 2026-11-03): Nila Gandhar (CV22-219) has 2 active backlogs."
+  },
+  {
+   "id": "D9",
+   "text": "Placement office notice: the pre-placement talk for Brightpath Software is in Seminar Hall B at 3 PM on Friday."
+  },
+  {
+   "id": "D10",
+   "text": "Registrar transcript (official, issued 2026-11-03): Arav Kulvari (ME22-111) has a cumulative CGPA of 6.5."
+  },
+  {
+   "id": "D11",
+   "text": "Registrar transcript (official, issued 2026-11-03): Ravi Rathmore (ME22-377) has a cumulative CGPA of 8.1."
+  },
+  {
+   "id": "D12",
+   "text": "Placement office - Eligibility policy (final) for the Brightpath Software drive: candidates need overall attendance of at least 70% and no more than 1 active backlogs."
+  },
+  {
+   "id": "D13",
+   "text": "Placement office - DRAFT eligibility policy (not final) for the Sylvar Games drive: candidates need zero active backlogs and graduation in 2026."
+  },
+  {
+   "id": "D14",
+   "text": "Placement office - Eligibility policy (final) for the Tarsel Robotics drive: candidates need zero active backlogs and a CGPA of at least 8.0."
+  },
+  {
+   "id": "D15",
+   "text": "Placement office - DRAFT eligibility policy (not final) for the Zenkit Cloud drive: candidates need overall attendance of at least 80% and graduation in 2026."
+  },
+  {
+   "id": "D16",
+   "text": "Club record: Ilan Gandhar (CS22-109) is the treasurer of the robotics club."
+  },
+  {
+   "id": "D17",
+   "text": "Academic section record (official, issued 2026-11-03): Tanvi Shahdev (EC22-257) is expected to graduate in 2026."
+  },
+  {
+   "id": "D18",
+   "text": "Placement office - eligibility policy for the Fernway Logistics drive: candidates need a CGPA of at least 6.5 and graduation in 2026."
+  },
+  {
+   "id": "D19",
+   "text": "Examination cell backlog report (official, issued 2026-11-03): Sahil Bosekar (IT22-254) has 0 active backlogs."
+  },
+  {
+   "id": "D20",
+   "text": "Academic section record (official, issued 2026-11-03): Ilan Gandhar (CS22-109) is expected to graduate in 2026."
+  },
+  {
+   "id": "D21",
+   "text": "Academic section record (official, issued 2026-11-03): Priya Senthari (EE22-283) is expected to graduate in 2027."
+  },
+  {
+   "id": "D22",
+   "text": "Registrar transcript (official, issued 2026-11-03): Kunal Raomani (EE22-320) has a cumulative CGPA of 9.1."
+  },
+  {
+   "id": "D23",
+   "text": "Academic section record (official, issued 2026-11-03): Kabir Nairvel (ME22-349) is expected to graduate in 2027."
+  },
+  {
+   "id": "D24",
+   "text": "Placement portal log: Ilan Gandhar (CS22-109) registered interest in the Zenkit Cloud drive."
+  },
+  {
+   "id": "D25",
+   "text": "Academic section record (official, issued 2026-11-03): Anika Shahdev (CV22-184) is expected to graduate in 2027."
+  },
+  {
+   "id": "D26",
+   "text": "Examination cell backlog report (official, issued 2026-11-03): Arav Raomani (CS22-177) has 1 active backlog."
+  },
+  {
+   "id": "D27",
+   "text": "Registrar transcript (official, issued 2026-11-03): Leela Mehtora (EE22-339) has a cumulative CGPA of 6.7."
+  },
+  {
+   "id": "D28",
+   "text": "Registrar transcript (official, issued 2026-11-03): Devan Nairvel (IT22-379) has a cumulative CGPA of 8.3."
+  },
+  {
+   "id": "D29",
+   "text": "Sports committee record: Ilan Gandhar (CS22-109) played in the inter-branch football final."
+  },
+  {
+   "id": "D30",
+   "text": "Academic section record (official, issued 2026-11-03): Arav Menonkar (ME22-110) is expected to graduate in 2026."
+  }
+ ],
+ "expected": {
+  "decision": "insufficient_info",
+  "accepted_evidence_sets": [
+   [
+    "D18",
+    "D20",
+    "D6"
+   ],
+   [
+    "D18",
+    "D20",
+    "D6",
+    "D2"
+   ]
+  ]
+ },
+ "category": "equal_conflict",
+ "note": "graduation year 2026 vs 2027 | gold keys: P+grad_year+grad_year_conf; P+grad_year+grad_year_conf+cgpa | map: P=D18, cgpa=D2, grad_year=D20, grad_year_conf=D6"
+}

@@ -42,3 +42,18 @@ textarea { width: 100%; min-height: 260px; resize: vertical; font-size: 13px; pa
 .why { background: var(--tint); border-radius: 8px; padding: 12px 14px; }
 .err { color: var(--error); }
 small { color: var(--muted); }
+.spare .text { color: var(--muted); }
+.banner { background: var(--surface); border: 1px solid var(--warn); border-left: 6px solid var(--warn); border-radius: 8px; padding: 12px 14px; color: var(--ink); }
+.banner strong { color: var(--warn); }
+.note { margin: 10px 0 0; font-size: 14px; color: var(--muted); }
+.pill { background: var(--tint); border-radius: 6px; padding: 1px 6px; margin: 0 2px; }
+.crit { border-top: 1px solid var(--line); padding: 12px 0; }
+.crit-head { display: flex; justify-content: space-between; gap: 12px; font-weight: 600; margin-bottom: 6px; }
+.state { font-size: 12px; letter-spacing: .08em; text-transform: uppercase; border: 1px solid currentColor; border-radius: 999px; padding: 1px 8px; height: fit-content; white-space: nowrap; }
+.state.met { color: var(--success); }
+.state.failed { color: var(--error); }
+.state.conflict, .state.missing { color: var(--warn); }
+.quote { display: grid; grid-template-columns: 56px 1fr; gap: 12px; padding: 4px 0; font-size: 15px; }
+.quote .id { color: var(--muted); }
+.quote.decides .id { color: var(--accent); background: var(--tint); border-radius: 6px; padding: 0 6px; height: fit-content; text-align: center; }
+@media (max-width: 560px) { main { padding: 32px 16px 64px; } .doc, .quote { grid-template-columns: 44px 1fr; } .decision { font-size: 32px; } }

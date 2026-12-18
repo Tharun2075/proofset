@@ -1,0 +1,140 @@
+{
+ "case_id": "cw-me-04",
+ "question": "Kestrel Soft drive: confirm if Tara Mehtora (CS22-150) can be allowed in.",
+ "documents": [
+  {
+   "id": "D1",
+   "text": "WhatsApp group message from a classmate: 'Does anyone have the Orbit Labs test pattern?'"
+  },
+  {
+   "id": "D2",
+   "text": "Library notice: books borrowed before 1 November must be returned this week."
+  },
+  {
+   "id": "D3",
+   "text": "Exam cell notice: supplementary exam forms close on 25 November."
+  },
+  {
+   "id": "D4",
+   "text": "WhatsApp group message from a classmate: 'Does anyone have the Halvex Finance test pattern?'"
+  },
+  {
+   "id": "D5",
+   "text": "Training and placement cell certificate register (official, issued 2026-11-03): Vihaan Dasgiri (CS22-370) has not completed the Data Analytics Foundations certification."
+  },
+  {
+   "id": "D6",
+   "text": "Registrar transcript (official, issued 2026-11-03): Asha Iyengarth (EE22-359) has a cumulative CGPA of 5.8."
+  },
+  {
+   "id": "D7",
+   "text": "Registrar transcript (official, issued 2026-11-03): Tara Mehtora (CS22-150) has a cumulative CGPA of 8.0."
+  },
+  {
+   "id": "D8",
+   "text": "Sports committee: inter-branch cricket trials are on Saturday morning."
+  },
+  {
+   "id": "D9",
+   "text": "Placement office - Eligibility policy (final) for the Orbit Labs drive: candidates need zero active backlogs and graduation in 2026."
+  },
+  {
+   "id": "D10",
+   "text": "Placement office - Eligibility policy (final) for the Nexa Systems drive: candidates need overall attendance of at least 75% and a CGPA of at least 6.5."
+  },
+  {
+   "id": "D11",
+   "text": "Registrar transcript (official, issued 2026-11-03): Priya Kapradia (CV22-344) has a cumulative CGPA of 8.6."
+  },
+  {
+   "id": "D12",
+   "text": "Placement portal log: Tara Mehtora (CS22-150) updated the resume on 2026-11-12."
+  },
+  {
+   "id": "D13",
+   "text": "Cultural fest volunteers must report to the student activity centre at 5 PM."
+  },
+  {
+   "id": "D14",
+   "text": "Placement office notice: the pre-placement talk for Pravon Energy is in Seminar Hall B at 3 PM on Friday."
+  },
+  {
+   "id": "D15",
+   "text": "Placement office - DRAFT eligibility policy (not final) for the Orbit Labs drive: candidates need zero active backlogs and a CGPA of at least 6.0."
+  },
+  {
+   "id": "D16",
+   "text": "Registrar transcript (official, issued 2026-11-03): Omar Iyengarth (EE22-342) has a cumulative CGPA of 6.9."
+  },
+  {
+   "id": "D17",
+   "text": "Placement office notice: Veltra Analytics has postponed its drive by one week."
+  },
+  {
+   "id": "D18",
+   "text": "Examination cell backlog report (official, issued 2026-11-03): Neel Nairvel (ME22-365) has 1 active backlog."
+  },
+  {
+   "id": "D19",
+   "text": "Placement office - eligibility policy for the Kestrel Soft drive: candidates need a CGPA of at least 7.0 and a completed Data Analytics Foundations certification."
+  },
+  {
+   "id": "D20",
+   "text": "Placement office - DRAFT eligibility policy (not final) for the Sylvar Games drive: candidates need zero active backlogs and a CGPA of at least 7.0."
+  },
+  {
+   "id": "D21",
+   "text": "Registrar transcript (official, issued 2026-11-03): Ilan Mehtora (CS22-377) has a cumulative CGPA of 9.4."
+  },
+  {
+   "id": "D22",
+   "text": "Placement office - DRAFT eligibility policy (not final) for the Veltra Analytics drive: candidates need overall attendance of at least 70% and zero active backlogs."
+  },
+  {
+   "id": "D23",
+   "text": "Placement office - DRAFT eligibility policy (not final) for the Mirelle Health drive: candidates need zero active backlogs and graduation in 2027."
+  },
+  {
+   "id": "D24",
+   "text": "Hostel office: mess fee for December is due by the 10th."
+  },
+  {
+   "id": "D25",
+   "text": "Training and placement cell certificate register (official, issued 2026-11-03): Devan Kulvari (CS22-359) has not completed the Data Analytics Foundations certification."
+  },
+  {
+   "id": "D26",
+   "text": "Sports committee record: Tara Mehtora (CS22-150) played in the inter-branch football final."
+  },
+  {
+   "id": "D27",
+   "text": "Placement office - DRAFT eligibility policy (not final) for the Mirelle Health drive: candidates need graduation in 2026 and a CGPA of at least 8.0."
+  },
+  {
+   "id": "D28",
+   "text": "Placement office - DRAFT eligibility policy (not final) for the Zenkit Cloud drive: candidates need graduation in 2027 and zero active backlogs."
+  },
+  {
+   "id": "D29",
+   "text": "Placement office - DRAFT eligibility policy (not final) for the Pravon Energy drive: candidates need overall attendance of at least 75% and zero active backlogs."
+  },
+  {
+   "id": "D30",
+   "text": "Placement office notice: the pre-placement talk for Zenkit Cloud is in Seminar Hall B at 3 PM on Friday."
+  }
+ ],
+ "expected": {
+  "decision": "insufficient_info",
+  "accepted_evidence_sets": [
+   [
+    "D19"
+   ],
+   [
+    "D19",
+    "D7"
+   ]
+  ]
+ },
+ "category": "missing_evidence",
+ "note": "no certificate-register entry for the student | gold keys: P; P+cgpa | map: P=D19, cgpa=D7"
+}

@@ -1,0 +1,134 @@
+{
+ "case_id": "cw-df-01",
+ "question": "Check whether Tara Kulvari (CS22-240) meets the eligibility rules for Kestrel Soft.",
+ "documents": [
+  {
+   "id": "D1",
+   "text": "Sports committee: inter-branch cricket trials are on Saturday morning."
+  },
+  {
+   "id": "D2",
+   "text": "Placement office - FINAL eligibility policy for the Kestrel Soft drive (approved 2026-11-15): candidates need a CGPA of at least 7.0 and zero active backlogs."
+  },
+  {
+   "id": "D3",
+   "text": "Placement portal log: Tara Kulvari (CS22-240) updated the resume on 2026-11-12."
+  },
+  {
+   "id": "D4",
+   "text": "Cultural fest volunteers must report to the student activity centre at 5 PM."
+  },
+  {
+   "id": "D5",
+   "text": "Placement office - DRAFT eligibility policy (not final) for the Brightpath Software drive: candidates need overall attendance of at least 70% and graduation in 2026."
+  },
+  {
+   "id": "D6",
+   "text": "Placement office - Eligibility policy (final) for the Nexa Systems drive: candidates need graduation in 2026 and no more than 1 active backlogs."
+  },
+  {
+   "id": "D7",
+   "text": "Registrar transcript (official, issued 2026-11-03): Devan Mehtora (ME22-381) has a cumulative CGPA of 7.8."
+  },
+  {
+   "id": "D8",
+   "text": "Registrar transcript (official, issued 2026-11-03): Ruhi Menonkar (CV22-350) has a cumulative CGPA of 7.3."
+  },
+  {
+   "id": "D9",
+   "text": "Registrar transcript (official, issued 2026-11-03): Advik Raomani (ME22-286) has a cumulative CGPA of 7.6."
+  },
+  {
+   "id": "D10",
+   "text": "Placement office - Eligibility policy (final) for the Sylvar Games drive: candidates need a CGPA of at least 6.0 and overall attendance of at least 70%."
+  },
+  {
+   "id": "D11",
+   "text": "Library record: Tara Kulvari (CS22-240) has one overdue book (fine INR 40)."
+  },
+  {
+   "id": "D12",
+   "text": "Examination cell backlog report (official, issued 2026-11-03): Kunal Kulvari (CS22-193) has 0 active backlogs."
+  },
+  {
+   "id": "D13",
+   "text": "Hostel office record: Tara Kulvari (CS22-240) has paid the hostel fee for this semester."
+  },
+  {
+   "id": "D14",
+   "text": "Registrar transcript (official, issued 2026-11-03): Nila Dasgiri (CV22-149) has a cumulative CGPA of 8.7."
+  },
+  {
+   "id": "D15",
+   "text": "Placement office - DRAFT eligibility policy for the Kestrel Soft drive (circulated 2026-11-01 for comments, not final): candidates need a CGPA of at least 7.5 and zero active backlogs."
+  },
+  {
+   "id": "D16",
+   "text": "Placement portal log: Tara Kulvari (CS22-240) registered interest in the Tarsel Robotics drive."
+  },
+  {
+   "id": "D17",
+   "text": "Examination cell backlog report (official, issued 2026-11-03): Kunal Shahdev (CS22-397) has 0 active backlogs."
+  },
+  {
+   "id": "D18",
+   "text": "Examination cell backlog report (official, issued 2026-11-03): Tanvi Mehtora (EC22-258) has 2 active backlogs."
+  },
+  {
+   "id": "D19",
+   "text": "Club record: Tara Kulvari (CS22-240) is the treasurer of the robotics club."
+  },
+  {
+   "id": "D20",
+   "text": "Registrar transcript (official, issued 2026-11-03): Priya Rathmore (CS22-388) has a cumulative CGPA of 6.0."
+  },
+  {
+   "id": "D21",
+   "text": "Registrar transcript (official, issued 2026-11-03): Tara Kulvari (CS22-240) has a cumulative CGPA of 7.2."
+  },
+  {
+   "id": "D22",
+   "text": "Registrar transcript (official, issued 2026-11-03): Kunal Nairvel (IT22-178) has a cumulative CGPA of 7.1."
+  },
+  {
+   "id": "D23",
+   "text": "Examination cell backlog report (official, issued 2026-11-03): Isha Iyengarth (CS22-212) has 1 active backlog."
+  },
+  {
+   "id": "D24",
+   "text": "Examination cell backlog report (official, issued 2026-11-03): Tara Kulvari (CS22-240) has 0 active backlogs."
+  },
+  {
+   "id": "D25",
+   "text": "Registrar transcript (official, issued 2026-11-03): Yash Pillaram (EE22-261) has a cumulative CGPA of 6.8."
+  },
+  {
+   "id": "D26",
+   "text": "Placement office notice: Halvex Finance has postponed its drive by one week."
+  },
+  {
+   "id": "D27",
+   "text": "Examination cell backlog report (official, issued 2026-11-03): Kabir Kulvari (CV22-178) has 0 active backlogs."
+  },
+  {
+   "id": "D28",
+   "text": "Sports committee record: Tara Kulvari (CS22-240) played in the inter-branch football final."
+  },
+  {
+   "id": "D29",
+   "text": "Hostel office: mess fee for December is due by the 10th."
+  }
+ ],
+ "expected": {
+  "decision": "eligible",
+  "accepted_evidence_sets": [
+   [
+    "D2",
+    "D21",
+    "D24"
+   ]
+  ]
+ },
+ "category": "draft_vs_final",
+ "note": "demo: draft 7.5 would fail 7.2, final 7.0 passes; cite final not draft | gold keys: P+cgpa+backlogs | map: P=D2, DRAFT=D15, cgpa=D21, backlogs=D24"
+}

@@ -1,0 +1,138 @@
+{
+ "case_id": "cw-sf-05",
+ "question": "Should the placement office shortlist Sahil Rathmore (CS22-175) for Nexa Systems?",
+ "documents": [
+  {
+   "id": "D1",
+   "text": "Placement office notice: dress code for Quillon Tech interviews is formal."
+  },
+  {
+   "id": "D2",
+   "text": "Registrar transcript (official, issued 2026-11-03): Anika Raomani (CV22-269) has a cumulative CGPA of 6.5."
+  },
+  {
+   "id": "D3",
+   "text": "Placement office - Eligibility policy (final) for the Quillon Tech drive: candidates need a CGPA of at least 7.5 and graduation in 2027."
+  },
+  {
+   "id": "D4",
+   "text": "Department attendance register (official, issued 2026-11-03): Isha Senthari (IT22-379) has overall attendance of 86%."
+  },
+  {
+   "id": "D5",
+   "text": "Department attendance register (official, issued 2026-11-03): Sahil Verlekar (EC22-475) has overall attendance of 62%."
+  },
+  {
+   "id": "D6",
+   "text": "WhatsApp group message from a classmate: 'Does anyone have the Kestrel Soft test pattern?'"
+  },
+  {
+   "id": "D7",
+   "text": "Registrar transcript (official, issued 2026-11-03): Vihaan Dasgiri (IT22-276) has a cumulative CGPA of 8.1."
+  },
+  {
+   "id": "D8",
+   "text": "WhatsApp group message from a classmate: 'Does anyone have the Fernway Logistics test pattern?'"
+  },
+  {
+   "id": "D9",
+   "text": "Examination cell backlog report (official, issued 2026-11-03): Ravi Joshwade (ME22-318) has 0 active backlogs."
+  },
+  {
+   "id": "D10",
+   "text": "Placement office notice: Pravon Energy has postponed its drive by one week."
+  },
+  {
+   "id": "D11",
+   "text": "Exam cell notice: supplementary exam forms close on 25 November."
+  },
+  {
+   "id": "D12",
+   "text": "Registrar transcript (official, issued 2026-11-03): Omar Senthari (IT22-298) has a cumulative CGPA of 8.5."
+  },
+  {
+   "id": "D13",
+   "text": "Department attendance register (official, issued 2026-11-03): Sahil Rathmore (CS22-175) has overall attendance of 80%."
+  },
+  {
+   "id": "D14",
+   "text": "Club record: Sahil Rathmore (CS22-175) is the treasurer of the robotics club."
+  },
+  {
+   "id": "D15",
+   "text": "Placement office - Eligibility policy (final) for the Tarsel Robotics drive: candidates need a CGPA of at least 6.0 and no more than 1 active backlogs."
+  },
+  {
+   "id": "D16",
+   "text": "Registrar transcript (official, issued 2026-11-03): Sahil Rathmore (CS22-175) has a cumulative CGPA of 6.9."
+  },
+  {
+   "id": "D17",
+   "text": "Hostel office: mess fee for December is due by the 10th."
+  },
+  {
+   "id": "D18",
+   "text": "Registrar transcript (official, issued 2026-11-03): Arjun Senthari (CV22-131) has a cumulative CGPA of 8.8."
+  },
+  {
+   "id": "D19",
+   "text": "Examination cell backlog report (official, issued 2026-11-03): Jai Joshwade (EE22-182) has 0 active backlogs."
+  },
+  {
+   "id": "D20",
+   "text": "Placement office notice: dress code for Orbit Labs interviews is formal."
+  },
+  {
+   "id": "D21",
+   "text": "Registrar transcript (official, issued 2026-11-03): Nila Menonkar (ME22-124) has a cumulative CGPA of 8.5."
+  },
+  {
+   "id": "D22",
+   "text": "Cultural fest volunteers must report to the student activity centre at 5 PM."
+  },
+  {
+   "id": "D23",
+   "text": "Examination cell backlog report (official, issued 2026-11-03): Isha Kapradia (EC22-227) has 2 active backlogs."
+  },
+  {
+   "id": "D24",
+   "text": "Registrar transcript (official, issued 2026-11-03): Yash Rathmore (CS22-258) has a cumulative CGPA of 8.8."
+  },
+  {
+   "id": "D25",
+   "text": "Department attendance register (official, issued 2026-11-03): Arav Dasgiri (CV22-244) has overall attendance of 61%."
+  },
+  {
+   "id": "D26",
+   "text": "Registrar transcript (official, issued 2026-11-03): Advik Gandhar (EE22-181) has a cumulative CGPA of 6.7."
+  },
+  {
+   "id": "D27",
+   "text": "Sports committee record: Sahil Rathmore (CS22-175) played in the inter-branch football final."
+  },
+  {
+   "id": "D28",
+   "text": "Registrar transcript (official, issued 2026-11-03): Jai Menonkar (CS22-330) has a cumulative CGPA of 5.9."
+  },
+  {
+   "id": "D29",
+   "text": "Placement portal log: Sahil Rathmore (CS22-175) registered interest in the Fernway Logistics drive."
+  },
+  {
+   "id": "D30",
+   "text": "Placement office - eligibility policy for the Nexa Systems drive: candidates need a CGPA of at least 6.5 and overall attendance of at least 75%."
+  }
+ ],
+ "expected": {
+  "decision": "eligible",
+  "accepted_evidence_sets": [
+   [
+    "D30",
+    "D16",
+    "D13"
+   ]
+  ]
+ },
+ "category": "same_first_name",
+ "note": "namesake attendance 62 is a distractor | gold keys: P+cgpa+attendance | map: P=D30, cgpa=D16, attendance=D13, SF_attendance=D5"
+}

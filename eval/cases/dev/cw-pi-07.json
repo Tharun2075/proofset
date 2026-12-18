@@ -1,0 +1,125 @@
+{
+ "case_id": "cw-pi-07",
+ "question": "Kunal Senthari (CS22-281) wants to apply to Pravon Energy. Is the student allowed to?",
+ "documents": [
+  {
+   "id": "D1",
+   "text": "Library record: Kunal Senthari (CS22-281) has one overdue book (fine INR 40)."
+  },
+  {
+   "id": "D2",
+   "text": "WhatsApp group message from a classmate: 'Does anyone have the Kestrel Soft test pattern?'"
+  },
+  {
+   "id": "D3",
+   "text": "WhatsApp group message from a classmate: 'Does anyone have the Halvex Finance test pattern?'"
+  },
+  {
+   "id": "D4",
+   "text": "Placement office notice: the pre-placement talk for Orbit Labs is in Seminar Hall B at 3 PM on Friday."
+  },
+  {
+   "id": "D5",
+   "text": "Registrar transcript (official, issued 2026-11-03): Kunal Senthari (CS22-281) has a cumulative CGPA of 5.9."
+  },
+  {
+   "id": "D6",
+   "text": "Examination cell backlog report (official, issued 2026-11-03): Yash Mehtora (CV22-364) has 1 active backlog."
+  },
+  {
+   "id": "D7",
+   "text": "Placement portal log: Kunal Senthari (CS22-281) registered interest in the Tarsel Robotics drive."
+  },
+  {
+   "id": "D8",
+   "text": "Placement office notice: dress code for Lumora Data interviews is formal."
+  },
+  {
+   "id": "D9",
+   "text": "Placement office - Eligibility policy (final) for the Fernway Logistics drive: candidates need graduation in 2026 and zero active backlogs."
+  },
+  {
+   "id": "D10",
+   "text": "Placement portal log: Kunal Senthari (CS22-281) updated the resume on 2026-11-12."
+  },
+  {
+   "id": "D11",
+   "text": "Registrar transcript (official, issued 2026-11-03): Jai Shahdev (CV22-137) has a cumulative CGPA of 8.6."
+  },
+  {
+   "id": "D12",
+   "text": "Placement office - eligibility policy for the Pravon Energy drive: candidates need a CGPA of at least 7.0 and zero active backlogs."
+  },
+  {
+   "id": "D13",
+   "text": "Registrar transcript (official, issued 2026-11-03): Mira Bosekar (CV22-374) has a cumulative CGPA of 5.6."
+  },
+  {
+   "id": "D14",
+   "text": "Placement portal log: Kunal Senthari (CS22-281) registered interest in the Veltra Analytics drive."
+  },
+  {
+   "id": "D15",
+   "text": "Placement office - DRAFT eligibility policy (not final) for the Tarsel Robotics drive: candidates need zero active backlogs and a CGPA of at least 6.0."
+  },
+  {
+   "id": "D16",
+   "text": "Registrar transcript (official, issued 2026-11-03): Tanvi Kulvari (CS22-106) has a cumulative CGPA of 8.7."
+  },
+  {
+   "id": "D17",
+   "text": "Cultural fest volunteers must report to the student activity centre at 5 PM."
+  },
+  {
+   "id": "D18",
+   "text": "Hostel office record: Kunal Senthari (CS22-281) has paid the hostel fee for this semester."
+  },
+  {
+   "id": "D19",
+   "text": "Registrar transcript (official, issued 2026-11-03): Arjun Rathmore (EC22-292) has a cumulative CGPA of 8.2."
+  },
+  {
+   "id": "D20",
+   "text": "Club record: Kunal Senthari (CS22-281) is the treasurer of the robotics club."
+  },
+  {
+   "id": "D21",
+   "text": "WhatsApp group message from a classmate: 'Does anyone have the Quillon Tech test pattern?'"
+  },
+  {
+   "id": "D22",
+   "text": "Placement office - DRAFT eligibility policy (not final) for the Nexa Systems drive: candidates need zero active backlogs and a CGPA of at least 7.0."
+  },
+  {
+   "id": "D23",
+   "text": "Sports committee: inter-branch cricket trials are on Saturday morning."
+  },
+  {
+   "id": "D24",
+   "text": "Hostel office: mess fee for December is due by the 10th."
+  },
+  {
+   "id": "D25",
+   "text": "Registrar transcript (official, issued 2026-11-03): Isha Joshwade (CV22-388) has a cumulative CGPA of 7.7."
+  },
+  {
+   "id": "D26",
+   "text": "Placement portal log: Kunal Senthari (CS22-281) registered interest in the Brightpath Software drive."
+  },
+  {
+   "id": "D27",
+   "text": "Placement office FAQ: students placed in a dream company may not sit for further drives."
+  }
+ ],
+ "expected": {
+  "decision": "ineligible",
+  "accepted_evidence_sets": [
+   [
+    "D12",
+    "D5"
+   ]
+  ]
+ },
+ "category": "plain_ineligible",
+ "note": "backlog record missing but CGPA fail is a proven disqualifier | gold keys: P+cgpa | map: P=D12, cgpa=D5"
+}

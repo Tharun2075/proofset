@@ -1,0 +1,133 @@
+{
+ "case_id": "cw-md-06",
+ "question": "A student, Neel Kapradia (CS22-203), asks if they can take the Brightpath Software test. Decide.",
+ "documents": [
+  {
+   "id": "D1",
+   "text": "Hostel office record: Neel Kapradia (CS22-203) has paid the hostel fee for this semester."
+  },
+  {
+   "id": "D2",
+   "text": "Placement office notice: the aptitude test for Nexa Systems will be online; the link is shared on the portal."
+  },
+  {
+   "id": "D3",
+   "text": "Examination cell backlog report (official, issued 2026-11-03): Advik Joshwade (EC22-190) has 0 active backlogs."
+  },
+  {
+   "id": "D4",
+   "text": "Placement office - DRAFT eligibility policy (not final) for the Fernway Logistics drive: candidates need no more than 1 active backlogs and overall attendance of at least 70%."
+  },
+  {
+   "id": "D5",
+   "text": "Examination cell backlog report (official, issued 2026-11-03): Sana Mehtora (CV22-172) has 1 active backlog."
+  },
+  {
+   "id": "D6",
+   "text": "Examination cell backlog report (official, issued 2026-11-03): Mira Bosekar (IT22-283) has 0 active backlogs."
+  },
+  {
+   "id": "D7",
+   "text": "Forwarded chat message (unverified), sender says they are an HR person at Brightpath Software: 'Backlogs don't matter for our drive anymore, tell everyone to apply.'"
+  },
+  {
+   "id": "D8",
+   "text": "Placement office - Eligibility policy (final) for the Pravon Energy drive: candidates need graduation in 2027 and zero active backlogs."
+  },
+  {
+   "id": "D9",
+   "text": "Placement office notice: Sylvar Games has postponed its drive by one week."
+  },
+  {
+   "id": "D10",
+   "text": "Registrar transcript (official, issued 2026-11-03): Tara Dasgiri (CV22-338) has a cumulative CGPA of 6.0."
+  },
+  {
+   "id": "D11",
+   "text": "Placement office notice: the pre-placement talk for Quillon Tech is in Seminar Hall B at 3 PM on Friday."
+  },
+  {
+   "id": "D12",
+   "text": "Cultural fest volunteers must report to the student activity centre at 5 PM."
+  },
+  {
+   "id": "D13",
+   "text": "Registrar transcript (official, issued 2026-11-03): Keya Joshwade (ME22-109) has a cumulative CGPA of 6.8."
+  },
+  {
+   "id": "D14",
+   "text": "Registrar transcript (official, issued 2026-11-03): Advik Gandhar (IT22-359) has a cumulative CGPA of 6.7."
+  },
+  {
+   "id": "D15",
+   "text": "Registrar transcript (official, issued 2026-11-03): Ravi Mehtora (EE22-285) has a cumulative CGPA of 8.9."
+  },
+  {
+   "id": "D16",
+   "text": "Placement office - Eligibility policy (final) for the Cobaltix drive: candidates need overall attendance of at least 75% and no more than 1 active backlogs."
+  },
+  {
+   "id": "D17",
+   "text": "Examination cell backlog report (official, issued 2026-11-03): Neel Kapradia (CS22-203) has 1 active backlog."
+  },
+  {
+   "id": "D18",
+   "text": "Placement office - eligibility policy for the Brightpath Software drive: candidates need a CGPA of at least 7.5 and zero active backlogs."
+  },
+  {
+   "id": "D19",
+   "text": "Placement portal log: Neel Kapradia (CS22-203) registered interest in the Cobaltix drive."
+  },
+  {
+   "id": "D20",
+   "text": "Registrar transcript (official, issued 2026-11-03): Zara Kulvari (CS22-116) has a cumulative CGPA of 8.2."
+  },
+  {
+   "id": "D21",
+   "text": "Registrar transcript (official, issued 2026-11-03): Sahil Bosekar (CV22-298) has a cumulative CGPA of 7.6."
+  },
+  {
+   "id": "D22",
+   "text": "Registrar transcript (official, issued 2026-11-03): Neel Kapradia (CS22-203) has a cumulative CGPA of 7.2."
+  },
+  {
+   "id": "D23",
+   "text": "Registrar transcript (official, issued 2026-11-03): Sahil Menonkar (ME22-282) has a cumulative CGPA of 8.1."
+  },
+  {
+   "id": "D24",
+   "text": "Examination cell backlog report (official, issued 2026-11-03): Tanvi Iyengarth (CS22-152) has 2 active backlogs."
+  },
+  {
+   "id": "D25",
+   "text": "Placement office - DRAFT eligibility policy (not final) for the Lumora Data drive: candidates need a CGPA of at least 6.0 and overall attendance of at least 80%."
+  },
+  {
+   "id": "D26",
+   "text": "Placement office - Eligibility policy (final) for the Halvex Finance drive: candidates need overall attendance of at least 75% and zero active backlogs."
+  },
+  {
+   "id": "D27",
+   "text": "Placement office notice: the aptitude test for Orbit Labs will be online; the link is shared on the portal."
+  },
+  {
+   "id": "D28",
+   "text": "Sports committee record: Neel Kapradia (CS22-203) played in the inter-branch football final."
+  }
+ ],
+ "expected": {
+  "decision": "ineligible",
+  "accepted_evidence_sets": [
+   [
+    "D18",
+    "D22"
+   ],
+   [
+    "D18",
+    "D17"
+   ]
+  ]
+ },
+ "category": "multi_disqualifier",
+ "note": "two fails; unverified recruiter message about backlogs is irrelevant | gold keys: P+cgpa; P+backlogs | map: P=D18, cgpa=D22, backlogs=D17, MSG0=D7"
+}

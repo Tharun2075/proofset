@@ -1,0 +1,125 @@
+{
+ "case_id": "cw-pi-02",
+ "question": "Check whether Isha Bosekar (CS22-396) meets the eligibility rules for Zenkit Cloud.",
+ "documents": [
+  {
+   "id": "D1",
+   "text": "Registrar transcript (official, issued 2026-11-03): Keya Gandhar (CV22-193) has a cumulative CGPA of 8.1."
+  },
+  {
+   "id": "D2",
+   "text": "Placement office notice: the pre-placement talk for Cobaltix is in Seminar Hall B at 3 PM on Friday."
+  },
+  {
+   "id": "D3",
+   "text": "Registrar transcript (official, issued 2026-11-03): Vihaan Bosekar (IT22-310) has a cumulative CGPA of 8.6."
+  },
+  {
+   "id": "D4",
+   "text": "Registrar transcript (official, issued 2026-11-03): Zara Iyengarth (ME22-131) has a cumulative CGPA of 7.4."
+  },
+  {
+   "id": "D5",
+   "text": "Hostel office record: Isha Bosekar (CS22-396) has paid the hostel fee for this semester."
+  },
+  {
+   "id": "D6",
+   "text": "Placement office - Eligibility policy (final) for the Kestrel Soft drive: candidates need overall attendance of at least 80% and graduation in 2026."
+  },
+  {
+   "id": "D7",
+   "text": "Examination cell backlog report (official, issued 2026-11-03): Kabir Gandhar (EE22-331) has 1 active backlog."
+  },
+  {
+   "id": "D8",
+   "text": "Registrar transcript (official, issued 2026-11-03): Isha Bosekar (CS22-396) has a cumulative CGPA of 8.4."
+  },
+  {
+   "id": "D9",
+   "text": "Placement office - DRAFT eligibility policy (not final) for the Nexa Systems drive: candidates need graduation in 2027 and a CGPA of at least 8.0."
+  },
+  {
+   "id": "D10",
+   "text": "Placement office notice: the aptitude test for Pravon Energy will be online; the link is shared on the portal."
+  },
+  {
+   "id": "D11",
+   "text": "Sports committee: inter-branch cricket trials are on Saturday morning."
+  },
+  {
+   "id": "D12",
+   "text": "Placement office - Eligibility policy (final) for the Fernway Logistics drive: candidates need graduation in 2026 and a CGPA of at least 8.0."
+  },
+  {
+   "id": "D13",
+   "text": "Examination cell backlog report (official, issued 2026-11-03): Asha Verlekar (ME22-341) has 0 active backlogs."
+  },
+  {
+   "id": "D14",
+   "text": "Exam cell notice: supplementary exam forms close on 25 November."
+  },
+  {
+   "id": "D15",
+   "text": "Examination cell backlog report (official, issued 2026-11-03): Tanvi Kapradia (EE22-165) has 0 active backlogs."
+  },
+  {
+   "id": "D16",
+   "text": "Registrar transcript (official, issued 2026-11-03): Zara Dasgiri (CS22-369) has a cumulative CGPA of 7.7."
+  },
+  {
+   "id": "D17",
+   "text": "Placement office - Eligibility policy (final) for the Veltra Analytics drive: candidates need overall attendance of at least 75% and a CGPA of at least 7.0."
+  },
+  {
+   "id": "D18",
+   "text": "Cultural fest volunteers must report to the student activity centre at 5 PM."
+  },
+  {
+   "id": "D19",
+   "text": "Library record: Isha Bosekar (CS22-396) has one overdue book (fine INR 40)."
+  },
+  {
+   "id": "D20",
+   "text": "Placement office - eligibility policy for the Zenkit Cloud drive: candidates need a CGPA of at least 7.0 and zero active backlogs."
+  },
+  {
+   "id": "D21",
+   "text": "Sports committee record: Isha Bosekar (CS22-396) played in the inter-branch football final."
+  },
+  {
+   "id": "D22",
+   "text": "Examination cell backlog report (official, issued 2026-11-03): Sana Iyengarth (CS22-393) has 0 active backlogs."
+  },
+  {
+   "id": "D23",
+   "text": "Examination cell backlog report (official, issued 2026-11-03): Isha Bosekar (CS22-396) has 1 active backlog."
+  },
+  {
+   "id": "D24",
+   "text": "Registrar transcript (official, issued 2026-11-03): Kabir Shahdev (EC22-245) has a cumulative CGPA of 6.2."
+  },
+  {
+   "id": "D25",
+   "text": "Placement office - Eligibility policy (final) for the Mirelle Health drive: candidates need a CGPA of at least 6.0 and graduation in 2026."
+  },
+  {
+   "id": "D26",
+   "text": "Placement office - DRAFT eligibility policy (not final) for the Fernway Logistics drive: candidates need graduation in 2026 and no more than 1 active backlogs."
+  },
+  {
+   "id": "D27",
+   "text": "Placement office notice: Halvex Finance has postponed its drive by one week."
+  }
+ ],
+ "expected": {
+  "decision": "ineligible",
+  "accepted_evidence_sets": [
+   [
+    "D20",
+    "D23"
+   ]
+  ]
+ },
+ "category": "plain_ineligible",
+ "note": "1 active backlog vs zero allowed | gold keys: P+backlogs | map: P=D20, cgpa=D8, backlogs=D23"
+}

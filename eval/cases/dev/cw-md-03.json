@@ -1,0 +1,125 @@
+{
+ "case_id": "cw-md-03",
+ "question": "Verify Leela Verlekar (CS22-392)'s eligibility for the upcoming Orbit Labs recruitment.",
+ "documents": [
+  {
+   "id": "D1",
+   "text": "Hostel office record: Leela Verlekar (CS22-392) has paid the hostel fee for this semester."
+  },
+  {
+   "id": "D2",
+   "text": "Department attendance register (official, issued 2026-11-03): Leela Verlekar (CS22-392) has overall attendance of 64%."
+  },
+  {
+   "id": "D3",
+   "text": "Placement office notice: the aptitude test for Brightpath Software will be online; the link is shared on the portal."
+  },
+  {
+   "id": "D4",
+   "text": "Examination cell backlog report (official, issued 2026-11-03): Vihaan Menonkar (IT22-252) has 2 active backlogs."
+  },
+  {
+   "id": "D5",
+   "text": "Examination cell backlog report (official, issued 2026-11-03): Devan Raomani (CS22-352) has 0 active backlogs."
+  },
+  {
+   "id": "D6",
+   "text": "Placement office notice: carry two printed copies of your resume to every interview."
+  },
+  {
+   "id": "D7",
+   "text": "Department attendance register (official, issued 2026-11-03): Asha Mehtora (CS22-366) has overall attendance of 84%."
+  },
+  {
+   "id": "D8",
+   "text": "Placement office notice: the aptitude test for Kestrel Soft will be online; the link is shared on the portal."
+  },
+  {
+   "id": "D9",
+   "text": "Club record: Leela Verlekar (CS22-392) is the treasurer of the robotics club."
+  },
+  {
+   "id": "D10",
+   "text": "Placement office notice: dress code for Fernway Logistics interviews is formal."
+  },
+  {
+   "id": "D11",
+   "text": "Placement office - Eligibility policy (final) for the Brightpath Software drive: candidates need no more than 1 active backlogs and graduation in 2026."
+  },
+  {
+   "id": "D12",
+   "text": "Examination cell backlog report (official, issued 2026-11-03): Farah Rathmore (IT22-283) has 0 active backlogs."
+  },
+  {
+   "id": "D13",
+   "text": "Examination cell backlog report (official, issued 2026-11-03): Rohan Shahdev (CV22-128) has 0 active backlogs."
+  },
+  {
+   "id": "D14",
+   "text": "Registrar transcript (official, issued 2026-11-03): Leela Verlekar (CS22-392) has a cumulative CGPA of 6.0."
+  },
+  {
+   "id": "D15",
+   "text": "Registrar transcript (official, issued 2026-11-03): Ilan Mehtora (CV22-321) has a cumulative CGPA of 5.5."
+  },
+  {
+   "id": "D16",
+   "text": "Library notice: books borrowed before 1 November must be returned this week."
+  },
+  {
+   "id": "D17",
+   "text": "Examination cell backlog report (official, issued 2026-11-03): Leela Verlekar (CS22-392) has 3 active backlogs."
+  },
+  {
+   "id": "D18",
+   "text": "Placement office - eligibility policy for the Orbit Labs drive: candidates need a CGPA of at least 7.0 and zero active backlogs and overall attendance of at least 75%."
+  },
+  {
+   "id": "D19",
+   "text": "Placement portal log: Leela Verlekar (CS22-392) registered interest in the Sylvar Games drive."
+  },
+  {
+   "id": "D20",
+   "text": "Placement portal log: Leela Verlekar (CS22-392) updated the resume on 2026-11-12."
+  },
+  {
+   "id": "D21",
+   "text": "Hostel office: mess fee for December is due by the 10th."
+  },
+  {
+   "id": "D22",
+   "text": "Exam cell notice: supplementary exam forms close on 25 November."
+  },
+  {
+   "id": "D23",
+   "text": "Placement office FAQ: students placed in a dream company may not sit for further drives."
+  },
+  {
+   "id": "D24",
+   "text": "Registrar transcript (official, issued 2026-11-03): Zara Kapradia (ME22-338) has a cumulative CGPA of 8.8."
+  },
+  {
+   "id": "D25",
+   "text": "Examination cell backlog report (official, issued 2026-11-03): Omar Nairvel (IT22-219) has 1 active backlog."
+  }
+ ],
+ "expected": {
+  "decision": "ineligible",
+  "accepted_evidence_sets": [
+   [
+    "D18",
+    "D14"
+   ],
+   [
+    "D18",
+    "D17"
+   ],
+   [
+    "D18",
+    "D2"
+   ]
+  ]
+ },
+ "category": "multi_disqualifier",
+ "note": "all three fail; three accepted sets | gold keys: P+cgpa; P+backlogs; P+attendance | map: P=D18, cgpa=D14, backlogs=D17, attendance=D2"
+}

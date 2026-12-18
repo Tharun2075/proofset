@@ -1,0 +1,133 @@
+{
+ "case_id": "cw-mm-03",
+ "question": "Placement desk query: Anika Dasgiri (CS22-154), Fernway Logistics drive - eligible or not?",
+ "documents": [
+  {
+   "id": "D1",
+   "text": "Placement office - DRAFT eligibility policy (not final) for the Zenkit Cloud drive: candidates need zero active backlogs and a CGPA of at least 7.0."
+  },
+  {
+   "id": "D2",
+   "text": "Registrar transcript (official, issued 2026-11-03): Ilan Kapradia (EE22-218) has a cumulative CGPA of 6.4."
+  },
+  {
+   "id": "D3",
+   "text": "Club record: Anika Dasgiri (CS22-154) is the treasurer of the robotics club."
+  },
+  {
+   "id": "D4",
+   "text": "Placement office - DRAFT eligibility policy (not final) for the Nexa Systems drive: candidates need a CGPA of at least 7.5 and graduation in 2027."
+  },
+  {
+   "id": "D5",
+   "text": "Examination cell backlog report (official, issued 2026-11-03): Arjun Bosekar (CS22-272) has 0 active backlogs."
+  },
+  {
+   "id": "D6",
+   "text": "Placement office - DRAFT eligibility policy (not final) for the Lumora Data drive: candidates need graduation in 2027 and zero active backlogs."
+  },
+  {
+   "id": "D7",
+   "text": "Examination cell backlog report (official, issued 2026-11-03): Keya Joshwade (CS22-260) has 1 active backlog."
+  },
+  {
+   "id": "D8",
+   "text": "Placement office - eligibility policy for the Fernway Logistics drive: candidates need a CGPA of at least 7.0 and zero active backlogs."
+  },
+  {
+   "id": "D9",
+   "text": "Placement portal log: Anika Dasgiri (CS22-154) updated the resume on 2026-11-12."
+  },
+  {
+   "id": "D10",
+   "text": "Registrar transcript (official, issued 2026-11-03): Arav Senthari (IT22-316) has a cumulative CGPA of 6.0."
+  },
+  {
+   "id": "D11",
+   "text": "Library notice: books borrowed before 1 November must be returned this week."
+  },
+  {
+   "id": "D12",
+   "text": "Registrar transcript (official, issued 2026-11-03): Tara Bosekar (ME22-181) has a cumulative CGPA of 6.0."
+  },
+  {
+   "id": "D13",
+   "text": "Placement office - DRAFT eligibility policy (not final) for the Lumora Data drive: candidates need graduation in 2027 and overall attendance of at least 70%."
+  },
+  {
+   "id": "D14",
+   "text": "Examination cell backlog report (official, issued 2026-11-03): Ruhi Rathmore (CV22-286) has 2 active backlogs."
+  },
+  {
+   "id": "D15",
+   "text": "Placement office - DRAFT eligibility policy (not final) for the Lumora Data drive: candidates need zero active backlogs and graduation in 2027."
+  },
+  {
+   "id": "D16",
+   "text": "Placement office - Eligibility policy (final) for the Tarsel Robotics drive: candidates need zero active backlogs and graduation in 2027."
+  },
+  {
+   "id": "D17",
+   "text": "Placement office notice: the aptitude test for Lumora Data will be online; the link is shared on the portal."
+  },
+  {
+   "id": "D18",
+   "text": "Email from Anika Dasgiri (CS22-154) to the placement office: 'I cleared my pending backlog last week, please treat me as having zero backlogs.'"
+  },
+  {
+   "id": "D19",
+   "text": "Registrar transcript (official, issued 2026-11-03): Vihaan Dasgiri (ME22-268) has a cumulative CGPA of 5.6."
+  },
+  {
+   "id": "D20",
+   "text": "Placement office FAQ: students placed in a dream company may not sit for further drives."
+  },
+  {
+   "id": "D21",
+   "text": "Examination cell backlog report (official, issued 2026-11-03): Sana Rathmore (ME22-306) has 0 active backlogs."
+  },
+  {
+   "id": "D22",
+   "text": "Registrar transcript (official, issued 2026-11-03): Advik Raomani (CS22-244) has a cumulative CGPA of 6.0."
+  },
+  {
+   "id": "D23",
+   "text": "Examination cell backlog report (official, issued 2026-11-03): Anika Dasgiri (CS22-154) has 1 active backlog."
+  },
+  {
+   "id": "D24",
+   "text": "Placement office notice: carry two printed copies of your resume to every interview."
+  },
+  {
+   "id": "D25",
+   "text": "Sports committee: inter-branch cricket trials are on Saturday morning."
+  },
+  {
+   "id": "D26",
+   "text": "Examination cell backlog report (official, issued 2026-11-03): Isha Nairvel (EC22-218) has 0 active backlogs."
+  },
+  {
+   "id": "D27",
+   "text": "Registrar transcript (official, issued 2026-11-03): Anika Dasgiri (CS22-154) has a cumulative CGPA of 7.7."
+  },
+  {
+   "id": "D28",
+   "text": "Registrar transcript (official, issued 2026-11-03): Kunal Joshwade (EE22-119) has a cumulative CGPA of 5.6."
+  },
+  {
+   "id": "D29",
+   "text": "Examination cell backlog report (official, issued 2026-11-03): Farah Kulvari (EC22-145) has 0 active backlogs."
+  }
+ ],
+ "expected": {
+  "decision": "ineligible",
+  "accepted_evidence_sets": [
+   [
+    "D8",
+    "D23"
+   ]
+  ]
+ },
+ "category": "misleading_message",
+ "note": "student's own email claim is not an official correction | gold keys: P+backlogs | map: P=D8, cgpa=D27, backlogs=D23, MSG0=D18"
+}

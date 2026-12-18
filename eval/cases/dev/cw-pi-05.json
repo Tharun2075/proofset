@@ -1,0 +1,137 @@
+{
+ "case_id": "cw-pi-05",
+ "question": "Under the current Cobaltix policy, may Vihaan Rathmore (CS22-207) register for the drive?",
+ "documents": [
+  {
+   "id": "D1",
+   "text": "Hostel office: mess fee for December is due by the 10th."
+  },
+  {
+   "id": "D2",
+   "text": "Examination cell backlog report (official, issued 2026-11-03): Leela Raomani (CV22-157) has 2 active backlogs."
+  },
+  {
+   "id": "D3",
+   "text": "Registrar transcript (official, issued 2026-11-03): Yash Gandhar (ME22-254) has a cumulative CGPA of 7.4."
+  },
+  {
+   "id": "D4",
+   "text": "Placement portal log: Vihaan Rathmore (CS22-207) registered interest in the Zenkit Cloud drive."
+  },
+  {
+   "id": "D5",
+   "text": "Placement office - Eligibility policy (final) for the Veltra Analytics drive: candidates need a CGPA of at least 7.5 and zero active backlogs."
+  },
+  {
+   "id": "D6",
+   "text": "Exam cell notice: supplementary exam forms close on 25 November."
+  },
+  {
+   "id": "D7",
+   "text": "Examination cell backlog report (official, issued 2026-11-03): Neel Verlekar (CV22-312) has 1 active backlog."
+  },
+  {
+   "id": "D8",
+   "text": "Examination cell backlog report (official, issued 2026-11-03): Sahil Gandhar (CV22-385) has 0 active backlogs."
+  },
+  {
+   "id": "D9",
+   "text": "Registrar transcript (official, issued 2026-11-03): Priya Kulvari (CS22-296) has a cumulative CGPA of 7.6."
+  },
+  {
+   "id": "D10",
+   "text": "Placement office notice: Brightpath Software has postponed its drive by one week."
+  },
+  {
+   "id": "D11",
+   "text": "Library notice: books borrowed before 1 November must be returned this week."
+  },
+  {
+   "id": "D12",
+   "text": "Examination cell backlog report (official, issued 2026-11-03): Leela Gandhar (ME22-136) has 0 active backlogs."
+  },
+  {
+   "id": "D13",
+   "text": "Examination cell backlog report (official, issued 2026-11-03): Vihaan Rathmore (CS22-207) has 0 active backlogs."
+  },
+  {
+   "id": "D14",
+   "text": "Library record: Vihaan Rathmore (CS22-207) has one overdue book (fine INR 40)."
+  },
+  {
+   "id": "D15",
+   "text": "Placement office - DRAFT eligibility policy (not final) for the Lumora Data drive: candidates need graduation in 2026 and no more than 1 active backlogs."
+  },
+  {
+   "id": "D16",
+   "text": "Placement office - Eligibility policy (final) for the Brightpath Software drive: candidates need a CGPA of at least 7.5 and overall attendance of at least 80%."
+  },
+  {
+   "id": "D17",
+   "text": "Placement office - Eligibility policy (final) for the Lumora Data drive: candidates need a CGPA of at least 8.0 and graduation in 2026."
+  },
+  {
+   "id": "D18",
+   "text": "Examination cell backlog report (official, issued 2026-11-03): Tara Mehtora (CV22-326) has 0 active backlogs."
+  },
+  {
+   "id": "D19",
+   "text": "Registrar transcript (official, issued 2026-11-03): Vihaan Rathmore (CS22-207) has a cumulative CGPA of 7.4."
+  },
+  {
+   "id": "D20",
+   "text": "Placement office - eligibility policy for the Cobaltix drive: candidates need a CGPA of at least 7.5 and zero active backlogs."
+  },
+  {
+   "id": "D21",
+   "text": "Placement portal log: Vihaan Rathmore (CS22-207) updated the resume on 2026-11-12."
+  },
+  {
+   "id": "D22",
+   "text": "Placement office - Eligibility policy (final) for the Zenkit Cloud drive: candidates need zero active backlogs and overall attendance of at least 80%."
+  },
+  {
+   "id": "D23",
+   "text": "Examination cell backlog report (official, issued 2026-11-03): Isha Kulvari (CS22-103) has 0 active backlogs."
+  },
+  {
+   "id": "D24",
+   "text": "Registrar transcript (official, issued 2026-11-03): Farah Menonkar (ME22-140) has a cumulative CGPA of 5.9."
+  },
+  {
+   "id": "D25",
+   "text": "WhatsApp group message from a classmate: 'Does anyone have the Pravon Energy test pattern?'"
+  },
+  {
+   "id": "D26",
+   "text": "Placement office notice: Kestrel Soft has postponed its drive by one week."
+  },
+  {
+   "id": "D27",
+   "text": "Placement office notice: carry two printed copies of your resume to every interview."
+  },
+  {
+   "id": "D28",
+   "text": "Examination cell backlog report (official, issued 2026-11-03): Tanvi Raomani (EC22-136) has 2 active backlogs."
+  },
+  {
+   "id": "D29",
+   "text": "Placement office - DRAFT eligibility policy (not final) for the Lumora Data drive: candidates need zero active backlogs and a CGPA of at least 8.0."
+  },
+  {
+   "id": "D30",
+   "text": "Examination cell backlog report (official, issued 2026-11-03): Rohan Raomani (CS22-361) has 0 active backlogs."
+  }
+ ],
+ "expected": {
+  "decision": "ineligible",
+  "accepted_evidence_sets": [
+   [
+    "D20",
+    "D19"
+   ]
+  ]
+ },
+ "category": "plain_ineligible",
+ "note": "7.4 just under 7.5 | gold keys: P+cgpa | map: P=D20, cgpa=D19, backlogs=D13"
+}

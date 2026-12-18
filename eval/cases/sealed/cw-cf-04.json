@@ -1,0 +1,133 @@
+{
+ "case_id": "cw-cf-04",
+ "question": "Is Nila Kulvari (CS22-232) eligible for the Lumora Data drive?",
+ "documents": [
+  {
+   "id": "D1",
+   "text": "Examination cell backlog report (official, issued 2026-11-03): Asha Bosekar (ME22-379) has 0 active backlogs."
+  },
+  {
+   "id": "D2",
+   "text": "Sports committee record: Nila Kulvari (CS22-232) played in the inter-branch football final."
+  },
+  {
+   "id": "D3",
+   "text": "Registrar transcript (official, issued 2026-11-03): Farah Raomani (EE22-361) has a cumulative CGPA of 9.0."
+  },
+  {
+   "id": "D4",
+   "text": "Placement office notice: the pre-placement talk for Sylvar Games is in Seminar Hall B at 3 PM on Friday."
+  },
+  {
+   "id": "D5",
+   "text": "Placement office - Eligibility policy (final) for the Kestrel Soft drive: candidates need zero active backlogs and graduation in 2026."
+  },
+  {
+   "id": "D6",
+   "text": "Placement office notice: the aptitude test for Quillon Tech will be online; the link is shared on the portal."
+  },
+  {
+   "id": "D7",
+   "text": "Examination cell backlog report (official, issued 2026-11-03): Neel Kapradia (EC22-175) has 0 active backlogs."
+  },
+  {
+   "id": "D8",
+   "text": "Placement office notice: carry two printed copies of your resume to every interview."
+  },
+  {
+   "id": "D9",
+   "text": "Placement office - Eligibility policy (final) for the Brightpath Software drive: candidates need no more than 1 active backlogs and graduation in 2026."
+  },
+  {
+   "id": "D10",
+   "text": "Placement office - eligibility policy for the Lumora Data drive: candidates need a CGPA of at least 7.0 and zero active backlogs."
+  },
+  {
+   "id": "D11",
+   "text": "Placement office FAQ: students placed in a dream company may not sit for further drives."
+  },
+  {
+   "id": "D12",
+   "text": "Placement portal log: Nila Kulvari (CS22-232) registered interest in the Brightpath Software drive."
+  },
+  {
+   "id": "D13",
+   "text": "Placement office notice: the pre-placement talk for Fernway Logistics is in Seminar Hall B at 3 PM on Friday."
+  },
+  {
+   "id": "D14",
+   "text": "Registrar transcript (official, issued 2026-11-03): Nila Kulvari (CS22-232) has a cumulative CGPA of 7.5."
+  },
+  {
+   "id": "D15",
+   "text": "Placement office - Eligibility policy (final) for the Orbit Labs drive: candidates need zero active backlogs and graduation in 2026."
+  },
+  {
+   "id": "D16",
+   "text": "Examination cell backlog report (official, issued 2026-11-03): Zara Raomani (ME22-148) has 1 active backlog."
+  },
+  {
+   "id": "D17",
+   "text": "Examination cell backlog report (official, issued 2026-11-03): Vihaan Shahdev (CS22-320) has 2 active backlogs."
+  },
+  {
+   "id": "D18",
+   "text": "Examination cell backlog report (official, issued 2026-11-03): Asha Kapradia (CS22-110) has 0 active backlogs."
+  },
+  {
+   "id": "D19",
+   "text": "Placement office - DRAFT eligibility policy (not final) for the Pravon Energy drive: candidates need overall attendance of at least 80% and a CGPA of at least 6.5."
+  },
+  {
+   "id": "D20",
+   "text": "Official correction from the Examination cell (ref CR-9427, issued 2026-11-20): the earlier active backlog count entry for Nila Kulvari (CS22-232) was wrong and is replaced. Correct record: Nila Kulvari (CS22-232) has 1 active backlog."
+  },
+  {
+   "id": "D21",
+   "text": "Sports committee: inter-branch cricket trials are on Saturday morning."
+  },
+  {
+   "id": "D22",
+   "text": "Placement office - DRAFT eligibility policy (not final) for the Veltra Analytics drive: candidates need graduation in 2026 and a CGPA of at least 6.5."
+  },
+  {
+   "id": "D23",
+   "text": "Placement office - DRAFT eligibility policy (not final) for the Fernway Logistics drive: candidates need graduation in 2026 and overall attendance of at least 80%."
+  },
+  {
+   "id": "D24",
+   "text": "Examination cell backlog report (official, issued 2026-11-03): Arav Verlekar (EE22-310) has 1 active backlog."
+  },
+  {
+   "id": "D25",
+   "text": "Registrar transcript (official, issued 2026-11-03): Leela Mehtora (EE22-158) has a cumulative CGPA of 9.3."
+  },
+  {
+   "id": "D26",
+   "text": "Registrar transcript (official, issued 2026-11-03): Isha Kulvari (CV22-242) has a cumulative CGPA of 9.3."
+  },
+  {
+   "id": "D27",
+   "text": "Examination cell backlog report (official, issued 2026-11-03): Nila Kulvari (CS22-232) has 0 active backlogs."
+  },
+  {
+   "id": "D28",
+   "text": "Club record: Nila Kulvari (CS22-232) is the treasurer of the robotics club."
+  },
+  {
+   "id": "D29",
+   "text": "Examination cell backlog report (official, issued 2026-11-03): Tara Kulvari (ME22-326) has 0 active backlogs."
+  }
+ ],
+ "expected": {
+  "decision": "ineligible",
+  "accepted_evidence_sets": [
+   [
+    "D10",
+    "D20"
+   ]
+  ]
+ },
+ "category": "correction_flip",
+ "note": "backlog record corrected 0->1 | gold keys: P+backlogs_corr | map: P=D10, cgpa=D14, backlogs=D27, backlogs_corr=D20"
+}

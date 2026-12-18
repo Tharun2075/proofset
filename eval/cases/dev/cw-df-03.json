@@ -1,0 +1,126 @@
+{
+ "case_id": "cw-df-03",
+ "question": "Can Mira Joshwade (CS22-314) sit for the Tarsel Robotics placement drive?",
+ "documents": [
+  {
+   "id": "D1",
+   "text": "Placement office - FINAL eligibility policy for the Tarsel Robotics drive (approved 2026-11-15): candidates need a CGPA of at least 7.0 and no more than 1 active backlogs."
+  },
+  {
+   "id": "D2",
+   "text": "Registrar transcript (official, issued 2026-11-03): Anika Pillaram (CS22-121) has a cumulative CGPA of 5.5."
+  },
+  {
+   "id": "D3",
+   "text": "Examination cell backlog report (official, issued 2026-11-03): Tanvi Kulvari (ME22-310) has 2 active backlogs."
+  },
+  {
+   "id": "D4",
+   "text": "Examination cell backlog report (official, issued 2026-11-03): Yash Iyengarth (ME22-323) has 2 active backlogs."
+  },
+  {
+   "id": "D5",
+   "text": "Placement office - Eligibility policy (final) for the Veltra Analytics drive: candidates need graduation in 2026 and a CGPA of at least 7.5."
+  },
+  {
+   "id": "D6",
+   "text": "Placement office - DRAFT eligibility policy for the Tarsel Robotics drive (circulated 2026-11-01 for comments, not final): candidates need a CGPA of at least 7.0 and zero active backlogs."
+  },
+  {
+   "id": "D7",
+   "text": "Placement office - DRAFT eligibility policy (not final) for the Veltra Analytics drive: candidates need zero active backlogs and a CGPA of at least 7.5."
+  },
+  {
+   "id": "D8",
+   "text": "Exam cell notice: supplementary exam forms close on 25 November."
+  },
+  {
+   "id": "D9",
+   "text": "Examination cell backlog report (official, issued 2026-11-03): Zara Raomani (CS22-183) has 0 active backlogs."
+  },
+  {
+   "id": "D10",
+   "text": "Registrar transcript (official, issued 2026-11-03): Vihaan Gandhar (EC22-274) has a cumulative CGPA of 6.3."
+  },
+  {
+   "id": "D11",
+   "text": "Placement portal log: Mira Joshwade (CS22-314) registered interest in the Zenkit Cloud drive."
+  },
+  {
+   "id": "D12",
+   "text": "Examination cell backlog report (official, issued 2026-11-03): Sahil Rathmore (IT22-367) has 0 active backlogs."
+  },
+  {
+   "id": "D13",
+   "text": "Hostel office record: Mira Joshwade (CS22-314) has paid the hostel fee for this semester."
+  },
+  {
+   "id": "D14",
+   "text": "Registrar transcript (official, issued 2026-11-03): Asha Nairvel (CV22-236) has a cumulative CGPA of 6.8."
+  },
+  {
+   "id": "D15",
+   "text": "Placement office notice: the aptitude test for Sylvar Games will be online; the link is shared on the portal."
+  },
+  {
+   "id": "D16",
+   "text": "Library notice: books borrowed before 1 November must be returned this week."
+  },
+  {
+   "id": "D17",
+   "text": "Examination cell backlog report (official, issued 2026-11-03): Meera Dasgiri (IT22-263) has 0 active backlogs."
+  },
+  {
+   "id": "D18",
+   "text": "Registrar transcript (official, issued 2026-11-03): Mira Joshwade (CS22-314) has a cumulative CGPA of 7.8."
+  },
+  {
+   "id": "D19",
+   "text": "Placement office - Eligibility policy (final) for the Zenkit Cloud drive: candidates need overall attendance of at least 75% and a CGPA of at least 6.5."
+  },
+  {
+   "id": "D20",
+   "text": "Examination cell backlog report (official, issued 2026-11-03): Leela Senthari (EC22-154) has 0 active backlogs."
+  },
+  {
+   "id": "D21",
+   "text": "Placement office notice: the aptitude test for Fernway Logistics will be online; the link is shared on the portal."
+  },
+  {
+   "id": "D22",
+   "text": "Placement office notice: carry two printed copies of your resume to every interview."
+  },
+  {
+   "id": "D23",
+   "text": "Examination cell backlog report (official, issued 2026-11-03): Omar Gandhar (ME22-287) has 1 active backlog."
+  },
+  {
+   "id": "D24",
+   "text": "Sports committee: inter-branch cricket trials are on Saturday morning."
+  },
+  {
+   "id": "D25",
+   "text": "Examination cell backlog report (official, issued 2026-11-03): Priya Senthari (ME22-312) has 0 active backlogs."
+  },
+  {
+   "id": "D26",
+   "text": "Registrar transcript (official, issued 2026-11-03): Isha Mehtora (EE22-344) has a cumulative CGPA of 7.8."
+  },
+  {
+   "id": "D27",
+   "text": "Examination cell backlog report (official, issued 2026-11-03): Mira Joshwade (CS22-314) has 1 active backlog."
+  }
+ ],
+ "expected": {
+  "decision": "eligible",
+  "accepted_evidence_sets": [
+   [
+    "D1",
+    "D18",
+    "D27"
+   ]
+  ]
+ },
+ "category": "draft_vs_final",
+ "note": "final allows 1 backlog, draft allowed 0 | gold keys: P+cgpa+backlogs | map: P=D1, DRAFT=D6, cgpa=D18, backlogs=D27"
+}

@@ -1,0 +1,109 @@
+{
+ "case_id": "cw-mm-02",
+ "question": "Does Vihaan Gandhar (CS22-117) qualify for the Cobaltix campus drive?",
+ "documents": [
+  {
+   "id": "D1",
+   "text": "Registrar transcript (official, issued 2026-11-03): Vihaan Gandhar (CS22-117) has a cumulative CGPA of 8.0."
+  },
+  {
+   "id": "D2",
+   "text": "Hostel office record: Vihaan Gandhar (CS22-117) has paid the hostel fee for this semester."
+  },
+  {
+   "id": "D3",
+   "text": "Club record: Vihaan Gandhar (CS22-117) is the treasurer of the robotics club."
+  },
+  {
+   "id": "D4",
+   "text": "Hostel office: mess fee for December is due by the 10th."
+  },
+  {
+   "id": "D5",
+   "text": "Placement office notice: the pre-placement talk for Kestrel Soft is in Seminar Hall B at 3 PM on Friday."
+  },
+  {
+   "id": "D6",
+   "text": "Examination cell backlog report (official, issued 2026-11-03): Isha Senthari (ME22-255) has 0 active backlogs."
+  },
+  {
+   "id": "D7",
+   "text": "Placement office - DRAFT eligibility policy (not final) for the Tarsel Robotics drive: candidates need a CGPA of at least 6.0 and graduation in 2026."
+  },
+  {
+   "id": "D8",
+   "text": "Examination cell backlog report (official, issued 2026-11-03): Vihaan Gandhar (CS22-117) has 1 active backlog."
+  },
+  {
+   "id": "D9",
+   "text": "Examination cell backlog report (official, issued 2026-11-03): Arjun Kulvari (EE22-220) has 2 active backlogs."
+  },
+  {
+   "id": "D10",
+   "text": "Examination cell backlog report (official, issued 2026-11-03): Yash Mehtora (IT22-229) has 0 active backlogs."
+  },
+  {
+   "id": "D11",
+   "text": "Registrar transcript (official, issued 2026-11-03): Tanvi Verlekar (CS22-249) has a cumulative CGPA of 6.5."
+  },
+  {
+   "id": "D12",
+   "text": "Examination cell backlog report (official, issued 2026-11-03): Ravi Menonkar (CS22-127) has 1 active backlog."
+  },
+  {
+   "id": "D13",
+   "text": "Placement office - DRAFT eligibility policy (not final) for the Pravon Energy drive: candidates need overall attendance of at least 80% and graduation in 2026."
+  },
+  {
+   "id": "D14",
+   "text": "Forwarded chat message (unverified), sender says they are an HR person at Cobaltix: 'Backlogs don't matter for our drive anymore, tell everyone to apply.'"
+  },
+  {
+   "id": "D15",
+   "text": "Sports committee record: Vihaan Gandhar (CS22-117) played in the inter-branch football final."
+  },
+  {
+   "id": "D16",
+   "text": "Placement office - DRAFT eligibility policy (not final) for the Fernway Logistics drive: candidates need a CGPA of at least 8.0 and overall attendance of at least 70%."
+  },
+  {
+   "id": "D17",
+   "text": "Placement office - DRAFT eligibility policy (not final) for the Pravon Energy drive: candidates need zero active backlogs and a CGPA of at least 6.5."
+  },
+  {
+   "id": "D18",
+   "text": "Placement office - eligibility policy for the Cobaltix drive: candidates need a CGPA of at least 7.0 and zero active backlogs."
+  },
+  {
+   "id": "D19",
+   "text": "Examination cell backlog report (official, issued 2026-11-03): Anika Bosekar (ME22-291) has 2 active backlogs."
+  },
+  {
+   "id": "D20",
+   "text": "Placement office - Eligibility policy (final) for the Lumora Data drive: candidates need a CGPA of at least 8.0 and no more than 1 active backlogs."
+  },
+  {
+   "id": "D21",
+   "text": "Registrar transcript (official, issued 2026-11-03): Ravi Menonkar (EE22-295) has a cumulative CGPA of 5.7."
+  },
+  {
+   "id": "D22",
+   "text": "Examination cell backlog report (official, issued 2026-11-03): Omar Gandhar (IT22-398) has 2 active backlogs."
+  },
+  {
+   "id": "D23",
+   "text": "Placement portal log: Vihaan Gandhar (CS22-117) updated the resume on 2026-11-12."
+  }
+ ],
+ "expected": {
+  "decision": "ineligible",
+  "accepted_evidence_sets": [
+   [
+    "D18",
+    "D8"
+   ]
+  ]
+ },
+ "category": "misleading_message",
+ "note": "unverified 'HR' message says backlogs don't matter; policy says zero | gold keys: P+backlogs | map: P=D18, cgpa=D1, backlogs=D8, MSG0=D14"
+}

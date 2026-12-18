@@ -1,0 +1,112 @@
+{
+ "case_id": "cw-ec-07",
+ "question": "Is Asha Menonkar (CS22-220) eligible for the Nexa Systems drive?",
+ "documents": [
+  {
+   "id": "D1",
+   "text": "Placement portal log: Asha Menonkar (CS22-220) registered interest in the Mirelle Health drive."
+  },
+  {
+   "id": "D2",
+   "text": "Placement office - DRAFT eligibility policy (not final) for the Pravon Energy drive: candidates need a CGPA of at least 8.0 and graduation in 2027."
+  },
+  {
+   "id": "D3",
+   "text": "Placement office notice: Lumora Data has postponed its drive by one week."
+  },
+  {
+   "id": "D4",
+   "text": "Training and placement cell certificate register (official, issued 2026-11-03): Isha Dasgiri (IT22-231) has not completed the Six Sigma Yellow Belt certification."
+  },
+  {
+   "id": "D5",
+   "text": "Training and placement cell certificate register (official, issued 2026-11-03): Asha Menonkar (CS22-220) has completed the Six Sigma Yellow Belt certification."
+  },
+  {
+   "id": "D6",
+   "text": "Placement office FAQ: students placed in a dream company may not sit for further drives."
+  },
+  {
+   "id": "D7",
+   "text": "Registrar transcript (official, issued 2026-11-03): Advik Kapradia (IT22-126) has a cumulative CGPA of 7.3."
+  },
+  {
+   "id": "D8",
+   "text": "Placement office - Eligibility policy (final) for the Pravon Energy drive: candidates need no more than 1 active backlogs and overall attendance of at least 75%."
+  },
+  {
+   "id": "D9",
+   "text": "Sports committee record: Asha Menonkar (CS22-220) played in the inter-branch football final."
+  },
+  {
+   "id": "D10",
+   "text": "Placement office notice: carry two printed copies of your resume to every interview."
+  },
+  {
+   "id": "D11",
+   "text": "Sports committee: inter-branch cricket trials are on Saturday morning."
+  },
+  {
+   "id": "D12",
+   "text": "Hostel office: mess fee for December is due by the 10th."
+  },
+  {
+   "id": "D13",
+   "text": "Registrar transcript (official, issued 2026-11-03): Ravi Iyengarth (CV22-388) has a cumulative CGPA of 7.2."
+  },
+  {
+   "id": "D14",
+   "text": "Training and placement cell certificate register (official, issued 2026-11-03): Asha Menonkar (CS22-220) has not completed the Six Sigma Yellow Belt certification."
+  },
+  {
+   "id": "D15",
+   "text": "Registrar transcript (official, issued 2026-11-03): Asha Menonkar (CS22-220) has a cumulative CGPA of 6.5."
+  },
+  {
+   "id": "D16",
+   "text": "Hostel office record: Asha Menonkar (CS22-220) has paid the hostel fee for this semester."
+  },
+  {
+   "id": "D17",
+   "text": "Placement office - Eligibility policy (final) for the Mirelle Health drive: candidates need no more than 1 active backlogs and overall attendance of at least 70%."
+  },
+  {
+   "id": "D18",
+   "text": "Placement office - eligibility policy for the Nexa Systems drive: candidates need a CGPA of at least 6.0 and a completed Six Sigma Yellow Belt certification."
+  },
+  {
+   "id": "D19",
+   "text": "Cultural fest volunteers must report to the student activity centre at 5 PM."
+  },
+  {
+   "id": "D20",
+   "text": "Examination cell backlog report (official, issued 2026-11-03): Jai Joshwade (CS22-132) has 0 active backlogs."
+  },
+  {
+   "id": "D21",
+   "text": "Chat message from Asha Menonkar (CS22-220) to a friend: 'I basically finished the certification course, the placement office will count it.'"
+  },
+  {
+   "id": "D22",
+   "text": "Placement office - DRAFT eligibility policy (not final) for the Lumora Data drive: candidates need overall attendance of at least 80% and graduation in 2026."
+  }
+ ],
+ "expected": {
+  "decision": "insufficient_info",
+  "accepted_evidence_sets": [
+   [
+    "D18",
+    "D5",
+    "D14"
+   ],
+   [
+    "D18",
+    "D5",
+    "D14",
+    "D15"
+   ]
+  ]
+ },
+ "category": "equal_conflict",
+ "note": "register entries disagree on cert | gold keys: P+cert+cert_conf; P+cert+cert_conf+cgpa | map: P=D18, cgpa=D15, cert=D5, cert_conf=D14, MSG0=D21"
+}

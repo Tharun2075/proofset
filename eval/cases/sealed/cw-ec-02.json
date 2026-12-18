@@ -1,0 +1,112 @@
+{
+ "case_id": "cw-ec-02",
+ "question": "A student, Jai Raomani (CS22-335), asks if they can take the Mirelle Health test. Decide.",
+ "documents": [
+  {
+   "id": "D1",
+   "text": "Examination cell backlog report (official, issued 2026-11-03): Arjun Kulvari (IT22-296) has 0 active backlogs."
+  },
+  {
+   "id": "D2",
+   "text": "Library record: Jai Raomani (CS22-335) has one overdue book (fine INR 40)."
+  },
+  {
+   "id": "D3",
+   "text": "Placement office - Eligibility policy (final) for the Tarsel Robotics drive: candidates need overall attendance of at least 80% and zero active backlogs."
+  },
+  {
+   "id": "D4",
+   "text": "Hostel office record: Jai Raomani (CS22-335) has paid the hostel fee for this semester."
+  },
+  {
+   "id": "D5",
+   "text": "Registrar transcript (official, issued 2026-11-03): Rohan Senthari (ME22-198) has a cumulative CGPA of 6.1."
+  },
+  {
+   "id": "D6",
+   "text": "Placement office - Eligibility policy (final) for the Cobaltix drive: candidates need graduation in 2026 and overall attendance of at least 80%."
+  },
+  {
+   "id": "D7",
+   "text": "Examination cell backlog report (official, issued 2026-11-03): Jai Raomani (CS22-335) has 0 active backlogs."
+  },
+  {
+   "id": "D8",
+   "text": "Examination cell backlog report (official, issued 2026-11-03): Jai Raomani (CS22-335) has 1 active backlog."
+  },
+  {
+   "id": "D9",
+   "text": "Library notice: books borrowed before 1 November must be returned this week."
+  },
+  {
+   "id": "D10",
+   "text": "Examination cell backlog report (official, issued 2026-11-03): Leela Nairvel (ME22-112) has 2 active backlogs."
+  },
+  {
+   "id": "D11",
+   "text": "Placement office notice: the aptitude test for Pravon Energy will be online; the link is shared on the portal."
+  },
+  {
+   "id": "D12",
+   "text": "Registrar transcript (official, issued 2026-11-03): Jai Raomani (CS22-335) has a cumulative CGPA of 7.9."
+  },
+  {
+   "id": "D13",
+   "text": "Sports committee: inter-branch cricket trials are on Saturday morning."
+  },
+  {
+   "id": "D14",
+   "text": "Placement portal log: Jai Raomani (CS22-335) registered interest in the Cobaltix drive."
+  },
+  {
+   "id": "D15",
+   "text": "Examination cell backlog report (official, issued 2026-11-03): Leela Mehtora (IT22-300) has 0 active backlogs."
+  },
+  {
+   "id": "D16",
+   "text": "Registrar transcript (official, issued 2026-11-03): Kunal Joshwade (EE22-367) has a cumulative CGPA of 7.4."
+  },
+  {
+   "id": "D17",
+   "text": "Placement office - eligibility policy for the Mirelle Health drive: candidates need a CGPA of at least 7.0 and zero active backlogs."
+  },
+  {
+   "id": "D18",
+   "text": "Examination cell backlog report (official, issued 2026-11-03): Neel Kapradia (ME22-284) has 0 active backlogs."
+  },
+  {
+   "id": "D19",
+   "text": "Placement office notice: dress code for Nexa Systems interviews is formal."
+  },
+  {
+   "id": "D20",
+   "text": "Registrar transcript (official, issued 2026-11-03): Keya Shahdev (CS22-198) has a cumulative CGPA of 8.5."
+  },
+  {
+   "id": "D21",
+   "text": "Examination cell backlog report (official, issued 2026-11-03): Keya Mehtora (ME22-152) has 0 active backlogs."
+  },
+  {
+   "id": "D22",
+   "text": "Registrar transcript (official, issued 2026-11-03): Asha Bosekar (EE22-251) has a cumulative CGPA of 6.4."
+  }
+ ],
+ "expected": {
+  "decision": "insufficient_info",
+  "accepted_evidence_sets": [
+   [
+    "D17",
+    "D7",
+    "D8"
+   ],
+   [
+    "D17",
+    "D7",
+    "D8",
+    "D12"
+   ]
+  ]
+ },
+ "category": "equal_conflict",
+ "note": "two backlog reports same date: 0 vs 1 | gold keys: P+backlogs+backlogs_conf; P+backlogs+backlogs_conf+cgpa | map: P=D17, cgpa=D12, backlogs=D7, backlogs_conf=D8"
+}

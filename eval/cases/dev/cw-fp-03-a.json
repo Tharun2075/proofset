@@ -1,0 +1,114 @@
+{
+ "case_id": "cw-fp-03-a",
+ "question": "Does Sana Kulvari (CS22-105) qualify for the Fernway Logistics campus drive?",
+ "documents": [
+  {
+   "id": "D1",
+   "text": "Department attendance register (official, issued 2026-11-03): Jai Shahdev (CS22-193) has overall attendance of 69%."
+  },
+  {
+   "id": "D2",
+   "text": "Placement office - DRAFT eligibility policy (not final) for the Halvex Finance drive: candidates need overall attendance of at least 75% and no more than 1 active backlogs."
+  },
+  {
+   "id": "D3",
+   "text": "Placement office notice: Tarsel Robotics has postponed its drive by one week."
+  },
+  {
+   "id": "D4",
+   "text": "Placement office - DRAFT eligibility policy (not final) for the Cobaltix drive: candidates need zero active backlogs and graduation in 2026."
+  },
+  {
+   "id": "D5",
+   "text": "Library record: Sana Kulvari (CS22-105) has one overdue book (fine INR 40)."
+  },
+  {
+   "id": "D6",
+   "text": "Placement portal log: Sana Kulvari (CS22-105) registered interest in the Mirelle Health drive."
+  },
+  {
+   "id": "D7",
+   "text": "Hostel office record: Sana Kulvari (CS22-105) has paid the hostel fee for this semester."
+  },
+  {
+   "id": "D8",
+   "text": "Placement office - DRAFT eligibility policy (not final) for the Quillon Tech drive: candidates need overall attendance of at least 80% and no more than 1 active backlogs."
+  },
+  {
+   "id": "D9",
+   "text": "Placement office - DRAFT eligibility policy (not final) for the Zenkit Cloud drive: candidates need graduation in 2026 and overall attendance of at least 80%."
+  },
+  {
+   "id": "D10",
+   "text": "Exam cell notice: supplementary exam forms close on 25 November."
+  },
+  {
+   "id": "D11",
+   "text": "Examination cell backlog report (official, issued 2026-11-03): Mira Raomani (CV22-393) has 2 active backlogs."
+  },
+  {
+   "id": "D12",
+   "text": "Placement office - DRAFT eligibility policy (not final) for the Zenkit Cloud drive: candidates need overall attendance of at least 70% and a CGPA of at least 6.5."
+  },
+  {
+   "id": "D13",
+   "text": "Registrar transcript (official, issued 2026-11-03): Omar Kapradia (CV22-316) has a cumulative CGPA of 5.6."
+  },
+  {
+   "id": "D14",
+   "text": "Placement office - eligibility policy for the Fernway Logistics drive: candidates need a CGPA of at least 6.5 and overall attendance of at least 75%."
+  },
+  {
+   "id": "D15",
+   "text": "Department attendance register (official, issued 2026-11-03): Sana Kulvari (CS22-105) has overall attendance of 76%."
+  },
+  {
+   "id": "D16",
+   "text": "Placement office - Eligibility policy (final) for the Sylvar Games drive: candidates need graduation in 2026 and overall attendance of at least 80%."
+  },
+  {
+   "id": "D17",
+   "text": "WhatsApp group message from a classmate: 'Does anyone have the Mirelle Health test pattern?'"
+  },
+  {
+   "id": "D18",
+   "text": "Placement office FAQ: students placed in a dream company may not sit for further drives."
+  },
+  {
+   "id": "D19",
+   "text": "Official correction from the Department office (ref CR-3230, issued 2026-11-20): the earlier attendance figure entry for Sana Kulvari (CS22-105) was wrong and is replaced. Correct record: Sana Kulvari (CS22-105) has overall attendance of 75%."
+  },
+  {
+   "id": "D20",
+   "text": "Placement office notice: Kestrel Soft has postponed its drive by one week."
+  },
+  {
+   "id": "D21",
+   "text": "Sports committee: inter-branch cricket trials are on Saturday morning."
+  },
+  {
+   "id": "D22",
+   "text": "Registrar transcript (official, issued 2026-11-03): Sana Kulvari (CS22-105) has a cumulative CGPA of 7.2."
+  },
+  {
+   "id": "D23",
+   "text": "Club record: Sana Kulvari (CS22-105) is the treasurer of the robotics club."
+  },
+  {
+   "id": "D24",
+   "text": "Placement office notice: the aptitude test for Pravon Energy will be online; the link is shared on the portal."
+  }
+ ],
+ "expected": {
+  "decision": "eligible",
+  "accepted_evidence_sets": [
+   [
+    "D14",
+    "D22",
+    "D19"
+   ]
+  ]
+ },
+ "category": "flip_pair",
+ "note": "pair 3a: correction to 75 passes | gold keys: P+cgpa+attendance_corr | map: P=D14, cgpa=D22, attendance=D15, attendance_corr=D19"
+}

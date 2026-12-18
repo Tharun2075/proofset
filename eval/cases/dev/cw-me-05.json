@@ -1,0 +1,116 @@
+{
+ "case_id": "cw-me-05",
+ "question": "Should the placement office shortlist Yash Kapradia (CS22-187) for Lumora Data?",
+ "documents": [
+  {
+   "id": "D1",
+   "text": "Placement office notice: Nexa Systems has postponed its drive by one week."
+  },
+  {
+   "id": "D2",
+   "text": "Sports committee: inter-branch cricket trials are on Saturday morning."
+  },
+  {
+   "id": "D3",
+   "text": "Hostel office record: Yash Kapradia (CS22-187) has paid the hostel fee for this semester."
+  },
+  {
+   "id": "D4",
+   "text": "Examination cell backlog report (official, issued 2026-11-03): Farah Rathmore (EC22-105) has 0 active backlogs."
+  },
+  {
+   "id": "D5",
+   "text": "Placement office notice: dress code for Tarsel Robotics interviews is formal."
+  },
+  {
+   "id": "D6",
+   "text": "Registrar transcript (official, issued 2026-11-03): Tanvi Shahdev (ME22-102) has a cumulative CGPA of 6.8."
+  },
+  {
+   "id": "D7",
+   "text": "Club record: Yash Kapradia (CS22-187) is the treasurer of the robotics club."
+  },
+  {
+   "id": "D8",
+   "text": "Cultural fest volunteers must report to the student activity centre at 5 PM."
+  },
+  {
+   "id": "D9",
+   "text": "Placement office - Eligibility policy (final) for the Orbit Labs drive: candidates need graduation in 2026 and a CGPA of at least 7.5."
+  },
+  {
+   "id": "D10",
+   "text": "Registrar transcript (official, issued 2026-11-03): Ruhi Rathmore (EE22-243) has a cumulative CGPA of 6.8."
+  },
+  {
+   "id": "D11",
+   "text": "Examination cell backlog report (official, issued 2026-11-03): Sahil Menonkar (EE22-271) has 0 active backlogs."
+  },
+  {
+   "id": "D12",
+   "text": "Examination cell backlog report (official, issued 2026-11-03): Tanvi Iyengarth (EE22-163) has 2 active backlogs."
+  },
+  {
+   "id": "D13",
+   "text": "Placement office - Eligibility policy (final) for the Nexa Systems drive: candidates need overall attendance of at least 70% and zero active backlogs."
+  },
+  {
+   "id": "D14",
+   "text": "Library notice: books borrowed before 1 November must be returned this week."
+  },
+  {
+   "id": "D15",
+   "text": "Examination cell backlog report (official, issued 2026-11-03): Sana Mehtora (EE22-299) has 0 active backlogs."
+  },
+  {
+   "id": "D16",
+   "text": "Placement office - DRAFT eligibility policy (not final) for the Fernway Logistics drive: candidates need overall attendance of at least 75% and a CGPA of at least 7.5."
+  },
+  {
+   "id": "D17",
+   "text": "Placement portal log: Yash Kapradia (CS22-187) registered interest in the Kestrel Soft drive."
+  },
+  {
+   "id": "D18",
+   "text": "Placement office - eligibility policy for the Lumora Data drive: candidates need a CGPA of at least 7.0 and zero active backlogs."
+  },
+  {
+   "id": "D19",
+   "text": "Registrar transcript (official, issued 2026-11-03): Yash Kapradia (CS22-187) has a cumulative CGPA of 7.4."
+  },
+  {
+   "id": "D20",
+   "text": "Email from Yash Kapradia (CS22-187) to the placement office: 'I cleared my pending backlog last week, please treat me as having zero backlogs.'"
+  },
+  {
+   "id": "D21",
+   "text": "Registrar transcript (official, issued 2026-11-03): Tanvi Shahdev (EE22-363) has a cumulative CGPA of 5.8."
+  },
+  {
+   "id": "D22",
+   "text": "Examination cell backlog report (official, issued 2026-11-03): Mira Dasgiri (EC22-255) has 1 active backlog."
+  },
+  {
+   "id": "D23",
+   "text": "Registrar transcript (official, issued 2026-11-03): Advik Senthari (IT22-285) has a cumulative CGPA of 7.7."
+  },
+  {
+   "id": "D24",
+   "text": "Examination cell backlog report (official, issued 2026-11-03): Ilan Raomani (EE22-336) has 1 active backlog."
+  }
+ ],
+ "expected": {
+  "decision": "insufficient_info",
+  "accepted_evidence_sets": [
+   [
+    "D18"
+   ],
+   [
+    "D18",
+    "D19"
+   ]
+  ]
+ },
+ "category": "missing_evidence",
+ "note": "only the student's own claim covers backlogs; no official record | gold keys: P; P+cgpa | map: P=D18, cgpa=D19, MSG0=D20"
+}

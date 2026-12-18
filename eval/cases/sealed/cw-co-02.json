@@ -1,0 +1,133 @@
+{
+ "case_id": "cw-co-02",
+ "question": "Verify Keya Menonkar (CS22-236)'s eligibility for the upcoming Pravon Energy recruitment.",
+ "documents": [
+  {
+   "id": "D1",
+   "text": "Hostel office record: Keya Menonkar (CS22-236) has paid the hostel fee for this semester."
+  },
+  {
+   "id": "D2",
+   "text": "Sports committee: inter-branch cricket trials are on Saturday morning."
+  },
+  {
+   "id": "D3",
+   "text": "Placement office - DRAFT eligibility policy (not final) for the Tarsel Robotics drive: candidates need zero active backlogs and a CGPA of at least 8.0."
+  },
+  {
+   "id": "D4",
+   "text": "Examination cell backlog report (official, issued 2026-11-03): Asha Raomani (CS22-324) has 0 active backlogs."
+  },
+  {
+   "id": "D5",
+   "text": "Placement office - Eligibility policy (final) for the Veltra Analytics drive: candidates need graduation in 2026 and zero active backlogs."
+  },
+  {
+   "id": "D6",
+   "text": "Examination cell backlog report (official, issued 2026-11-03): Yash Raomani (ME22-378) has 0 active backlogs."
+  },
+  {
+   "id": "D7",
+   "text": "Examination cell backlog report (official, issued 2026-11-03): Devan Pillaram (ME22-291) has 0 active backlogs."
+  },
+  {
+   "id": "D8",
+   "text": "Registrar transcript (official, issued 2026-11-03): Zara Dasgiri (ME22-337) has a cumulative CGPA of 6.1."
+  },
+  {
+   "id": "D9",
+   "text": "Examination cell backlog report (official, issued 2026-11-03): Leela Kapradia (CS22-355) has 2 active backlogs."
+  },
+  {
+   "id": "D10",
+   "text": "Registrar transcript (official, issued 2026-11-03): Kabir Dasgiri (CS22-172) has a cumulative CGPA of 6.0."
+  },
+  {
+   "id": "D11",
+   "text": "Official correction from the Examination cell (ref CR-5063, issued 2026-11-20): the earlier active backlog count entry for Keya Menonkar (CS22-236) was wrong and is replaced. Correct record: Keya Menonkar (CS22-236) has 1 active backlog."
+  },
+  {
+   "id": "D12",
+   "text": "Placement office - DRAFT eligibility policy (not final) for the Orbit Labs drive: candidates need overall attendance of at least 70% and graduation in 2026."
+  },
+  {
+   "id": "D13",
+   "text": "Placement office notice: Nexa Systems has postponed its drive by one week."
+  },
+  {
+   "id": "D14",
+   "text": "Registrar transcript (official, issued 2026-11-03): Nila Menonkar (CS22-289) has a cumulative CGPA of 8.7."
+  },
+  {
+   "id": "D15",
+   "text": "Placement office - DRAFT eligibility policy (not final) for the Lumora Data drive: candidates need overall attendance of at least 75% and a CGPA of at least 6.0."
+  },
+  {
+   "id": "D16",
+   "text": "Cultural fest volunteers must report to the student activity centre at 5 PM."
+  },
+  {
+   "id": "D17",
+   "text": "Registrar transcript (official, issued 2026-11-03): Leela Joshwade (CV22-259) has a cumulative CGPA of 8.0."
+  },
+  {
+   "id": "D18",
+   "text": "Examination cell backlog report (official, issued 2026-11-03): Keya Menonkar (CS22-236) has 2 active backlogs."
+  },
+  {
+   "id": "D19",
+   "text": "Club record: Keya Menonkar (CS22-236) is the treasurer of the robotics club."
+  },
+  {
+   "id": "D20",
+   "text": "Placement office FAQ: students placed in a dream company may not sit for further drives."
+  },
+  {
+   "id": "D21",
+   "text": "Library notice: books borrowed before 1 November must be returned this week."
+  },
+  {
+   "id": "D22",
+   "text": "Placement office - eligibility policy for the Pravon Energy drive: candidates need a CGPA of at least 7.0 and zero active backlogs."
+  },
+  {
+   "id": "D23",
+   "text": "Placement office notice: the pre-placement talk for Mirelle Health is in Seminar Hall B at 3 PM on Friday."
+  },
+  {
+   "id": "D24",
+   "text": "Hostel office: mess fee for December is due by the 10th."
+  },
+  {
+   "id": "D25",
+   "text": "Placement office notice: the aptitude test for Fernway Logistics will be online; the link is shared on the portal."
+  },
+  {
+   "id": "D26",
+   "text": "Placement office - Eligibility policy (final) for the Brightpath Software drive: candidates need graduation in 2026 and no more than 1 active backlogs."
+  },
+  {
+   "id": "D27",
+   "text": "Registrar transcript (official, issued 2026-11-03): Jai Kapradia (EE22-233) has a cumulative CGPA of 5.6."
+  },
+  {
+   "id": "D28",
+   "text": "Examination cell backlog report (official, issued 2026-11-03): Arav Shahdev (IT22-199) has 2 active backlogs."
+  },
+  {
+   "id": "D29",
+   "text": "Registrar transcript (official, issued 2026-11-03): Keya Menonkar (CS22-236) has a cumulative CGPA of 7.6."
+  }
+ ],
+ "expected": {
+  "decision": "ineligible",
+  "accepted_evidence_sets": [
+   [
+    "D22",
+    "D11"
+   ]
+  ]
+ },
+ "category": "correction_override",
+ "note": "backlogs corrected 2->1, still fails zero rule; cite correction | gold keys: P+backlogs_corr | map: P=D22, cgpa=D29, backlogs=D18, backlogs_corr=D11"
+}

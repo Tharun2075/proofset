@@ -1,0 +1,117 @@
+{
+ "case_id": "cw-fp-05-b",
+ "question": "Can Ruhi Nairvel (EE22-290) sit for the Sylvar Games placement drive?",
+ "documents": [
+  {
+   "id": "D1",
+   "text": "Cultural fest volunteers must report to the student activity centre at 5 PM."
+  },
+  {
+   "id": "D2",
+   "text": "Placement office notice: dress code for Orbit Labs interviews is formal."
+  },
+  {
+   "id": "D3",
+   "text": "Examination cell backlog report (official, issued 2026-11-03): Neel Mehtora (EE22-383) has 2 active backlogs."
+  },
+  {
+   "id": "D4",
+   "text": "Placement office - Eligibility policy (final) for the Zenkit Cloud drive: candidates need graduation in 2026 and zero active backlogs."
+  },
+  {
+   "id": "D5",
+   "text": "Registrar transcript (official, issued 2026-11-03): Asha Pillaram (EC22-270) has a cumulative CGPA of 9.0."
+  },
+  {
+   "id": "D6",
+   "text": "Placement office - eligibility policy for the Sylvar Games drive: candidates need a CGPA of at least 6.5 and a branch among CSE, IT, ECE."
+  },
+  {
+   "id": "D7",
+   "text": "Registrar transcript (official, issued 2026-11-03): Ilan Gandhar (IT22-174) has a cumulative CGPA of 5.6."
+  },
+  {
+   "id": "D8",
+   "text": "Examination cell backlog report (official, issued 2026-11-03): Nila Gandhar (IT22-221) has 2 active backlogs."
+  },
+  {
+   "id": "D9",
+   "text": "Registrar transcript (official, issued 2026-11-03): Ruhi Nairvel (EE22-290) has a cumulative CGPA of 7.0."
+  },
+  {
+   "id": "D10",
+   "text": "Placement office - Eligibility policy (final) for the Orbit Labs drive: candidates need a CGPA of at least 6.5 and graduation in 2027."
+  },
+  {
+   "id": "D11",
+   "text": "Hostel office: mess fee for December is due by the 10th."
+  },
+  {
+   "id": "D12",
+   "text": "Admissions office record (official, issued 2026-11-03): Yash Mehtora (EC22-321) is enrolled in B.Tech ECE."
+  },
+  {
+   "id": "D13",
+   "text": "Registrar transcript (official, issued 2026-11-03): Meera Pillaram (EC22-125) has a cumulative CGPA of 8.4."
+  },
+  {
+   "id": "D14",
+   "text": "Registrar transcript (official, issued 2026-11-03): Advik Mehtora (CS22-346) has a cumulative CGPA of 6.5."
+  },
+  {
+   "id": "D15",
+   "text": "Placement office - DRAFT eligibility policy (not final) for the Mirelle Health drive: candidates need zero active backlogs and overall attendance of at least 70%."
+  },
+  {
+   "id": "D16",
+   "text": "Placement office - DRAFT eligibility policy (not final) for the Quillon Tech drive: candidates need graduation in 2026 and overall attendance of at least 80%."
+  },
+  {
+   "id": "D17",
+   "text": "Registrar transcript (official, issued 2026-11-03): Arjun Mehtora (IT22-361) has a cumulative CGPA of 8.5."
+  },
+  {
+   "id": "D18",
+   "text": "Examination cell backlog report (official, issued 2026-11-03): Neel Nairvel (EE22-352) has 0 active backlogs."
+  },
+  {
+   "id": "D19",
+   "text": "Admissions office record (official, issued 2026-11-03): Ruhi Nairvel (EE22-290) is enrolled in B.Tech EEE."
+  },
+  {
+   "id": "D20",
+   "text": "Club record: Ruhi Nairvel (EE22-290) is the treasurer of the robotics club."
+  },
+  {
+   "id": "D21",
+   "text": "Placement office FAQ: students placed in a dream company may not sit for further drives."
+  },
+  {
+   "id": "D22",
+   "text": "Placement office notice: Pravon Energy has postponed its drive by one week."
+  },
+  {
+   "id": "D23",
+   "text": "Library notice: books borrowed before 1 November must be returned this week."
+  },
+  {
+   "id": "D24",
+   "text": "Exam cell notice: supplementary exam forms close on 25 November."
+  },
+  {
+   "id": "D25",
+   "text": "Placement office - DRAFT eligibility policy (not final) for the Zenkit Cloud drive: candidates need overall attendance of at least 75% and graduation in 2026."
+  }
+ ],
+ "expected": {
+  "decision": "ineligible",
+  "accepted_evidence_sets": [
+   [
+    "D6",
+    "D19"
+   ]
+  ]
+ },
+ "category": "flip_pair",
+ "note": "pair 5b: EEE not allowed | gold keys: P+branch | map: P=D6, cgpa=D9, branch=D19"
+}

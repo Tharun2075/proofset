@@ -1,0 +1,130 @@
+{
+ "case_id": "cw-pe-07",
+ "question": "Placement desk query: Nila Joshwade (CS22-322), Lumora Data drive - eligible or not?",
+ "documents": [
+  {
+   "id": "D1",
+   "text": "Library record: Nila Joshwade (CS22-322) has one overdue book (fine INR 40)."
+  },
+  {
+   "id": "D2",
+   "text": "Registrar transcript (official, issued 2026-11-03): Neel Kapradia (EE22-358) has a cumulative CGPA of 9.2."
+  },
+  {
+   "id": "D3",
+   "text": "Placement office - Eligibility policy (final) for the Cobaltix drive: candidates need zero active backlogs and a CGPA of at least 7.0."
+  },
+  {
+   "id": "D4",
+   "text": "WhatsApp group message from a classmate: 'Does anyone have the Zenkit Cloud test pattern?'"
+  },
+  {
+   "id": "D5",
+   "text": "Registrar transcript (official, issued 2026-11-03): Tara Verlekar (EE22-334) has a cumulative CGPA of 7.7."
+  },
+  {
+   "id": "D6",
+   "text": "Registrar transcript (official, issued 2026-11-03): Nila Joshwade (CS22-322) has a cumulative CGPA of 9.1."
+  },
+  {
+   "id": "D7",
+   "text": "Placement office - eligibility policy for the Lumora Data drive: candidates need a CGPA of at least 7.0 and zero active backlogs."
+  },
+  {
+   "id": "D8",
+   "text": "Examination cell backlog report (official, issued 2026-11-03): Vihaan Nairvel (EE22-103) has 0 active backlogs."
+  },
+  {
+   "id": "D9",
+   "text": "Examination cell backlog report (official, issued 2026-11-03): Anika Kapradia (EE22-252) has 1 active backlog."
+  },
+  {
+   "id": "D10",
+   "text": "Placement office - DRAFT eligibility policy (not final) for the Fernway Logistics drive: candidates need a CGPA of at least 7.5 and graduation in 2026."
+  },
+  {
+   "id": "D11",
+   "text": "Department attendance register (official, issued 2026-11-03): Nila Joshwade (CS22-322) has overall attendance of 61%."
+  },
+  {
+   "id": "D12",
+   "text": "Sports committee: inter-branch cricket trials are on Saturday morning."
+  },
+  {
+   "id": "D13",
+   "text": "Examination cell backlog report (official, issued 2026-11-03): Kabir Rathmore (ME22-239) has 1 active backlog."
+  },
+  {
+   "id": "D14",
+   "text": "Registrar transcript (official, issued 2026-11-03): Sahil Menonkar (EE22-171) has a cumulative CGPA of 8.1."
+  },
+  {
+   "id": "D15",
+   "text": "Library notice: books borrowed before 1 November must be returned this week."
+  },
+  {
+   "id": "D16",
+   "text": "Registrar transcript (official, issued 2026-11-03): Advik Menonkar (CV22-153) has a cumulative CGPA of 9.1."
+  },
+  {
+   "id": "D17",
+   "text": "Placement office - Eligibility policy (final) for the Kestrel Soft drive: candidates need no more than 1 active backlogs and graduation in 2027."
+  },
+  {
+   "id": "D18",
+   "text": "Examination cell backlog report (official, issued 2026-11-03): Nila Joshwade (CS22-322) has 0 active backlogs."
+  },
+  {
+   "id": "D19",
+   "text": "Registrar transcript (official, issued 2026-11-03): Ruhi Mehtora (ME22-162) has a cumulative CGPA of 6.3."
+  },
+  {
+   "id": "D20",
+   "text": "Registrar transcript (official, issued 2026-11-03): Ravi Gandhar (IT22-386) has a cumulative CGPA of 9.1."
+  },
+  {
+   "id": "D21",
+   "text": "Registrar transcript (official, issued 2026-11-03): Vihaan Gandhar (ME22-134) has a cumulative CGPA of 6.7."
+  },
+  {
+   "id": "D22",
+   "text": "Examination cell backlog report (official, issued 2026-11-03): Omar Pillaram (ME22-268) has 1 active backlog."
+  },
+  {
+   "id": "D23",
+   "text": "Cultural fest volunteers must report to the student activity centre at 5 PM."
+  },
+  {
+   "id": "D24",
+   "text": "Placement office notice: the aptitude test for Zenkit Cloud will be online; the link is shared on the portal."
+  },
+  {
+   "id": "D25",
+   "text": "Placement office notice: dress code for Sylvar Games interviews is formal."
+  },
+  {
+   "id": "D26",
+   "text": "Registrar transcript (official, issued 2026-11-03): Arav Kulvari (ME22-186) has a cumulative CGPA of 7.2."
+  },
+  {
+   "id": "D27",
+   "text": "Registrar transcript (official, issued 2026-11-03): Tanvi Iyengarth (CS22-137) has a cumulative CGPA of 8.1."
+  },
+  {
+   "id": "D28",
+   "text": "Placement office notice: the pre-placement talk for Halvex Finance is in Seminar Hall B at 3 PM on Friday."
+  }
+ ],
+ "expected": {
+  "decision": "eligible",
+  "accepted_evidence_sets": [
+   [
+    "D7",
+    "D6",
+    "D18"
+   ]
+  ]
+ },
+ "category": "plain_eligible",
+ "note": "low attendance record exists but policy has no attendance rule | gold keys: P+cgpa+backlogs | map: P=D7, cgpa=D6, backlogs=D18, attendance=D11"
+}

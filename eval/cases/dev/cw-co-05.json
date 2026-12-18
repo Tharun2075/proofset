@@ -1,0 +1,123 @@
+{
+ "case_id": "cw-co-05",
+ "question": "A student, Ravi Nairvel (CS22-347), asks if they can take the Orbit Labs test. Decide.",
+ "documents": [
+  {
+   "id": "D1",
+   "text": "Registrar transcript (official, issued 2026-11-03): Tara Joshwade (CV22-307) has a cumulative CGPA of 9.0."
+  },
+  {
+   "id": "D2",
+   "text": "Cultural fest volunteers must report to the student activity centre at 5 PM."
+  },
+  {
+   "id": "D3",
+   "text": "Registrar transcript (official, issued 2026-11-03): Rohan Kapradia (IT22-288) has a cumulative CGPA of 8.3."
+  },
+  {
+   "id": "D4",
+   "text": "Academic section record (official, issued 2026-11-03): Leela Shahdev (ME22-296) is expected to graduate in 2027."
+  },
+  {
+   "id": "D5",
+   "text": "Placement office - DRAFT eligibility policy (not final) for the Fernway Logistics drive: candidates need overall attendance of at least 80% and zero active backlogs."
+  },
+  {
+   "id": "D6",
+   "text": "Placement office notice: the aptitude test for Zenkit Cloud will be online; the link is shared on the portal."
+  },
+  {
+   "id": "D7",
+   "text": "Registrar transcript (official, issued 2026-11-03): Isha Mehtora (EC22-367) has a cumulative CGPA of 5.7."
+  },
+  {
+   "id": "D8",
+   "text": "Placement office - Eligibility policy (final) for the Mirelle Health drive: candidates need zero active backlogs and overall attendance of at least 80%."
+  },
+  {
+   "id": "D9",
+   "text": "Hostel office: mess fee for December is due by the 10th."
+  },
+  {
+   "id": "D10",
+   "text": "Academic section record (official, issued 2026-11-03): Priya Menonkar (IT22-382) is expected to graduate in 2027."
+  },
+  {
+   "id": "D11",
+   "text": "Registrar transcript (official, issued 2026-11-03): Rohan Mehtora (IT22-344) has a cumulative CGPA of 9.3."
+  },
+  {
+   "id": "D12",
+   "text": "Registrar transcript (official, issued 2026-11-03): Meera Bosekar (ME22-293) has a cumulative CGPA of 8.0."
+  },
+  {
+   "id": "D13",
+   "text": "Placement office - DRAFT eligibility policy (not final) for the Nexa Systems drive: candidates need no more than 1 active backlogs and overall attendance of at least 80%."
+  },
+  {
+   "id": "D14",
+   "text": "Placement office - DRAFT eligibility policy (not final) for the Brightpath Software drive: candidates need graduation in 2026 and a CGPA of at least 8.0."
+  },
+  {
+   "id": "D15",
+   "text": "Academic section record (official, issued 2026-11-03): Devan Senthari (IT22-327) is expected to graduate in 2027."
+  },
+  {
+   "id": "D16",
+   "text": "Academic section record (official, issued 2026-11-03): Ravi Nairvel (CS22-347) is expected to graduate in 2026."
+  },
+  {
+   "id": "D17",
+   "text": "Placement office - eligibility policy for the Orbit Labs drive: candidates need a CGPA of at least 7.0 and graduation in 2026."
+  },
+  {
+   "id": "D18",
+   "text": "Placement office - DRAFT eligibility policy (not final) for the Brightpath Software drive: candidates need graduation in 2026 and a CGPA of at least 7.0."
+  },
+  {
+   "id": "D19",
+   "text": "Library record: Ravi Nairvel (CS22-347) has one overdue book (fine INR 40)."
+  },
+  {
+   "id": "D20",
+   "text": "Registrar transcript (official, issued 2026-11-03): Ravi Nairvel (CS22-347) has a cumulative CGPA of 7.7."
+  },
+  {
+   "id": "D21",
+   "text": "Registrar transcript (official, issued 2026-11-03): Kabir Kulvari (EE22-211) has a cumulative CGPA of 5.7."
+  },
+  {
+   "id": "D22",
+   "text": "Hostel office record: Ravi Nairvel (CS22-347) has paid the hostel fee for this semester."
+  },
+  {
+   "id": "D23",
+   "text": "Official correction from the Academic section (ref CR-2181, issued 2026-11-20): the earlier expected graduation year entry for Ravi Nairvel (CS22-347) was wrong and is replaced. Correct record: Ravi Nairvel (CS22-347) is expected to graduate in 2026."
+  },
+  {
+   "id": "D24",
+   "text": "Academic section record (official, issued 2026-11-03): Neel Gandhar (CV22-117) is expected to graduate in 2026."
+  },
+  {
+   "id": "D25",
+   "text": "Library notice: books borrowed before 1 November must be returned this week."
+  }
+ ],
+ "expected": {
+  "decision": "eligible",
+  "accepted_evidence_sets": [
+   [
+    "D17",
+    "D20",
+    "D23"
+   ],
+   [
+    "D17",
+    "D20",
+    "D16"
+   ]
+  ]
+ },
+ "category": "correction_override",
+ "note": "correction restates same year (record re-issued); correction or original both prove 2026 | gold keys: P+cgpa+grad_year_corr; P+cgpa+grad_year | map: P=D17, cgpa=D20, grad_year=D16, grad_year_corr=D23"
+}

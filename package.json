@@ -8,7 +8,8 @@
     "start": "next start",
     "test": "vitest run",
     "score": "tsx scripts/score.ts",
-    "live": "tsx scripts/live.ts"
+    "live": "tsx scripts/live.ts",
+    "holdout": "python3 eval/score.py"
   },
   "keywords": [],
   "author": "",

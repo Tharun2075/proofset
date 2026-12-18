@@ -1,0 +1,125 @@
+{
+ "case_id": "cw-pe-05",
+ "question": "Verify Tanvi Kulvari (CS22-248)'s eligibility for the upcoming Brightpath Software recruitment.",
+ "documents": [
+  {
+   "id": "D1",
+   "text": "Exam cell notice: supplementary exam forms close on 25 November."
+  },
+  {
+   "id": "D2",
+   "text": "Library record: Tanvi Kulvari (CS22-248) has one overdue book (fine INR 40)."
+  },
+  {
+   "id": "D3",
+   "text": "Registrar transcript (official, issued 2026-11-03): Keya Mehtora (EE22-109) has a cumulative CGPA of 6.9."
+  },
+  {
+   "id": "D4",
+   "text": "Placement office - eligibility policy for the Brightpath Software drive: candidates need a CGPA of at least 6.0."
+  },
+  {
+   "id": "D5",
+   "text": "Library notice: books borrowed before 1 November must be returned this week."
+  },
+  {
+   "id": "D6",
+   "text": "Registrar transcript (official, issued 2026-11-03): Rohan Kulvari (CV22-209) has a cumulative CGPA of 8.4."
+  },
+  {
+   "id": "D7",
+   "text": "Placement office FAQ: students placed in a dream company may not sit for further drives."
+  },
+  {
+   "id": "D8",
+   "text": "Club record: Tanvi Kulvari (CS22-248) is the treasurer of the robotics club."
+  },
+  {
+   "id": "D9",
+   "text": "Registrar transcript (official, issued 2026-11-03): Nila Bosekar (ME22-240) has a cumulative CGPA of 7.3."
+  },
+  {
+   "id": "D10",
+   "text": "Placement office - DRAFT eligibility policy (not final) for the Tarsel Robotics drive: candidates need graduation in 2027 and overall attendance of at least 70%."
+  },
+  {
+   "id": "D11",
+   "text": "Examination cell backlog report (official, issued 2026-11-03): Ravi Joshwade (CS22-281) has 1 active backlog."
+  },
+  {
+   "id": "D12",
+   "text": "WhatsApp group message from a classmate: 'Does anyone have the Veltra Analytics test pattern?'"
+  },
+  {
+   "id": "D13",
+   "text": "Examination cell backlog report (official, issued 2026-11-03): Tanvi Kulvari (CS22-248) has 2 active backlogs."
+  },
+  {
+   "id": "D14",
+   "text": "Hostel office record: Tanvi Kulvari (CS22-248) has paid the hostel fee for this semester."
+  },
+  {
+   "id": "D15",
+   "text": "Placement office - Eligibility policy (final) for the Sylvar Games drive: candidates need a CGPA of at least 7.5 and no more than 1 active backlogs."
+  },
+  {
+   "id": "D16",
+   "text": "Cultural fest volunteers must report to the student activity centre at 5 PM."
+  },
+  {
+   "id": "D17",
+   "text": "Registrar transcript (official, issued 2026-11-03): Rohan Verlekar (EE22-201) has a cumulative CGPA of 7.0."
+  },
+  {
+   "id": "D18",
+   "text": "Registrar transcript (official, issued 2026-11-03): Tara Menonkar (CS22-399) has a cumulative CGPA of 9.2."
+  },
+  {
+   "id": "D19",
+   "text": "Placement portal log: Tanvi Kulvari (CS22-248) registered interest in the Lumora Data drive."
+  },
+  {
+   "id": "D20",
+   "text": "Registrar transcript (official, issued 2026-11-03): Advik Rathmore (CS22-128) has a cumulative CGPA of 5.9."
+  },
+  {
+   "id": "D21",
+   "text": "Examination cell backlog report (official, issued 2026-11-03): Nila Shahdev (IT22-348) has 1 active backlog."
+  },
+  {
+   "id": "D22",
+   "text": "Examination cell backlog report (official, issued 2026-11-03): Arav Shahdev (EC22-302) has 0 active backlogs."
+  },
+  {
+   "id": "D23",
+   "text": "Registrar transcript (official, issued 2026-11-03): Tanvi Kulvari (CS22-248) has a cumulative CGPA of 6.4."
+  },
+  {
+   "id": "D24",
+   "text": "Registrar transcript (official, issued 2026-11-03): Omar Joshwade (CS22-293) has a cumulative CGPA of 6.3."
+  },
+  {
+   "id": "D25",
+   "text": "Sports committee record: Tanvi Kulvari (CS22-248) played in the inter-branch football final."
+  },
+  {
+   "id": "D26",
+   "text": "WhatsApp group message from a classmate: 'Does anyone have the Zenkit Cloud test pattern?'"
+  },
+  {
+   "id": "D27",
+   "text": "Placement office - DRAFT eligibility policy (not final) for the Zenkit Cloud drive: candidates need overall attendance of at least 80% and graduation in 2027."
+  }
+ ],
+ "expected": {
+  "decision": "eligible",
+  "accepted_evidence_sets": [
+   [
+    "D4",
+    "D23"
+   ]
+  ]
+ },
+ "category": "plain_eligible",
+ "note": "policy only has a CGPA rule; backlog record is irrelevant and should not be cited | gold keys: P+cgpa | map: P=D4, cgpa=D23, backlogs=D13"
+}

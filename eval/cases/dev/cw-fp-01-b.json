@@ -1,0 +1,105 @@
+{
+ "case_id": "cw-fp-01-b",
+ "question": "Halvex Finance drive: confirm if Keya Dasgiri (CS22-294) can be allowed in.",
+ "documents": [
+  {
+   "id": "D1",
+   "text": "Placement office - Eligibility policy (final) for the Brightpath Software drive: candidates need zero active backlogs and overall attendance of at least 75%."
+  },
+  {
+   "id": "D2",
+   "text": "Hostel office record: Keya Dasgiri (CS22-294) has paid the hostel fee for this semester."
+  },
+  {
+   "id": "D3",
+   "text": "Registrar transcript (official, issued 2026-11-03): Leela Dasgiri (EE22-364) has a cumulative CGPA of 9.4."
+  },
+  {
+   "id": "D4",
+   "text": "Registrar transcript (official, issued 2026-11-03): Zara Dasgiri (CS22-301) has a cumulative CGPA of 7.6."
+  },
+  {
+   "id": "D5",
+   "text": "Registrar transcript (official, issued 2026-11-03): Isha Gandhar (EE22-380) has a cumulative CGPA of 8.2."
+  },
+  {
+   "id": "D6",
+   "text": "Examination cell backlog report (official, issued 2026-11-03): Keya Dasgiri (CS22-294) has 0 active backlogs."
+  },
+  {
+   "id": "D7",
+   "text": "Club record: Keya Dasgiri (CS22-294) is the treasurer of the robotics club."
+  },
+  {
+   "id": "D8",
+   "text": "Registrar transcript (official, issued 2026-11-03): Keya Dasgiri (CS22-294) has a cumulative CGPA of 6.9."
+  },
+  {
+   "id": "D9",
+   "text": "Registrar transcript (official, issued 2026-11-03): Ravi Shahdev (ME22-207) has a cumulative CGPA of 9.0."
+  },
+  {
+   "id": "D10",
+   "text": "Registrar transcript (official, issued 2026-11-03): Devan Dasgiri (ME22-262) has a cumulative CGPA of 7.3."
+  },
+  {
+   "id": "D11",
+   "text": "Placement office - eligibility policy for the Halvex Finance drive: candidates need a CGPA of at least 7.0 and zero active backlogs."
+  },
+  {
+   "id": "D12",
+   "text": "Sports committee: inter-branch cricket trials are on Saturday morning."
+  },
+  {
+   "id": "D13",
+   "text": "Placement office - Eligibility policy (final) for the Veltra Analytics drive: candidates need no more than 1 active backlogs and overall attendance of at least 75%."
+  },
+  {
+   "id": "D14",
+   "text": "Examination cell backlog report (official, issued 2026-11-03): Isha Kulvari (EC22-368) has 2 active backlogs."
+  },
+  {
+   "id": "D15",
+   "text": "Examination cell backlog report (official, issued 2026-11-03): Advik Mehtora (CS22-107) has 0 active backlogs."
+  },
+  {
+   "id": "D16",
+   "text": "Placement portal log: Keya Dasgiri (CS22-294) updated the resume on 2026-11-12."
+  },
+  {
+   "id": "D17",
+   "text": "Placement office - DRAFT eligibility policy (not final) for the Zenkit Cloud drive: candidates need a CGPA of at least 7.5 and overall attendance of at least 80%."
+  },
+  {
+   "id": "D18",
+   "text": "Registrar transcript (official, issued 2026-11-03): Tanvi Iyengarth (EC22-341) has a cumulative CGPA of 8.8."
+  },
+  {
+   "id": "D19",
+   "text": "Placement office - DRAFT eligibility policy (not final) for the Kestrel Soft drive: candidates need overall attendance of at least 75% and no more than 1 active backlogs."
+  },
+  {
+   "id": "D20",
+   "text": "Examination cell backlog report (official, issued 2026-11-03): Tanvi Rathmore (EE22-115) has 2 active backlogs."
+  },
+  {
+   "id": "D21",
+   "text": "Hostel office: mess fee for December is due by the 10th."
+  },
+  {
+   "id": "D22",
+   "text": "Placement office notice: dress code for Brightpath Software interviews is formal."
+  }
+ ],
+ "expected": {
+  "decision": "ineligible",
+  "accepted_evidence_sets": [
+   [
+    "D11",
+    "D8"
+   ]
+  ]
+ },
+ "category": "flip_pair",
+ "note": "pair 1b: CGPA 6.9 misses 7.0 | gold keys: P+cgpa | map: P=D11, cgpa=D8, backlogs=D6"
+}

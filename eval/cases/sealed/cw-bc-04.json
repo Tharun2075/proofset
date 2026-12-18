@@ -1,0 +1,138 @@
+{
+ "case_id": "cw-bc-04",
+ "question": "Check whether Tara Verlekar (CS22-360) meets the eligibility rules for Kestrel Soft.",
+ "documents": [
+  {
+   "id": "D1",
+   "text": "Registrar transcript (official, issued 2026-11-03): Ravi Kapradia (EE22-126) has a cumulative CGPA of 7.7."
+  },
+  {
+   "id": "D2",
+   "text": "Registrar transcript (official, issued 2026-11-03): Vihaan Iyengarth (ME22-144) has a cumulative CGPA of 6.1."
+  },
+  {
+   "id": "D3",
+   "text": "Admissions office education-history record (official, issued 2026-11-03): Omar Mehtora (CS22-100) has a 2-year gap in education."
+  },
+  {
+   "id": "D4",
+   "text": "Admissions office education-history record (official, issued 2026-11-03): Meera Pillaram (CV22-376) has no gap year in education."
+  },
+  {
+   "id": "D5",
+   "text": "Placement office - DRAFT eligibility policy (not final) for the Pravon Energy drive: candidates need no more than 1 active backlogs and a CGPA of at least 7.0."
+  },
+  {
+   "id": "D6",
+   "text": "Placement office notice: Pravon Energy has postponed its drive by one week."
+  },
+  {
+   "id": "D7",
+   "text": "Examination cell backlog report (official, issued 2026-11-03): Vihaan Verlekar (EE22-228) has 0 active backlogs."
+  },
+  {
+   "id": "D8",
+   "text": "Placement office - Eligibility policy (final) for the Pravon Energy drive: candidates need a CGPA of at least 8.0 and graduation in 2026."
+  },
+  {
+   "id": "D9",
+   "text": "Registrar transcript (official, issued 2026-11-03): Keya Senthari (EE22-253) has a cumulative CGPA of 6.6."
+  },
+  {
+   "id": "D10",
+   "text": "Placement office - Eligibility policy (final) for the Sylvar Games drive: candidates need overall attendance of at least 80% and graduation in 2027."
+  },
+  {
+   "id": "D11",
+   "text": "Registrar transcript (official, issued 2026-11-03): Tara Verlekar (CS22-360) has a cumulative CGPA of 6.2."
+  },
+  {
+   "id": "D12",
+   "text": "Hostel office: mess fee for December is due by the 10th."
+  },
+  {
+   "id": "D13",
+   "text": "Placement office - Eligibility policy (final) for the Lumora Data drive: candidates need a CGPA of at least 7.5 and overall attendance of at least 70%."
+  },
+  {
+   "id": "D14",
+   "text": "Admissions office education-history record (official, issued 2026-11-03): Tara Verlekar (CS22-360) has a 1-year gap in education."
+  },
+  {
+   "id": "D15",
+   "text": "Placement office notice: Quillon Tech has postponed its drive by one week."
+  },
+  {
+   "id": "D16",
+   "text": "Placement office - eligibility policy for the Kestrel Soft drive: candidates need a CGPA of at least 6.0 and an education gap of at most 1 year(s)."
+  },
+  {
+   "id": "D17",
+   "text": "Examination cell backlog report (official, issued 2026-11-03): Nila Senthari (IT22-177) has 0 active backlogs."
+  },
+  {
+   "id": "D18",
+   "text": "Registrar transcript (official, issued 2026-11-03): Ruhi Menonkar (IT22-155) has a cumulative CGPA of 6.9."
+  },
+  {
+   "id": "D19",
+   "text": "Registrar transcript (official, issued 2026-11-03): Ruhi Verlekar (EE22-184) has a cumulative CGPA of 6.7."
+  },
+  {
+   "id": "D20",
+   "text": "Placement office - DRAFT eligibility policy (not final) for the Tarsel Robotics drive: candidates need zero active backlogs and overall attendance of at least 75%."
+  },
+  {
+   "id": "D21",
+   "text": "Admissions office education-history record (official, issued 2026-11-03): Ravi Bosekar (IT22-172) has a 1-year gap in education."
+  },
+  {
+   "id": "D22",
+   "text": "WhatsApp group message from a classmate: 'Does anyone have the Zenkit Cloud test pattern?'"
+  },
+  {
+   "id": "D23",
+   "text": "Registrar transcript (official, issued 2026-11-03): Neel Shahdev (EC22-304) has a cumulative CGPA of 5.7."
+  },
+  {
+   "id": "D24",
+   "text": "Sports committee: inter-branch cricket trials are on Saturday morning."
+  },
+  {
+   "id": "D25",
+   "text": "Placement office notice: the aptitude test for Orbit Labs will be online; the link is shared on the portal."
+  },
+  {
+   "id": "D26",
+   "text": "Registrar transcript (official, issued 2026-11-03): Keya Senthari (CV22-150) has a cumulative CGPA of 6.8."
+  },
+  {
+   "id": "D27",
+   "text": "Library notice: books borrowed before 1 November must be returned this week."
+  },
+  {
+   "id": "D28",
+   "text": "Examination cell backlog report (official, issued 2026-11-03): Kunal Senthari (ME22-143) has 2 active backlogs."
+  },
+  {
+   "id": "D29",
+   "text": "Registrar transcript (official, issued 2026-11-03): Ilan Verlekar (ME22-370) has a cumulative CGPA of 6.6."
+  },
+  {
+   "id": "D30",
+   "text": "Registrar transcript (official, issued 2026-11-03): Zara Iyengarth (ME22-386) has a cumulative CGPA of 6.2."
+  }
+ ],
+ "expected": {
+  "decision": "eligible",
+  "accepted_evidence_sets": [
+   [
+    "D16",
+    "D11",
+    "D14"
+   ]
+  ]
+ },
+ "category": "beyond_criteria",
+ "note": "gap of exactly 1 allowed | gold keys: P+cgpa+gap | map: P=D16, cgpa=D11, gap=D14"
+}

@@ -1,0 +1,140 @@
+{
+ "case_id": "cw-bc-07",
+ "question": "Under the current Zenkit Cloud policy, may Advik Kapradia (EE22-171) register for the drive?",
+ "documents": [
+  {
+   "id": "D1",
+   "text": "Admissions office education-history record (official, issued 2026-11-03): Advik Kapradia (EE22-171) has no gap year in education."
+  },
+  {
+   "id": "D2",
+   "text": "Sports committee: inter-branch cricket trials are on Saturday morning."
+  },
+  {
+   "id": "D3",
+   "text": "Placement office FAQ: students placed in a dream company may not sit for further drives."
+  },
+  {
+   "id": "D4",
+   "text": "Examination cell backlog report (official, issued 2026-11-03): Sana Bosekar (CS22-316) has 0 active backlogs."
+  },
+  {
+   "id": "D5",
+   "text": "Registrar transcript (official, issued 2026-11-03): Advik Kapradia (EE22-171) has a cumulative CGPA of 7.2."
+  },
+  {
+   "id": "D6",
+   "text": "Placement office - Eligibility policy (final) for the Tarsel Robotics drive: candidates need no more than 1 active backlogs and graduation in 2026."
+  },
+  {
+   "id": "D7",
+   "text": "Placement office notice: the pre-placement talk for Fernway Logistics is in Seminar Hall B at 3 PM on Friday."
+  },
+  {
+   "id": "D8",
+   "text": "Placement office - DRAFT eligibility policy (not final) for the Pravon Energy drive: candidates need zero active backlogs and overall attendance of at least 70%."
+  },
+  {
+   "id": "D9",
+   "text": "Registrar transcript (official, issued 2026-11-03): Priya Menonkar (EC22-127) has a cumulative CGPA of 8.1."
+  },
+  {
+   "id": "D10",
+   "text": "Admissions office education-history record (official, issued 2026-11-03): Ravi Iyengarth (IT22-220) has no gap year in education."
+  },
+  {
+   "id": "D11",
+   "text": "Admissions office education-history record (official, issued 2026-11-03): Priya Gandhar (EE22-164) has no gap year in education."
+  },
+  {
+   "id": "D12",
+   "text": "Club record: Advik Kapradia (EE22-171) is the treasurer of the robotics club."
+  },
+  {
+   "id": "D13",
+   "text": "Placement office notice: Nexa Systems has postponed its drive by one week."
+  },
+  {
+   "id": "D14",
+   "text": "Registrar transcript (official, issued 2026-11-03): Neel Pillaram (IT22-329) has a cumulative CGPA of 9.0."
+  },
+  {
+   "id": "D15",
+   "text": "Placement portal log: Advik Kapradia (EE22-171) registered interest in the Brightpath Software drive."
+  },
+  {
+   "id": "D16",
+   "text": "Placement office notice: dress code for Quillon Tech interviews is formal."
+  },
+  {
+   "id": "D17",
+   "text": "Admissions office education-history record (official, issued 2026-11-03): Vihaan Mehtora (CS22-324) has a 2-year gap in education."
+  },
+  {
+   "id": "D18",
+   "text": "Placement office - eligibility policy for the Zenkit Cloud drive: candidates need a CGPA of at least 7.0 and zero active backlogs and a branch among CSE, ECE, EEE and no gap year in education."
+  },
+  {
+   "id": "D19",
+   "text": "Examination cell backlog report (official, issued 2026-11-03): Zara Mehtora (IT22-222) has 1 active backlog."
+  },
+  {
+   "id": "D20",
+   "text": "Cultural fest volunteers must report to the student activity centre at 5 PM."
+  },
+  {
+   "id": "D21",
+   "text": "Sports committee record: Advik Kapradia (EE22-171) played in the inter-branch football final."
+  },
+  {
+   "id": "D22",
+   "text": "Placement office - Eligibility policy (final) for the Kestrel Soft drive: candidates need graduation in 2027 and overall attendance of at least 70%."
+  },
+  {
+   "id": "D23",
+   "text": "Examination cell backlog report (official, issued 2026-11-03): Advik Kapradia (EE22-171) has 0 active backlogs."
+  },
+  {
+   "id": "D24",
+   "text": "Placement office - Eligibility policy (final) for the Nexa Systems drive: candidates need graduation in 2026 and a CGPA of at least 7.5."
+  },
+  {
+   "id": "D25",
+   "text": "Placement office - Eligibility policy (final) for the Brightpath Software drive: candidates need overall attendance of at least 75% and graduation in 2026."
+  },
+  {
+   "id": "D26",
+   "text": "Placement office - Eligibility policy (final) for the Mirelle Health drive: candidates need overall attendance of at least 75% and a CGPA of at least 6.0."
+  },
+  {
+   "id": "D27",
+   "text": "Placement portal log: Advik Kapradia (EE22-171) registered interest in the Cobaltix drive."
+  },
+  {
+   "id": "D28",
+   "text": "Admissions office record (official, issued 2026-11-03): Advik Kapradia (EE22-171) is enrolled in B.Tech EEE."
+  },
+  {
+   "id": "D29",
+   "text": "Placement office - Eligibility policy (final) for the Sylvar Games drive: candidates need zero active backlogs and overall attendance of at least 80%."
+  },
+  {
+   "id": "D30",
+   "text": "Placement office notice: the aptitude test for Halvex Finance will be online; the link is shared on the portal."
+  }
+ ],
+ "expected": {
+  "decision": "eligible",
+  "accepted_evidence_sets": [
+   [
+    "D18",
+    "D5",
+    "D23",
+    "D28",
+    "D1"
+   ]
+  ]
+ },
+ "category": "beyond_criteria",
+ "note": "four criteria; five-record proof | gold keys: P+cgpa+backlogs+branch+gap | map: P=D18, cgpa=D5, backlogs=D23, branch=D28, gap=D1"
+}

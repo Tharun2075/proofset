@@ -1,17 +1,30 @@
 # ProofSet
 
-ProofSet answers "is this student eligible?" from a packet of messy records and cites the **smallest set of documents that proves the answer**. Drafts lose to final policies, official corrections replace what they correct, and chat messages never count as proof.
+## Judges: 2 minutes
 
-Built for Problem 1, Context War.
+- **Live:** https://proofset-green.vercel.app/ : pick **DEMO-NEXA-ASHA** (already loaded), press **Run**. You get the decision, the proof trace (each rule, the record and the quoted line that decided it), the cited records, and the records set aside, struck through with the reason.
+- **curl:**
+  ```bash
+  curl -s https://proofset-green.vercel.app/api/context-war -H 'content-type: application/json' -d '{"case_id":"DEMO-1","question":"Is Asha eligible for the Nexa drive?","documents":[{"id":"D1","text":"Nexa final policy: CGPA at least 7.0 and zero active backlogs."},{"id":"D2","text":"DRAFT Nexa policy: CGPA at least 7.5."},{"id":"D3","text":"Registrar transcript: Asha CGPA 7.2."},{"id":"D4","text":"Chat: someone said Asha has a backlog."},{"id":"D5","text":"Exam cell: Asha has no active backlogs."}]}'
+  # -> {"case_id":"DEMO-1","decision":"eligible","evidence":["D1","D3","D5"]}
+  ```
+- **Deployed commit:** `__SHA__` (Vercel production, deployment `__DEP__`, __DATE__). Later commits on `main` change docs only.
+- **One-command eval** (91 fictional held-out cases, stdlib Python, ~15 min): `npm run holdout -- https://proofset-green.vercel.app/api/context-war`. Last report: `eval/reports/` (__SCORE__).
+- **Source:** https://github.com/Tharun2075/proofset . How it was built, with the verbatim prompts and the failing cases we fixed: [PROMPTS.md](PROMPTS.md).
 
-## Judges: open these in 2 minutes
+## Who it helps, and why Problem 1
 
-- Live page: `https://proofset-green.vercel.app/` (click **Demo: Nexa / Asha**, then **Run**)
-- API usage note: `https://proofset-green.vercel.app/api/context-war` (GET)
-- Demo by curl: see the example below, pointed at `https://proofset-green.vercel.app/api/context-war`
-- Source: `https://github.com/Tharun2075/proofset (private)`
-- Deployed: Vercel production from commit `d9a667e` (B6: parallel cross-check, 25 s answer cap, fuzz-hardened input, burst limits; deployment `proofset-5qo9m8jqo`), 2026-12-18
-- Rollback: previous production is commit `e829fe7` (deployment `proofset-ellnrtmrd`); restore with `vercel rollback proofset-ellnrtmrd-tharuns-projects-6df271c6.vercel.app` (older: `9ade0a0` = `proofset-rhn8j3she`)
+- **The placement officer** who has to clear a 30-record packet per student before a drive closes: drafts, re-issued transcripts, corrections and forwarded chat messages all look alike in a folder. ProofSet answers with the few records that settle it, so the officer checks 2-4 documents, not 30.
+- **The student wrongly dropped** because someone read the draft cut-off instead of the final one, or believed a WhatsApp rumour about a backlog. ProofSet never counts a message as proof, and shows which record it set aside and why, so the student can point at it.
+- **Scale:** India had about 4.33 crore students in higher education in 2021-22 (All India Survey on Higher Education 2021-22, Ministry of Education: [PIB release](https://pib.gov.in/PressReleasePage.aspx?PRID=1999713)). Campus drives screen many of them on rules like these.
+- **Why Problem 1:** its answer is checkable. Every decision rests on a short, quoted set of records, and the rules (final beats draft, correction beats original, a message is never proof) can be written in code, so the model only reads and the code decides. Problems 2 and 3 reward judgment calls and long plans that are harder to prove correct to a judge.
+
+ProofSet answers "is this student eligible?" from a packet of messy records and cites the **smallest set of documents that proves the answer**. Built for Problem 1, Context War.
+
+## Deploy record
+
+- Production: https://proofset-green.vercel.app = commit `__SHA__` (deployment `__DEP__`).
+- Rollback: __ROLLBACK__
 - Uptime check for the chair (not installed): `*/15 * * * * cd <repo> && scripts/watch.sh >> ~/.workflow/logs/proofset-watch.log || cf-watch send "proofset prod check FAIL"` (cron), or a launchd StartInterval 900 job running the same line; about 1-2 US cents per run
 
 ## Contract
@@ -48,7 +61,7 @@ Answer:
 2. **Resolve authority** (code): a final policy beats a draft, and an official correction replaces the values it corrects. A message never counts. Every status is recomputed against the final policy threshold.
 3. **Decide** (code): one proven disqualifier means `ineligible`. Otherwise all criteria proven means `eligible`. Otherwise (missing or equal-authority conflict) the answer is `insufficient_info`. Evidence is the minimal set cover: the fewest documents that prove the decision, at most 5.
 4. **Cross-check** (an independent second model decides on its own): if it agrees, done. If not, a logged tie-break call picks between the two answers.
-5. **Validate** last: IDs must be distinct, known and 1 to 5 in number. On any failure or timeout, a deterministic fallback answers. The time budget is 20 s, with a 25 s hard cap.
+5. **Validate** last: IDs must be distinct, known and 1 to 5 in number. On any failure or timeout, a deterministic fallback answers. The engine budget is 23 s, and the route answers by 25 s after the request arrives.
 
 Also: a cache keyed on a hash of the request, a per-IP token bucket plus a global token bucket, a 1 MB body cap, and a `KILL=1` env switch (the deterministic fallback only, no model calls).
 
@@ -60,7 +73,7 @@ Also: a cache keyed on a hash of the request, a per-IP token bucket plus a globa
 
 Override with `PROOFSET_EXTRACT_MODEL`, `PROOFSET_CROSS_MODEL` and `PROOFSET_TIEBREAK_MODEL`.
 
-Measured on the 4 samples: all at 100 points, p50 6.2 s, max 8.3 s. A Haiku extractor gave the same answers with p50 7.7 s, so Sonnet stays.
+Measured on the 4 samples (round 1): all at 100 points, p50 6.2 s, max 8.3 s; a Haiku extractor gave the same answers with p50 7.7 s, so Sonnet stays. On 20 held-out cases with no cache (round 6): p50 about 11 s, max 21 s at 1-20 parallel requests, all 200.
 
 ## Pre-built
 
@@ -81,6 +94,7 @@ Data: all fictional. Every name, company and record in the samples and tests is 
 | Response cache (Map with recency order) | `lib/guard.ts` | lru-cache | Needs only get/set with bounded size; 15 lines |
 | Score script | `scripts/score.ts` | none exists | It is the contest formula, pinned by tests |
 | Live sample runner | `scripts/live.ts` | none needed | It is 25 lines of fetch |
+| Held-out runner | `eval/score.py` | promptfoo / an eval framework | One formula and one POST per case; stdlib Python, so a judge needs nothing installed |
 
 ## Run locally
 
@@ -90,6 +104,8 @@ npm test            # unit tests, no model calls
 npm run build
 ANTHROPIC_API_KEY=... npm run dev
 npx tsx scripts/live.ts http://localhost:3000/api/context-war
+npm run holdout -- http://localhost:3000/api/context-war            # all 91 held-out cases
+npm run holdout -- http://localhost:3000/api/context-war eval/cases/sealed   # SEALED only (even ids)
 ```
 
 The key lives only in the server environment (`ANTHROPIC_API_KEY`), never in the repo or the browser.

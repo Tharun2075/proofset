@@ -1,0 +1,114 @@
+{
+ "case_id": "cw-fp-05-a",
+ "question": "Has Ruhi Nairvel (EC22-253) cleared the Sylvar Games eligibility criteria?",
+ "documents": [
+  {
+   "id": "D1",
+   "text": "Registrar transcript (official, issued 2026-11-03): Ruhi Nairvel (EC22-253) has a cumulative CGPA of 7.0."
+  },
+  {
+   "id": "D2",
+   "text": "Examination cell backlog report (official, issued 2026-11-03): Farah Menonkar (CS22-213) has 2 active backlogs."
+  },
+  {
+   "id": "D3",
+   "text": "Placement office - DRAFT eligibility policy (not final) for the Tarsel Robotics drive: candidates need graduation in 2026 and a CGPA of at least 6.0."
+  },
+  {
+   "id": "D4",
+   "text": "Admissions office record (official, issued 2026-11-03): Ruhi Nairvel (EC22-253) is enrolled in B.Tech ECE."
+  },
+  {
+   "id": "D5",
+   "text": "Hostel office record: Ruhi Nairvel (EC22-253) has paid the hostel fee for this semester."
+  },
+  {
+   "id": "D6",
+   "text": "Registrar transcript (official, issued 2026-11-03): Sahil Mehtora (IT22-160) has a cumulative CGPA of 8.1."
+  },
+  {
+   "id": "D7",
+   "text": "Exam cell notice: supplementary exam forms close on 25 November."
+  },
+  {
+   "id": "D8",
+   "text": "Registrar transcript (official, issued 2026-11-03): Nila Bosekar (IT22-198) has a cumulative CGPA of 8.6."
+  },
+  {
+   "id": "D9",
+   "text": "Placement office notice: carry two printed copies of your resume to every interview."
+  },
+  {
+   "id": "D10",
+   "text": "Registrar transcript (official, issued 2026-11-03): Sahil Senthari (EE22-127) has a cumulative CGPA of 6.2."
+  },
+  {
+   "id": "D11",
+   "text": "Admissions office record (official, issued 2026-11-03): Isha Raomani (ME22-184) is enrolled in B.Tech EEE."
+  },
+  {
+   "id": "D12",
+   "text": "Hostel office: mess fee for December is due by the 10th."
+  },
+  {
+   "id": "D13",
+   "text": "Placement office notice: the aptitude test for Kestrel Soft will be online; the link is shared on the portal."
+  },
+  {
+   "id": "D14",
+   "text": "Placement office notice: dress code for Brightpath Software interviews is formal."
+  },
+  {
+   "id": "D15",
+   "text": "Placement office notice: the aptitude test for Brightpath Software will be online; the link is shared on the portal."
+  },
+  {
+   "id": "D16",
+   "text": "Club record: Ruhi Nairvel (EC22-253) is the treasurer of the robotics club."
+  },
+  {
+   "id": "D17",
+   "text": "Placement office notice: the aptitude test for Quillon Tech will be online; the link is shared on the portal."
+  },
+  {
+   "id": "D18",
+   "text": "Admissions office record (official, issued 2026-11-03): Leela Senthari (ME22-121) is enrolled in B.Tech ECE."
+  },
+  {
+   "id": "D19",
+   "text": "Placement office - Eligibility policy (final) for the Pravon Energy drive: candidates need a CGPA of at least 8.0 and overall attendance of at least 70%."
+  },
+  {
+   "id": "D20",
+   "text": "Placement office - eligibility policy for the Sylvar Games drive: candidates need a CGPA of at least 6.5 and a branch among CSE, IT, ECE."
+  },
+  {
+   "id": "D21",
+   "text": "Admissions office record (official, issued 2026-11-03): Kabir Iyengarth (CS22-365) is enrolled in B.Tech Civil."
+  },
+  {
+   "id": "D22",
+   "text": "Examination cell backlog report (official, issued 2026-11-03): Zara Raomani (EE22-241) has 1 active backlog."
+  },
+  {
+   "id": "D23",
+   "text": "Library record: Ruhi Nairvel (EC22-253) has one overdue book (fine INR 40)."
+  },
+  {
+   "id": "D24",
+   "text": "Registrar transcript (official, issued 2026-11-03): Ilan Joshwade (CV22-371) has a cumulative CGPA of 6.8."
+  }
+ ],
+ "expected": {
+  "decision": "eligible",
+  "accepted_evidence_sets": [
+   [
+    "D20",
+    "D1",
+    "D4"
+   ]
+  ]
+ },
+ "category": "flip_pair",
+ "note": "pair 5a: ECE allowed | gold keys: P+cgpa+branch | map: P=D20, cgpa=D1, branch=D4"
+}

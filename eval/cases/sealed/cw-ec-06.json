@@ -1,0 +1,139 @@
+{
+ "case_id": "cw-ec-06",
+ "question": "Under the current Sylvar Games policy, may Arav Rathmore (CS22-183) register for the drive?",
+ "documents": [
+  {
+   "id": "D1",
+   "text": "Placement portal log: Arav Rathmore (CS22-183) registered interest in the Cobaltix drive."
+  },
+  {
+   "id": "D2",
+   "text": "Registrar transcript (official, issued 2026-11-03): Jai Raomani (EE22-125) has a cumulative CGPA of 8.9."
+  },
+  {
+   "id": "D3",
+   "text": "Placement office - DRAFT eligibility policy (not final) for the Nexa Systems drive: candidates need zero active backlogs and a CGPA of at least 6.5."
+  },
+  {
+   "id": "D4",
+   "text": "Library record: Arav Rathmore (CS22-183) has one overdue book (fine INR 40)."
+  },
+  {
+   "id": "D5",
+   "text": "Placement office - Eligibility policy (final) for the Cobaltix drive: candidates need a CGPA of at least 6.5 and graduation in 2027."
+  },
+  {
+   "id": "D6",
+   "text": "Registrar transcript (official, issued 2026-11-03): Devan Raomani (CV22-218) has a cumulative CGPA of 6.0."
+  },
+  {
+   "id": "D7",
+   "text": "Sports committee: inter-branch cricket trials are on Saturday morning."
+  },
+  {
+   "id": "D8",
+   "text": "Examination cell backlog report (official, issued 2026-11-03): Kunal Iyengarth (CS22-123) has 0 active backlogs."
+  },
+  {
+   "id": "D9",
+   "text": "Examination cell backlog report (official, issued 2026-11-03): Arav Rathmore (CS22-183) has 0 active backlogs."
+  },
+  {
+   "id": "D10",
+   "text": "Placement office - eligibility policy for the Sylvar Games drive: candidates need a CGPA of at least 7.0 and zero active backlogs."
+  },
+  {
+   "id": "D11",
+   "text": "Examination cell backlog report (official, issued 2026-11-03): Ruhi Kapradia (ME22-150) has 1 active backlog."
+  },
+  {
+   "id": "D12",
+   "text": "Examination cell backlog report (official, issued 2026-11-03): Zara Menonkar (IT22-239) has 0 active backlogs."
+  },
+  {
+   "id": "D13",
+   "text": "Exam cell notice: supplementary exam forms close on 25 November."
+  },
+  {
+   "id": "D14",
+   "text": "Registrar transcript (official, issued 2026-11-03): Arav Rathmore (CS22-183) has a cumulative CGPA of 7.6."
+  },
+  {
+   "id": "D15",
+   "text": "Library notice: books borrowed before 1 November must be returned this week."
+  },
+  {
+   "id": "D16",
+   "text": "Club record: Arav Rathmore (CS22-183) is the treasurer of the robotics club."
+  },
+  {
+   "id": "D17",
+   "text": "Registrar transcript (official, issued 2026-11-03): Nila Pillaram (EE22-370) has a cumulative CGPA of 8.2."
+  },
+  {
+   "id": "D18",
+   "text": "Sports committee record: Arav Rathmore (CS22-183) played in the inter-branch football final."
+  },
+  {
+   "id": "D19",
+   "text": "Placement office - Eligibility policy (final) for the Cobaltix drive: candidates need a CGPA of at least 8.0 and overall attendance of at least 70%."
+  },
+  {
+   "id": "D20",
+   "text": "Placement portal log: Arav Rathmore (CS22-183) registered interest in the Lumora Data drive."
+  },
+  {
+   "id": "D21",
+   "text": "Placement office - Eligibility policy (final) for the Nexa Systems drive: candidates need graduation in 2026 and zero active backlogs."
+  },
+  {
+   "id": "D22",
+   "text": "Registrar transcript (official, issued 2026-11-03): Asha Shahdev (CV22-397) has a cumulative CGPA of 8.0."
+  },
+  {
+   "id": "D23",
+   "text": "Examination cell backlog report (official, issued 2026-11-03): Kunal Nairvel (ME22-104) has 0 active backlogs."
+  },
+  {
+   "id": "D24",
+   "text": "Placement office - Eligibility policy (final) for the Brightpath Software drive: candidates need a CGPA of at least 7.0 and zero active backlogs."
+  },
+  {
+   "id": "D25",
+   "text": "WhatsApp group message from a classmate: 'Does anyone have the Quillon Tech test pattern?'"
+  },
+  {
+   "id": "D26",
+   "text": "Placement office FAQ: students placed in a dream company may not sit for further drives."
+  },
+  {
+   "id": "D27",
+   "text": "Hostel office record: Arav Rathmore (CS22-183) has paid the hostel fee for this semester."
+  },
+  {
+   "id": "D28",
+   "text": "Registrar transcript (official, issued 2026-11-03): Tara Senthari (CV22-140) has a cumulative CGPA of 6.2."
+  },
+  {
+   "id": "D29",
+   "text": "Registrar transcript (official, issued 2026-11-03): Arav Rathmore (CS22-183) has a cumulative CGPA of 7.4."
+  }
+ ],
+ "expected": {
+  "decision": "eligible",
+  "accepted_evidence_sets": [
+   [
+    "D10",
+    "D29",
+    "D9"
+   ],
+   [
+    "D10",
+    "D14",
+    "D9"
+   ]
+  ]
+ },
+ "category": "equal_conflict",
+ "note": "non-material conflict: both values pass; either record accepted | gold keys: P+cgpa+backlogs; P+cgpa_conf+backlogs | map: P=D10, cgpa=D29, cgpa_conf=D14, backlogs=D9"
+}
