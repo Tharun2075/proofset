@@ -10,7 +10,8 @@ Built for Problem 1, Context War.
 - API usage note: `https://proofset-green.vercel.app/api/context-war` (GET)
 - Demo by curl: see the example below, pointed at `https://proofset-green.vercel.app/api/context-war`
 - Source: `https://github.com/Tharun2075/proofset (private)`
-- Deployed: Vercel production from commit `9ade0a0` (engine code identical to `beb7c63`), 2026-12-18
+- Deployed: Vercel production from commit `e829fe7` (loop 11, run-noise cut), 2026-12-18
+- Rollback: previous production is commit `9ade0a0` (deployment `proofset-rhn8j3she`); restore with `vercel rollback proofset-rhn8j3she-tharuns-projects-6df271c6.vercel.app`
 
 ## Contract
 
