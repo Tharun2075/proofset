@@ -1,0 +1,40 @@
+import { createHash } from 'node:crypto';
+
+/** Small LRU-ish cache keyed by a hash of the normalized request. */
+const CACHE_MAX = 500;
+const cache = new Map<string, unknown>();
+
+export function requestKey(x: unknown): string {
+  return createHash('sha256').update(JSON.stringify(x)).digest('hex');
+}
+export function cacheGet<T>(k: string): T | undefined {
+  const v = cache.get(k);
+  if (v !== undefined) {
+    cache.delete(k);
+    cache.set(k, v);
+  }
+  return v as T | undefined;
+}
+export function cacheSet(k: string, v: unknown) {
+  cache.set(k, v);
+  if (cache.size > CACHE_MAX) cache.delete(cache.keys().next().value as string);
+}
+
+/** Per-IP token bucket: RATE_BURST requests, refilled at RATE_PER_MIN per minute. */
+const BURST = Number(process.env.RATE_BURST || 30);
+const PER_MIN = Number(process.env.RATE_PER_MIN || 60);
+const buckets = new Map<string, { tokens: number; at: number }>();
+
+export function takeToken(ip: string, now = Date.now()): boolean {
+  const b = buckets.get(ip) ?? { tokens: BURST, at: now };
+  b.tokens = Math.min(BURST, b.tokens + ((now - b.at) / 60000) * PER_MIN);
+  b.at = now;
+  if (buckets.size > 10000) buckets.clear();
+  if (b.tokens < 1) {
+    buckets.set(ip, b);
+    return false;
+  }
+  b.tokens -= 1;
+  buckets.set(ip, b);
+  return true;
+}

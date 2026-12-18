@@ -1,0 +1,125 @@
+import type { CriterionTrace, EngineAnswer, Doc } from './types';
+import type { Resolved } from './resolve';
+
+export const MAX_IDS = 5;
+
+/**
+ * Smallest family of documents that covers every key. covers: doc id -> keys it proves.
+ * Exhaustive by size (n <= 30 documents, need <= 4 records), ties broken by input order.
+ */
+export function minimalCover(keys: string[], covers: Map<string, Set<string>>, order: string[], limit = MAX_IDS): string[] | null {
+  const need = new Set(keys);
+  if (need.size === 0) return [];
+  const cands = order.filter((id) => {
+    const s = covers.get(id);
+    return s && [...s].some((k) => need.has(k));
+  });
+  const n = cands.length;
+  const pick: number[] = [];
+  const tryK = (k: number, start: number): string[] | null => {
+    if (pick.length === k) {
+      const got = new Set<string>();
+      for (const i of pick) for (const key of covers.get(cands[i])!) got.add(key);
+      return [...need].every((key) => got.has(key)) ? pick.map((i) => cands[i]) : null;
+    }
+    for (let i = start; i < n; i++) {
+      pick.push(i);
+      const r = tryK(k, i + 1);
+      pick.pop();
+      if (r) return r;
+    }
+    return null;
+  };
+  for (let k = 1; k <= Math.min(limit, n); k++) {
+    const r = tryK(k, 0);
+    if (r) return r;
+  }
+  return null;
+}
+
+function uniq(ids: string[]): string[] {
+  return [...new Set(ids)];
+}
+
+export function decide(r: Resolved, docs: Doc[]): EngineAnswer {
+  const order = docs.map((d) => d.id);
+  const pos = new Map(order.map((id, i) => [id, i]));
+  const byOrder = (a: string, b: string) => (pos.get(a) ?? 0) - (pos.get(b) ?? 0);
+
+  const traces: CriterionTrace[] = r.criteria.map((c) => {
+    const fs = r.facts.filter((f) => f.criterion_key === c.key);
+    const meets = uniq(fs.filter((f) => f.status === 'meets').map((f) => f.doc_id)).sort(byOrder);
+    const fails = uniq(fs.filter((f) => f.status === 'fails').map((f) => f.doc_id)).sort(byOrder);
+    const state = fails.length && meets.length ? 'conflict' : fails.length ? 'failed' : meets.length ? 'met' : 'missing';
+    return {
+      key: c.key,
+      description: c.description,
+      policy_doc: c.policy_doc,
+      state,
+      meets,
+      fails,
+      quotes: fs.map((f) => ({ doc_id: f.doc_id, quote: f.quote, status: f.status })),
+    };
+  });
+
+  const policy = r.policies.slice(0, 1);
+  const base = { governing: r.policies, criteria: traces, ignored: r.ignored };
+
+  if (policy.length === 0 || traces.length === 0) {
+    const ev = policy.length ? policy : [];
+    return { ...base, decision: 'insufficient_info', evidence: ev, why: 'No governing final policy with criteria was found.' };
+  }
+
+  // a proven disqualifier is enough (only when the rule itself is final)
+  const failed = traces.filter((t) => t.state === 'failed');
+  if (failed.length && !r.policyUnproven) {
+    const t = failed[0];
+    const proof = t.fails[0];
+    const evidence = uniq([...policy, proof]);
+    return {
+      ...base,
+      decision: 'ineligible',
+      evidence,
+      why: `One proven disqualifier is enough: ${t.description} fails per ${proof}. Nothing else is needed.`,
+    };
+  }
+
+  const allMet = traces.every((t) => t.state === 'met');
+  if (allMet && !r.policyUnproven) {
+    const covers = new Map<string, Set<string>>();
+    for (const t of traces) for (const id of t.meets) {
+      if (!covers.has(id)) covers.set(id, new Set());
+      covers.get(id)!.add(t.key);
+    }
+    // the policy document itself may already state a fact; it is in the set anyway
+    const pre = covers.get(policy[0]);
+    const rest = traces.map((t) => t.key).filter((k) => !pre?.has(k));
+    const cover = minimalCover(rest, covers, order, MAX_IDS - 1);
+    if (cover) {
+      const evidence = uniq([...policy, ...cover]);
+      return {
+        ...base,
+        decision: 'eligible',
+        evidence,
+        why: `Policy ${policy[0]} plus ${cover.length} record(s) prove all ${traces.length} criteria; no smaller set does.`,
+      };
+    }
+  }
+
+  // insufficient: show the policy plus what conflicts (or the partial proof we do have)
+  const conflicts = traces.filter((t) => t.state === 'conflict');
+  const missing = traces.filter((t) => t.state === 'missing');
+  let extra: string[];
+  if (conflicts.length) {
+    extra = uniq(conflicts.flatMap((t) => [t.meets[0], t.fails[0]]));
+  } else {
+    extra = uniq(traces.filter((t) => t.state === 'met').map((t) => t.meets[0]));
+  }
+  const evidence = uniq([...policy, ...extra]).slice(0, MAX_IDS);
+  const why = r.policyUnproven
+    ? 'Only a draft policy exists, so no rule is proven.'
+    : conflicts.length
+      ? `Records of equal authority conflict on ${conflicts.map((t) => t.key).join(', ')}.`
+      : `No record proves ${missing.map((t) => t.key).join(', ')}.`;
+  return { ...base, decision: 'insufficient_info', evidence, why };
+}
