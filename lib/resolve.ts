@@ -11,8 +11,6 @@ export interface Resolved {
   ignored: Ignored[];
   /** record id -> notices that withdrew a correction of it, so its own value stands again (cite with it) */
   restoredBy: Record<string, string[]>;
-  /** criterion key -> official documents that show its value or threshold is pending / not on file */
-  gaps: Record<string, string[]>;
 }
 
 /** a fact that actually states a value (not just "remains as issued") */
@@ -28,9 +26,6 @@ export function unitMismatch(f: Fact, c: Criterion | undefined): boolean {
   const pct = (x: number) => x > 10 && x <= 100;
   return (small(t) && pct(v)) || (pct(t) && small(v));
 }
-
-/** words that say a value or threshold is not there yet */
-const PENDING = /pending|withheld|not (yet )?(been )?(issued|on file|available|received|released|declared|placed)|awaited|no (official )?[\w -]{0,40}(certificate|count|percentage|value|result|record|level|cut-?off|threshold)[\w ]{0,20}(issued|on file|available)|unverified|under (review|verification)/i;
 
 const POLICY_KINDS = new Set(['final_policy', 'draft_policy']);
 const RECORD_KINDS = new Set(['official_record', 'official_correction']);
@@ -186,9 +181,7 @@ export function resolve(ex: Extraction, docs: Doc[]): Resolved {
         continue;
       }
     }
-    // "pending / withheld / not issued" with no value proves neither way: missing evidence, not a disqualifier
-    const pendingOnly = f.value_number === null && f.value_bool === null && PENDING.test(`${f.value_text} ${f.quote}`);
-    facts.push({ ...f, status: pendingOnly ? 'unknown' : judgeFact(f, c) });
+    facts.push({ ...f, status: judgeFact(f, c) });
   }
 
   // records whose facts all got replaced and that prove nothing now
@@ -201,25 +194,9 @@ export function resolve(ex: Extraction, docs: Doc[]): Resolved {
     }
   }
 
-  // documents that show a gap (pending / withheld / not on file): never messages, drafts, other students, replaced records
-  const gaps: Record<string, string[]> = {};
-  const gapFacts = [
-    ...(ex.gaps ?? []),
-    ...ex.facts.filter((f) => f.value_number === null && f.value_bool === null && PENDING.test(`${f.value_text} ${f.quote}`)),
-  ];
-  for (const g of gapFacts) {
-    const m = meta.get(g.doc_id);
-    if (!m || !byKey.has(g.criterion_key)) continue;
-    if (m.kind === 'unofficial_message' || m.kind === 'draft_policy' || policies.includes(m.id)) continue;
-    if (RECORD_KINDS.has(m.kind) && !m.about_target_student) continue;
-    if (fullySuperseded.has(m.id)) continue;
-    gaps[g.criterion_key] = [...new Set([...(gaps[g.criterion_key] ?? []), m.id])];
-  }
-
   return {
     policies,
     policyUnproven,
-    gaps,
     criteria: uniqCriteria,
     facts,
     ignored: [...ignored].map(([id, reason]) => ({ id, reason })),
