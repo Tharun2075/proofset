@@ -25,9 +25,9 @@ const BURST = Number(process.env.RATE_BURST || 30);
 const PER_MIN = Number(process.env.RATE_PER_MIN || 60);
 const buckets = new Map<string, { tokens: number; at: number }>();
 
-export function takeToken(ip: string, now = Date.now()): boolean {
-  const b = buckets.get(ip) ?? { tokens: BURST, at: now };
-  b.tokens = Math.min(BURST, b.tokens + ((now - b.at) / 60000) * PER_MIN);
+export function takeToken(ip: string, now = Date.now(), burst = BURST, perMin = PER_MIN): boolean {
+  const b = buckets.get(ip) ?? { tokens: burst, at: now };
+  b.tokens = Math.min(burst, b.tokens + ((now - b.at) / 60000) * perMin);
   b.at = now;
   buckets.delete(ip); // re-insert below so Map order = least recently seen first
   while (buckets.size >= 10000) buckets.delete(buckets.keys().next().value as string);

@@ -7,6 +7,8 @@ import { fallbackAnswer } from '@/lib/validate';
 export const runtime = 'nodejs';
 export const dynamic = 'force-dynamic';
 const MAX_BODY = 1_000_000;
+const GLOBAL_BURST = Number(process.env.RATE_GLOBAL_BURST || 120);
+const GLOBAL_PER_MIN = Number(process.env.RATE_GLOBAL_PER_MIN || 240);
 
 export const maxDuration = 30;
 
@@ -37,11 +39,13 @@ export async function POST(req: NextRequest) {
   // x-real-ip is set by the Vercel edge; otherwise trust only the right-most XFF hop (added by our own proxy).
   const xff = (req.headers.get('x-forwarded-for') || '').split(',').map((s) => s.trim()).filter(Boolean);
   const ip = req.headers.get('x-real-ip') || xff[xff.length - 1] || 'local';
-  if (!takeToken(ip)) return json({ error: 'rate limited, retry in a few seconds' }, 429);
+  // global bucket caps model spend even if per-IP keys are spoofed (Vercel overwrites x-real-ip, so spoofing needs a proxy chain)
+  if (!takeToken('*global*', Date.now(), GLOBAL_BURST, GLOBAL_PER_MIN) || !takeToken(ip)) return json({ error: 'rate limited, retry in a few seconds' }, 429);
 
   let body: unknown;
   try {
-    const raw = await req.text();
+    if (Number(req.headers.get('content-length') || 0) > MAX_BODY) return json({ error: `body over ${MAX_BODY} bytes` }, 413);
+    const raw = await req.text(); // Vercel also caps function bodies at 4.5 MB before we get here
     if (raw.length > MAX_BODY) return json({ error: `body over ${MAX_BODY} bytes` }, 413);
     body = JSON.parse(raw);
   } catch {
