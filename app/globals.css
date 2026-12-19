@@ -78,12 +78,14 @@ small { color: var(--muted); font-size: 14px; }
 
 /* Result */
 .result { margin-top: 24px; display: grid; gap: 24px; }
-.verdict { padding: 28px; display: grid; grid-template-columns: 48px 1fr; gap: 4px 16px; align-items: start; animation: verdict-in 180ms ease-out; }
-.verdict-mark { width: 48px; height: 48px; border-radius: 50%; display: grid; place-items: center; background: var(--warn); margin-top: 4px; }
+.verdict { padding: 24px 28px 12px; display: grid; grid-template-columns: 48px 1fr; gap: 4px 16px; align-items: start; animation: verdict-in 180ms ease-out; }
+.verdict-mark { grid-column: 1; align-self: center; width: 48px; height: 48px; border-radius: 50%; display: grid; place-items: center; background: var(--warn); }
 .verdict.eligible .verdict-mark { background: var(--success); }
 .verdict.ineligible .verdict-mark { background: var(--error); }
 .verdict-mark svg { fill: none; stroke: var(--bg); stroke-width: 4; stroke-linecap: round; stroke-linejoin: round; }
-.verdict-body { min-width: 0; }
+.verdict-body { display: contents; }
+.verdict-body > * { grid-column: 1 / -1; min-width: 0; }
+.verdict-body > .decision { grid-column: 2; align-self: center; margin-bottom: 4px; }
 .decision { font-size: 48px; font-weight: 700; letter-spacing: -0.01em; margin: 0 0 12px; scroll-margin-top: 56px; }
 .decision.eligible { color: var(--success); }
 .decision.ineligible { color: var(--error); }
@@ -93,8 +95,8 @@ small { color: var(--muted); font-size: 14px; }
 .proved .pill { font-size: 15px; padding: 2px 10px; margin: 0; }
 .meta { display: flex; flex-wrap: wrap; gap: 4px 12px; font-size: 14px; color: var(--muted); margin: 0; }
 .note { margin: 10px 0 0; font-size: 14px; color: var(--muted); }
-.raw { margin-top: 12px; font-size: 14px; }
-.raw summary { cursor: pointer; color: var(--muted); width: fit-content; padding: 12px 0; min-height: 44px; }
+.raw { margin-top: 4px; font-size: 14px; }
+.raw summary { cursor: pointer; color: var(--muted); width: fit-content; padding: 0; min-height: 44px; display: flex; align-items: center; }
 .raw pre { margin: 0; padding: 12px; background: var(--bg); border: 1px solid var(--line); border-radius: 8px; color: var(--ink); white-space: pre-wrap; word-break: break-word; font-size: 14px; }
 @keyframes verdict-in { from { opacity: 0; } to { opacity: 1; } }
 
@@ -132,10 +134,32 @@ small { color: var(--muted); font-size: 14px; }
   h1 { font-size: 32px; }
   .doc, .quote { grid-template-columns: 44px 1fr; }
   .decision { font-size: 36px; }
-  .verdict { padding: 20px; gap: 4px 12px; }
+  .verdict { padding: 16px 20px 8px; gap: 4px 12px; }
   .decision { scroll-margin-top: 40px; }
   textarea { min-height: 200px; }
   .samples { grid-template-columns: 1fr; }
+}
+@media (max-width: 400px) {
+  .proved-label { flex-basis: 100%; margin-right: 0; }
+}
+@media (min-width: 1800px) {
+  body { font-size: 18px; }
+  main { max-width: 1240px; }
+  h1 { font-size: 46px; }
+  h3 { font-size: 22px; }
+  .steps li { font-size: 17px; }
+  .decision { font-size: 54px; }
+  textarea { font-size: 16px; }
+  .label, .help, small, .meta, .note, .raw, .reason, .pending-steps, .quote, .raw pre, .foot { font-size: 16px; }
+  .pill, .proved .pill, .state { font-size: 15px; }
+}
+@media (min-width: 2400px) {
+  body { font-size: 20px; }
+  main { max-width: 1440px; }
+  h1 { font-size: 52px; }
+  .decision { font-size: 60px; }
+  .steps li { font-size: 19px; }
+  .label, .help, small, .meta, .note, .raw, .reason, .pending-steps, .quote, .raw pre, .foot, textarea { font-size: 18px; }
 }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
