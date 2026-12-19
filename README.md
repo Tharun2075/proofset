@@ -23,8 +23,8 @@ ProofSet answers "is this student eligible?" from a packet of messy records and 
 
 ## Deploy record
 
-- Production: https://proofset-green.vercel.app = commit `04d650f006f82cf7c29b0745c349ba4eb08ef5af` (deployment `proofset-iy2ug3zdi`, promoted from preview `proofset-64cr01mt9`; B9 correction chains + scale guard).
-- Rollback: previous production is commit `742151ac5875e0d7ac8fb66d9c3df7ea557ff7ad` (deployment `proofset-28147ob9x`); restore with `vercel rollback proofset-28147ob9x-tharuns-projects-6df271c6.vercel.app` (older: `d9a667e` = `proofset-5qo9m8jqo`, `e829fe7` = `proofset-ellnrtmrd`, `9ade0a0` = `proofset-rhn8j3she`)
+- Production: https://proofset-green.vercel.app = commit `4f78d5197060d9bdd58b02f908cfbe0901549904` (deployment `proofset-pl0ykzap1`, promoted from preview `proofset-kynspne68`; B12 missing-fact gap citation).
+- Rollback: previous production is commit `04d650f006f82cf7c29b0745c349ba4eb08ef5af` (deployment `proofset-iy2ug3zdi`); restore with `vercel rollback proofset-iy2ug3zdi-tharuns-projects-6df271c6.vercel.app` (older: `742151a` = `proofset-28147ob9x`, `d9a667e` = `proofset-5qo9m8jqo`, `e829fe7` = `proofset-ellnrtmrd`, `9ade0a0` = `proofset-rhn8j3she`)
 - Uptime check for the chair (not installed): `*/15 * * * * cd <repo> && scripts/watch.sh >> ~/.workflow/logs/proofset-watch.log || cf-watch send "proofset prod check FAIL"` (cron), or a launchd StartInterval 900 job running the same line; about 1-2 US cents per run
 
 ## Contract
