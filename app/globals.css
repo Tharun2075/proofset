@@ -75,6 +75,7 @@ small { color: var(--muted); font-size: 14px; }
 /* Run all samples */
 .batch-row { margin: 0 0 20px; }
 .batch { margin-top: 24px; }
+.batch .sub { font-size: 20px; margin-bottom: 4px; }
 .batch-sum { margin: 0 0 8px; }
 .table-wrap { overflow-x: auto; border: 1px solid var(--line); border-radius: 8px; }
 .results { width: 100%; min-width: 560px; border-collapse: collapse; font-size: 15px; }

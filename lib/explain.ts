@@ -8,10 +8,12 @@ import type { EngineAnswer } from './types';
 const MAX_ASIDE = 3;
 
 const tidy = (s: string) => s.trim().replace(/[.;:,\s]+$/g, '');
+/** Mid-sentence use: "Minimum CGPA" -> "minimum CGPA", but never "CGPA" -> "cGPA". */
+const lower = (s: string) => (/^[A-Z][a-z]/.test(s) ? s[0].toLowerCase() + s.slice(1) : s);
 const ids = (a: string[]) => a.join(', ');
 
 function criterionPhrase(c: EngineAnswer['criteria'][number]): string {
-  const what = tidy(c.description || c.key);
+  const what = lower(tidy(c.description || c.key));
   if (c.state === 'met') return `${what} is met (${ids(c.meets)})`;
   if (c.state === 'failed') return `${what} is not met (${ids(c.fails)})`;
   if (c.state === 'conflict') return `${what} is in conflict (${ids(c.meets)} say met, ${ids(c.fails)} say not met)`;

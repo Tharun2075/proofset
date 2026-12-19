@@ -12,6 +12,7 @@ describe('explain (built from the trace, no model)', () => {
     const s = explain('engine+agree', trace(0, DEMO_EX));
     expect(s).toContain('the final policy D1');
     expect(s).toMatch(/CGPA at least 7\.0 is met \(D3\)/);
+    expect(explain('engine', { ...trace(0, DEMO_EX), criteria: [{ ...trace(0, DEMO_EX).criteria[0], description: 'Minimum CGPA of 7.0' }] })).toContain('minimum CGPA of 7.0 is met');
     expect(s).toMatch(/zero active backlogs is met \(D5\)/);
     expect(s).toContain('Set aside:');
     expect(s).toContain('D2 (');

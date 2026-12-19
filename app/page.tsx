@@ -267,7 +267,7 @@ export default function Home() {
 
       {rows.length > 0 && (
         <section className="card batch" aria-labelledby="batch-h">
-          <h3 id="batch-h">All samples vs expected</h3>
+          <h2 id="batch-h" className="sub">All samples vs expected</h2>
           <p className="reason batch-sum">
             {batch ? `Running sample ${Math.min(doneCount + 1, SAMPLES.length)} of ${SAMPLES.length}…` : `${matches} of ${SAMPLES.length} match the expected answer.`}
           </p>
