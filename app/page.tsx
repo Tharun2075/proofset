@@ -1,5 +1,5 @@
 'use client';
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { SAMPLES } from '@/lib/samples';
 import { parseRecords } from './records';
 
@@ -16,7 +16,7 @@ type Trace = {
 type Reply = { decision: string; evidence: string[]; trace?: Trace; cached?: boolean; error?: string };
 
 const LABEL: Record<string, string> = { eligible: 'Eligible', ineligible: 'Ineligible', insufficient_info: 'Insufficient information' };
-const STATE: Record<string, string> = { met: 'met', failed: 'fails', conflict: 'conflict', missing: 'no proof' };
+const STATE: Record<string, string> = { met: 'Met', failed: 'Fails', conflict: 'Conflict', missing: 'No proof' };
 const NO_MODEL = new Set(['fallback', 'kill', 'rate-limited']);
 const SOURCE: Record<string, string> = {
   'engine+agree': 'Rule engine, confirmed by a second model',
@@ -84,13 +84,25 @@ export default function Home() {
   const [mode, setMode] = useState<'json' | 'paste'>('json');
   const [question, setQuestion] = useState(SAMPLES[0].body.question);
   const [records, setRecords] = useState(SAMPLES[0].body.documents.map((d) => `${d.id}: ${d.text}`).join('\n'));
+  const [errAt, setErrAt] = useState('');
+  const [picked, setPicked] = useState(SAMPLES[0].body.case_id);
+  const headRef = useRef<HTMLHeadingElement>(null);
 
   function loadSample(body: (typeof SAMPLES)[number]['body']) {
     setText(JSON.stringify(body, null, 2));
     setQuestion(body.question);
     setRecords(body.documents.map((d) => `${d.id}: ${d.text}`).join('\n'));
+    setPicked(body.case_id);
     setReply(null); setErr('');
   }
+
+  // Land on the answer: scroll the verdict into view and move focus to it.
+  useEffect(() => {
+    if (!reply) return;
+    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    headRef.current?.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' });
+    headRef.current?.focus({ preventScroll: true });
+  }, [reply]);
 
   useEffect(() => {
     if (!busy) return;
@@ -100,6 +112,8 @@ export default function Home() {
 
   async function run() {
     setErr(''); setReply(null);
+    // Validation errors below belong to the field being run; server errors belong to no field.
+    setErrAt(mode === 'json' ? 'json' : question.trim() ? 'recs' : 'q');
     let payload = text;
     if (mode === 'paste') {
       const docs = parseRecords(records);
@@ -123,7 +137,7 @@ export default function Home() {
       if (!r.ok) throw new Error(j.error ? `The server could not read this packet: ${j.error}.` : `HTTP ${r.status}`);
       setRan(docsOf(payload)); setReply(j);
     } catch (e) {
-      setErr((e as Error).message);
+      setErrAt(''); setErr((e as Error).message);
     } finally {
       setBusy(false);
     }
@@ -142,6 +156,10 @@ export default function Home() {
   const elapsed = busy ? Math.max(0, Math.round((tick - started) / 1000)) : 0;
   const note = sourceNote(src);
 
+  const errField = err ? errAt : '';
+  const invalid = (f: string) => (errField === f ? { 'aria-invalid': true as const, 'aria-describedby': 'run-err' } : {});
+  const live = busy ? 'Running' : reply ? `Decision: ${LABEL[reply.decision] ?? reply.decision}` : '';
+
   return (
     <main>
       <h1>Proof<span className="mark">Set</span></h1>
@@ -150,84 +168,129 @@ export default function Home() {
         and cites the smallest set of documents that proves the answer.
       </p>
 
-      <section aria-label="How it decides" style={{ margin: '0 0 24px' }}>
+      <section aria-label="How it decides" className="how">
         <span className="label">How it decides</span>
-        <ol style={{ listStyle: 'none', padding: 0, margin: '8px 0 0', display: 'grid', gap: 8, gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))' }}>
+        <ol className="steps">
           {STEPS.map((step, i) => (
-            <li key={i} className="reason" style={{ background: 'var(--surface)', border: '1px solid var(--line)', borderRadius: 8, padding: '8px 12px', color: 'var(--ink)' }}>
-              <span className="id mono">{i + 1}</span> {step}
+            <li key={i}>
+              <span className="step-n" aria-hidden="true">{i + 1}</span>
+              <span>{step}</span>
             </li>
           ))}
         </ol>
       </section>
 
       <section className="card">
-        <div className="row">
-          <span className="label">Samples (fictional)</span>
+        <span className="label" id="samples-label">Samples (fictional)</span>
+        <div className="samples" role="group" aria-labelledby="samples-label">
           {SAMPLES.map((s, i) => (
-            <button key={i} title={s.name} onClick={() => loadSample(s.body)}>
+            <button key={i} className="sample" title={s.name} aria-pressed={picked === s.body.case_id} onClick={() => loadSample(s.body)}>
               {SAMPLE_LABEL[s.body.case_id] ?? s.body.case_id}
             </button>
           ))}
         </div>
-        <div className="row" role="tablist" aria-label="Input format" style={{ marginTop: 12 }}>
+        <div className="tabs" role="tablist" aria-label="Input format">
           {(['json', 'paste'] as const).map((m) => (
-            <button key={m} role="tab" aria-selected={mode === m} onClick={() => {
+            <button key={m} className="tab" role="tab" aria-selected={mode === m} onClick={() => {
               if (m === 'paste' && mode === 'json' && docsOf(text).length) {
                 setQuestion(questionOf(text)); setRecords(docsOf(text).map((d) => `${d.id}: ${d.text}`).join('\n'));
               }
               setMode(m); setErr('');
-            }}
-              style={mode === m ? { borderColor: 'var(--accent)', background: 'var(--tint)', fontWeight: 600 } : undefined}>
+            }}>
               {m === 'paste' ? 'Paste records' : 'JSON'}
             </button>
           ))}
         </div>
         {mode === 'json' ? (
-          <textarea aria-label="Case JSON" value={text} onChange={(e) => setText(e.target.value)} spellCheck={false}
+          <textarea aria-label="Case JSON" value={text} onChange={(e) => setText(e.target.value)} spellCheck={false} {...invalid('json')}
             placeholder='{"case_id": "C-1", "question": "Is ... eligible for ...?", "documents": [{"id": "D1", "text": "..."}]}' />
         ) : (
           <>
-            <label className="label" htmlFor="q" style={{ display: 'block', marginTop: 12 }}>Question</label>
-            <input id="q" value={question} onChange={(e) => setQuestion(e.target.value)} placeholder="Is Asha eligible for the Nexa drive?"
-              style={{ width: '100%', boxSizing: 'border-box', font: 'inherit', padding: '8px 12px', borderRadius: 8, border: '1px solid var(--line)', background: 'var(--bg)', color: 'var(--ink)', marginTop: 4 }} />
-            <label className="label" htmlFor="recs" style={{ display: 'block', marginTop: 12 }}>Records</label>
-            <textarea id="recs" value={records} onChange={(e) => setRecords(e.target.value)} spellCheck={false} style={{ marginTop: 4 }}
+            <label className="label field-label" htmlFor="q">Question</label>
+            <input id="q" className="field" value={question} onChange={(e) => setQuestion(e.target.value)} {...invalid('q')}
+              placeholder="Is Asha eligible for the Nexa drive?" />
+            <label className="label field-label" htmlFor="recs">Records</label>
+            <textarea id="recs" className="recs" value={records} onChange={(e) => setRecords(e.target.value)} spellCheck={false} {...invalid('recs')}
               placeholder={'D1: Nexa final policy: CGPA at least 7.0 and zero active backlogs.\nD2: Registrar transcript: Asha CGPA 7.2.'} />
-            <small style={{ display: 'block', marginBottom: 12 }}>One record per line, starting with its ID, like &ldquo;D1: text&rdquo;. Without IDs, leave a blank line between records and they are numbered D1, D2, ...</small>
+            <small className="help">One record per line, starting with its ID, like &ldquo;D1: text&rdquo;. Without IDs, leave a blank line between records and they are numbered D1, D2, ...</small>
           </>
         )}
         <div className="row">
           <button className="primary" onClick={run} disabled={busy}>{busy ? `Running… ${elapsed} s` : 'Run'}</button>
-          <small aria-live="polite">{busy ? 'Reading the packet, applying the rules, cross-checking (usually 5-15 s)' : 'POST /api/context-war'}</small>
+          <small>{busy ? 'Reading the packet, applying the rules, cross-checking (usually 5-15 s)' : 'Uses fictional records. Takes 5-15 s.'}</small>
         </div>
-        {err && <p className="err" role="alert">{err}</p>}
+        {err && (
+          <p id="run-err" className="err" role="alert">
+            <svg className="ico err-ico" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true">
+              <circle cx="8" cy="8" r="6.5" /><path d="M8 4.5v4.2M8 11.2v.3" />
+            </svg>
+            <span>{err}</span>
+          </p>
+        )}
       </section>
+
+      <p className="sr-only" aria-live="polite">{live}</p>
+
+      {busy && (
+        <section className="card pending" aria-busy="true">
+          <h3>Working on it: {elapsed} s</h3>
+          <ol className="pending-steps">
+            {STEPS.map((step, i) => <li key={i}>{step}</li>)}
+          </ol>
+          <p className="meta">Usually 5-15 s.</p>
+        </section>
+      )}
 
       {reply && (
         <div className="result">
           {noModel && (
             <div className="banner" role="status">
-              <strong>Fallback answer.</strong>{' '}
-              {src === 'rate-limited'
-                ? 'Too many requests right now, so the no-model fallback answered. Try again in a few seconds.'
-                : 'The models did not answer in time, so a simple no-model rule answered. It is in the right shape but less reliable, and there is no proof trace.'}
+              <svg className="ico warn-ico" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true">
+                <circle cx="8" cy="8" r="6.5" /><path d="M8 4.5v4.2M8 11.2v.3" />
+              </svg>
+              <span>
+                <strong>Fallback answer.</strong>{' '}
+                {src === 'rate-limited'
+                  ? 'Too many requests right now, so the no-model fallback answered. Try again in a few seconds.'
+                  : 'The models did not answer in time, so a simple no-model rule answered. It is in the right shape but less reliable, and there is no proof trace.'}
+              </span>
             </div>
           )}
 
-          <section className="card">
-            <span className="label">Decision</span>
-            <h2 className={`decision ${reply.decision}`}>{LABEL[reply.decision] ?? reply.decision}</h2>
-            <small className="mono">
-              evidence {JSON.stringify(reply.evidence)} · {src ? SOURCE[src] ?? src : '-'} · {reply.cached ? 'cached' : t?.ms != null ? `${t.ms} ms` : '-'}
-            </small>
-            {note && <p className="note">{note}</p>}
+          <section className={`card verdict ${reply.decision}`}>
+            <span className="verdict-mark" aria-hidden="true">
+              <svg viewBox="0 0 48 48" width="48" height="48">
+                {reply.decision === 'eligible' && <path d="M14 25l7 7 13-15" />}
+                {reply.decision === 'ineligible' && <path d="M16 16l16 16M32 16L16 32" />}
+                {reply.decision !== 'eligible' && reply.decision !== 'ineligible' && (
+                  <path d="M18 18.5a6 6 0 1 1 8.4 5.5c-1.6.7-2.4 1.8-2.4 3.5v1.5M24 34v.5" />
+                )}
+              </svg>
+            </span>
+            <div className="verdict-body">
+              <h2 ref={headRef} tabIndex={-1} className={`decision ${reply.decision}`}>{LABEL[reply.decision] ?? reply.decision}</h2>
+              <p className="proved">
+                <span className="proved-label">Proved by</span>
+                {reply.evidence.length
+                  ? reply.evidence.map((id) => <span key={id} className="id mono pill">{id}</span>)
+                  : <span className="reason">No record proves it</span>}
+              </p>
+              <p className="meta">
+                {src && <span>{SOURCE[src] ?? src}</span>}
+                <span>{reply.cached ? 'Cached answer' : t?.ms != null ? `${(t.ms / 1000).toFixed(1)} s` : ''}</span>
+              </p>
+              {note && <p className="note">{note}</p>}
+              <details className="raw">
+                <summary>API answer</summary>
+                <pre className="mono">{JSON.stringify({ decision: reply.decision, evidence: reply.evidence })}</pre>
+              </details>
+            </div>
           </section>
 
           {criteria.length > 0 && (
             <section className="card">
               <h3>Proof trace</h3>
-              <p className="reason" style={{ margin: '4px 0 8px' }}>
+              <p className="reason rules">
                 Rules from {governing.length ? governing.map((g) => <span key={g} className="id mono pill">{g}</span>) : 'the final policy'}
                 {governing[0] && textOf.get(governing[0]) ? <> &ldquo;{textOf.get(governing[0])}&rdquo;</> : null}
               </p>
@@ -257,7 +320,7 @@ export default function Home() {
           </section>
 
           {ignoredList.length > 0 && (
-            <section className="card">
+            <section className="card quiet">
               <h3>Set aside</h3>
               {ignoredList.map((x) => (
                 <div className="doc dropped" key={x.id}>
@@ -270,7 +333,7 @@ export default function Home() {
           )}
 
           {notNeeded.length > 0 && (
-            <section className="card">
+            <section className="card quiet">
               <h3>Not needed</h3>
               {notNeeded.map((d) => (
                 <div className="doc spare" key={d.id}>
@@ -284,17 +347,15 @@ export default function Home() {
 
           <section className="why">
             <span className="label">Why these and not more</span>
-            <p style={{ margin: '4px 0 0' }}>{t?.trace?.why ? plainWhy(t.trace.why, criteria) : (noModel ? 'Fallback answer: the reasoning engine was not available for this run.' : 'The cross-check model answered; the rule engine had no full reading of this packet.')}</p>
+            <p>{t?.trace?.why ? plainWhy(t.trace.why, criteria) : (noModel ? 'Fallback answer: the reasoning engine was not available for this run.' : 'The cross-check model answered; the rule engine had no full reading of this packet.')}</p>
           </section>
         </div>
       )}
 
-      <footer className="reason" style={{ marginTop: 40, paddingTop: 16, borderTop: '1px solid var(--line)' }}>
-        <a href={REPO} style={{ color: 'var(--accent)' }}>Source</a>
-        {' · '}
-        <a href={`${REPO}/blob/main/PROMPTS.md`} style={{ color: 'var(--accent)' }}>How it was built (PROMPTS.md)</a>
-        {' · '}
-        API: <span className="mono">POST /api/context-war</span>
+      <footer className="foot">
+        <a href={REPO}>Source</a>
+        <a href={`${REPO}/blob/main/PROMPTS.md`}>How it was built (PROMPTS.md)</a>
+        <span>API: <span className="mono">POST /api/context-war</span></span>
       </footer>
     </main>
   );
