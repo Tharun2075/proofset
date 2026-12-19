@@ -64,6 +64,13 @@ export function decide(r: Resolved, docs: Doc[]): EngineAnswer {
 
   const policy = r.policies.slice(0, 1);
   const base = { governing: r.policies, criteria: traces, ignored: r.ignored };
+  // statement: "the smallest set of records that proves your answer": cite the final policy that states the rule
+  // the answer rests on (an addendum adding a rule is that rule's proof); several rules -> each one's policy
+  const rulesOf = (ts: CriterionTrace[]): string[] => {
+    if (r.policyUnproven) return policy;
+    const own = uniq(ts.map((t) => t.policy_doc).filter((id) => r.policies.includes(id))).sort(byOrder);
+    return own.length ? own : policy;
+  };
 
   if (policy.length === 0 || traces.length === 0) {
     const ev = policy.length ? policy : [];
@@ -76,7 +83,7 @@ export function decide(r: Resolved, docs: Doc[]): EngineAnswer {
   if (failed.length && !r.policyUnproven) {
     const t = failed[0];
     const proof = t.fails[0];
-    const evidence = uniq([...policy, proof, ...(r.restoredBy?.[proof] ?? [])]).slice(0, MAX_IDS);
+    const evidence = uniq([...rulesOf([t]), proof, ...(r.restoredBy?.[proof] ?? [])]).slice(0, MAX_IDS);
     return {
       ...base,
       decision: 'ineligible',
@@ -92,17 +99,23 @@ export function decide(r: Resolved, docs: Doc[]): EngineAnswer {
       if (!covers.has(id)) covers.set(id, new Set());
       covers.get(id)!.add(t.key);
     }
-    // the policy document itself may already state a fact; it is in the set anyway
-    const pre = covers.get(policy[0]);
-    const rest = traces.map((t) => t.key).filter((k) => !pre?.has(k));
-    const cover = minimalCover(rest, covers, order, MAX_IDS - 1);
+    // the policy documents themselves may already state a fact; they are in the set anyway
+    const coverWith = (rules: string[]) => {
+      const pre = new Set(rules.flatMap((id) => [...(covers.get(id) ?? [])]));
+      const rest = traces.map((t) => t.key).filter((k) => !pre.has(k));
+      return minimalCover(rest, covers, order, MAX_IDS - rules.length);
+    };
+    // every rule's policy when it fits in five ids; otherwise the main policy alone (never lose the decision to the cap)
+    let rules = rulesOf(traces);
+    let cover = coverWith(rules);
+    if (!cover && rules.length > 1) cover = coverWith((rules = policy));
     if (cover) {
-      const evidence = uniq([...policy, ...cover, ...cover.flatMap((id) => r.restoredBy?.[id] ?? [])]).slice(0, MAX_IDS);
+      const evidence = uniq([...rules, ...cover, ...cover.flatMap((id) => r.restoredBy?.[id] ?? [])]).slice(0, MAX_IDS);
       return {
         ...base,
         decision: 'eligible',
         evidence,
-        why: `Policy ${policy[0]} plus ${cover.length} record(s) prove all ${traces.length} criteria; no smaller set does.`,
+        why: `Policy ${rules.join(" + ")} plus ${cover.length} record(s) prove all ${traces.length} criteria; no smaller set does.`,
       };
     }
   }
@@ -111,9 +124,12 @@ export function decide(r: Resolved, docs: Doc[]): EngineAnswer {
   const conflicts = traces.filter((t) => t.state === 'conflict');
   const missing = traces.filter((t) => t.state === 'missing');
   let extra: string[];
+  let rules = policy;
   if (conflicts.length) {
+    rules = rulesOf(conflicts);
     extra = uniq(conflicts.flatMap((t) => [t.meets[0], t.fails[0]]));
   } else {
+    rules = rulesOf(missing);
     // statement: "flag missing evidence" with the smallest set that proves it: the rule plus the record(s)
     // that show the value or threshold is pending / not on file; records proving the other criteria prove nothing here
     const shows = new Set<string>();
@@ -122,9 +138,13 @@ export function decide(r: Resolved, docs: Doc[]): EngineAnswer {
     }
     extra = [...shows].sort(byOrder).slice(0, MAX_IDS - 1);
     // nothing on file shows the gap: fall back to the partial proof we do have (the rule plus the met records)
-    if (extra.length === 0) extra = uniq(traces.filter((t) => t.state === 'met').map((t) => t.meets[0]));
+    if (extra.length === 0) {
+      const met = traces.filter((t) => t.state === 'met');
+      rules = rulesOf([...missing, ...met]);
+      extra = uniq(met.map((t) => t.meets[0]));
+    }
   }
-  const evidence = uniq([...policy, ...extra]).slice(0, MAX_IDS);
+  const evidence = uniq([...rules, ...extra]).slice(0, MAX_IDS);
   const why = r.policyUnproven
     ? 'Only a draft policy exists, so no rule is proven.'
     : conflicts.length
