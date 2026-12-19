@@ -8,7 +8,7 @@
   curl -s https://proofset-green.vercel.app/api/context-war -H 'content-type: application/json' -d '{"case_id":"DEMO-1","question":"Is Asha eligible for the Nexa drive?","documents":[{"id":"D1","text":"Nexa final policy: CGPA at least 7.0 and zero active backlogs."},{"id":"D2","text":"DRAFT Nexa policy: CGPA at least 7.5."},{"id":"D3","text":"Registrar transcript: Asha CGPA 7.2."},{"id":"D4","text":"Chat: someone said Asha has a backlog."},{"id":"D5","text":"Exam cell: Asha has no active backlogs."}]}'
   # -> {"case_id":"DEMO-1","decision":"eligible","evidence":["D1","D3","D5"]}
   ```
-- **Deployed commit:** `04d650f006f82cf7c29b0745c349ba4eb08ef5af` (Vercel production, deployment `proofset-iy2ug3zdi`, 2026-12-18). Later commits on `main` change docs only.
+- **Deployed commit:** `4f78d5197060d9bdd58b02f908cfbe0901549904` (Vercel production, deployment `proofset-pl0ykzap1`, 2026-12-19). Later commits on `main` change docs only.
 - **One-command eval** (91 fictional held-out cases, stdlib Python, ~15 min): `npm run holdout -- https://proofset-green.vercel.app/api/context-war`. Last report: `eval/reports/` (`last-sealed.json`: SEALED 100.0 on 41 cases, run on the preview of the deployed commit).
 - **Source:** https://github.com/Tharun2075/proofset . How it was built, with the verbatim prompts and the failing cases we fixed: [PROMPTS.md](PROMPTS.md).
 
@@ -77,7 +77,7 @@ Measured on the 4 samples (round 1): all at 100 points, p50 6.2 s, max 8.3 s; a 
 
 ## Pre-built
 
-Pre-built: none; built after kickoff 2026-12-18T14:30Z.
+Pre-built: none; all code in this repo was written after kickoff 2026-12-18T14:30Z. Open-source libraries used as-is (licences unchanged): Next.js, React, @anthropic-ai/sdk, zod (see package.json).
 
 ## Data
 
