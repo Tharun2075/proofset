@@ -18,7 +18,7 @@ type Row = { id: string; state: 'wait' | 'run' | 'done' | 'error'; decision?: st
 
 /** The one client call to the API (used by Run and Run all samples). */
 async function callApi(payload: string): Promise<Reply> {
-  const r = await fetch('/api/context-war?trace=1', { method: 'POST', headers: { 'content-type': 'application/json' }, body: payload });
+  const r = await fetch('/api/context-war?trace=1', { method: 'POST', headers: { 'content-type': 'application/json' }, body: payload, signal: AbortSignal.timeout(35_000) });
   const j = (await r.json().catch(() => ({ error: `HTTP ${r.status}` }))) as Reply;
   if (!r.ok) throw new Error(j.error ? `The server could not read this packet: ${j.error}.` : `HTTP ${r.status}`);
   return j;
@@ -100,6 +100,7 @@ export default function Home() {
   const [rows, setRows] = useState<Row[]>([]);
   const [batch, setBatch] = useState(false);
   const headRef = useRef<HTMLHeadingElement>(null);
+  const batchLock = useRef(false);
 
   function loadSample(body: (typeof SAMPLES)[number]['body']) {
     setText(JSON.stringify(body, null, 2));
@@ -155,7 +156,9 @@ export default function Home() {
   }
 
   async function runAll() {
-    if (batch || busy) return;
+    if (batchLock.current || batch || busy) return;
+    batchLock.current = true;
+    try {
     setBatch(true); setErr(''); setReply(null);
     setRows(SAMPLES.map((s) => ({ id: s.body.case_id, state: 'wait' })));
     const patch = (i: number, r: Partial<Row>) => setRows((all) => all.map((x, k) => (k === i ? { ...x, ...r } : x)));
@@ -166,10 +169,14 @@ export default function Home() {
         const j = await callApi(JSON.stringify(SAMPLES[i].body));
         patch(i, { state: 'done', decision: j.decision, evidence: j.evidence, secs: (Date.now() - t0) / 1000 });
       } catch (e) {
-        patch(i, { state: 'error', msg: (e as Error).message, secs: (Date.now() - t0) / 1000 });
+        const m = (e as Error).name === 'TimeoutError' ? 'no answer in 35 s' : (e as Error).message;
+        patch(i, { state: 'error', msg: m, secs: (Date.now() - t0) / 1000 });
       }
     }
-    setBatch(false);
+    } finally {
+      batchLock.current = false;
+      setBatch(false);
+    }
   }
 
   const cited = new Set(reply?.evidence ?? []);
@@ -187,10 +194,11 @@ export default function Home() {
 
   const errField = err ? errAt : '';
   const invalid = (f: string) => (errField === f ? { 'aria-invalid': true as const, 'aria-describedby': 'run-err' } : {});
+  const errors = rows.filter((r) => r.state === 'error').length;
   const matches = rows.filter((r, i) => r.state === 'done' && r.decision === SAMPLES[i].expected.decision && sameSet(r.evidence ?? [], SAMPLES[i].expected.evidence)).length;
   const finished = rows.length > 0 && !batch;
   const doneCount = rows.filter((r) => r.state === 'done' || r.state === 'error').length;
-  const live = batch ? `Running sample ${Math.min(doneCount + 1, SAMPLES.length)} of ${SAMPLES.length}` : finished ? `All samples run: ${matches} of ${SAMPLES.length} match the expected answer.` : busy ? 'Running' : reply ? `Decision: ${LABEL[reply.decision] ?? reply.decision}` : '';
+  const live = batch ? `Running sample ${Math.min(doneCount + 1, SAMPLES.length)} of ${SAMPLES.length}` : finished ? `All samples run: ${matches} of ${SAMPLES.length} match the expected answer.${errors ? ` ${errors} could not run.` : ''}` : busy ? 'Running' : reply ? `Decision: ${LABEL[reply.decision] ?? reply.decision}` : '';
 
   return (
     <main>
@@ -269,7 +277,7 @@ export default function Home() {
         <section className="card batch" aria-labelledby="batch-h">
           <h2 id="batch-h" className="sub">All samples vs expected</h2>
           <p className="reason batch-sum">
-            {batch ? `Running sample ${Math.min(doneCount + 1, SAMPLES.length)} of ${SAMPLES.length}…` : `${matches} of ${SAMPLES.length} match the expected answer.`}
+            {batch ? `Running sample ${Math.min(doneCount + 1, SAMPLES.length)} of ${SAMPLES.length}…` : `${matches} of ${SAMPLES.length} match the expected answer.${errors ? ` ${errors} could not run.` : ''}`}
           </p>
           <div className="table-wrap" role="region" aria-label="All samples vs expected, scrollable table" tabIndex={0}>
             <table className="results">
@@ -291,7 +299,9 @@ export default function Home() {
                           : <span className="reason">{r.state === 'run' ? 'Running…' : 'Waiting'}</span>}
                       </td>
                       <td>
-                        {r.state === 'done' || r.state === 'error'
+                        {r.state === 'error'
+                          ? <span className="mtick no">{'\u26A0 Error'}</span>
+                          : r.state === 'done'
                           ? <span className={`mtick ${ok ? 'yes' : 'no'}`}>{ok ? '\u2713 Match' : '\u2717 Differs'}</span>
                           : <span className="reason">&ndash;</span>}
                       </td>
