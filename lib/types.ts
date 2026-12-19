@@ -58,6 +58,8 @@ export interface Extraction {
   documents: ExtractedDoc[];
   criteria: Criterion[];
   facts: Fact[];
+  /** official documents that say a criterion's value (or the final threshold) is pending / withheld / not on file */
+  gaps?: { criterion_key: string; doc_id: string }[];
 }
 
 export type CriterionState = 'met' | 'failed' | 'conflict' | 'missing';

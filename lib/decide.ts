@@ -114,7 +114,15 @@ export function decide(r: Resolved, docs: Doc[]): EngineAnswer {
   if (conflicts.length) {
     extra = uniq(conflicts.flatMap((t) => [t.meets[0], t.fails[0]]));
   } else {
-    extra = uniq(traces.filter((t) => t.state === 'met').map((t) => t.meets[0]));
+    // statement: "flag missing evidence" with the smallest set that proves it: the rule plus the record(s)
+    // that show the value or threshold is pending / not on file; records proving the other criteria prove nothing here
+    const shows = new Set<string>();
+    for (const t of missing) {
+      for (const id of r.gaps?.[t.key] ?? []) shows.add(id);
+    }
+    extra = [...shows].sort(byOrder).slice(0, MAX_IDS - 1);
+    // nothing on file shows the gap: fall back to the partial proof we do have (the rule plus the met records)
+    if (extra.length === 0) extra = uniq(traces.filter((t) => t.state === 'met').map((t) => t.meets[0]));
   }
   const evidence = uniq([...policy, ...extra]).slice(0, MAX_IDS);
   const why = r.policyUnproven
