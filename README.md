@@ -9,6 +9,8 @@
   # -> {"case_id":"DEMO-1","decision":"eligible","evidence":["D1","D3","D5"]}
   ```
 - **Deployed commit:** `ad5174103f6de81b7f3552f12ab6c3988253d56d` (Vercel production, deployment `proofset-2fomayg5u`, 2026-12-19). Later commits on `main` change docs only.
+- **Live commit check:** https://proofset-green.vercel.app/api/health returns `{"ok":true,"commit":"<40-char SHA>","deployment":...,"built_at":...}` with no model call.
+- **Paste records:** on the page, the **Paste records** tab takes a question and one record per line (`D1: text`), so you do not need to write JSON.
 - **One-command eval** (91 fictional held-out cases, stdlib Python, ~15 min): `npm run holdout -- https://proofset-green.vercel.app/api/context-war`. Last report: `eval/reports/` (`last-sealed.json`: SEALED 100.0 on 41 cases, run on the preview of the deployed commit).
 - **Source:** https://github.com/Tharun2075/proofset . How it was built, with the verbatim prompts and the failing cases we fixed: [PROMPTS.md](PROMPTS.md).
 
@@ -27,6 +29,20 @@ All cases are fictional and AI-written, scored with the contest formula (decisio
 | fresh FSEAL | 27 | same | no (one case's engine labels seen in loop 17) | 98.9 | 99.56 (loop 17) |
 | fresh2 G2SEAL | 19 | kimi-k3.1, glm-5, gpt-6.1-sol | no | 100.0 | 100.0 (loop 17) |
 | fresh3 H3SEAL | 15 | kimi-k3.1, gpt-6.1-sol | no | 89.5 | 99.2 (loop 17) |
+
+### Baselines (no model)
+
+Three trivial answerers, scored by the same formula, show what the app adds. Rerun with `python3 scripts/baselines.py` (stdlib, no network; the cw sets are in `eval/cases`, the other sets are not in this repo).
+
+| Set | Cases | Always insufficient_info, policy record only | Always eligible, policy + records naming the student (max 5) | Always eligible, first 5 records | ProofSet, first contact |
+|---|---|---|---|---|---|
+| cw DEV | 50 | 9.8 | 38.4 | 27.9 | 99.4 |
+| cw SEALED | 41 | 11.7 | 26.8 | 15.7 | 98.8 |
+| extra | 38 | 38.4 | 48.6 | 22.7 | 97.2 |
+| fresh FDEV | 24 | 39.4 | 45.3 | 23.8 | 92.5 |
+| fresh FSEAL | 27 | 45.6 | 47.2 | 21.2 | 98.9 |
+| fresh2 G2SEAL | 19 | 28.6 | 54.2 | 33.8 | 100.0 |
+| fresh3 H3SEAL | 15 | 41.3 | 38.5 | 20.0 | 89.5 |
 
 First-contact scores are the ones to trust; every number here is on AI-written fictional cases, not on the hidden contest cases. Loop numbers point to [PROMPTS.md](PROMPTS.md).
 

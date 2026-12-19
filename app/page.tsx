@@ -1,6 +1,7 @@
 'use client';
 import { useEffect, useState } from 'react';
 import { SAMPLES } from '@/lib/samples';
+import { parseRecords } from './records';
 
 type Doc = { id: string; text: string };
 type Ignored = { id: string; reason: string };
@@ -60,6 +61,10 @@ function docsOf(text: string): Doc[] {
   }
 }
 
+function questionOf(text: string): string {
+  try { const b = JSON.parse(text); return typeof b.question === 'string' ? b.question : ''; } catch { return ''; }
+}
+
 function sourceNote(src?: string): string | null {
   if (!src) return null;
   if (NO_MODEL.has(src)) return null;
@@ -76,6 +81,16 @@ export default function Home() {
   const [reply, setReply] = useState<Reply | null>(null);
   const [err, setErr] = useState('');
   const [ran, setRan] = useState<Doc[]>([]);
+  const [mode, setMode] = useState<'json' | 'paste'>('json');
+  const [question, setQuestion] = useState(SAMPLES[0].body.question);
+  const [records, setRecords] = useState(SAMPLES[0].body.documents.map((d) => `${d.id}: ${d.text}`).join('\n'));
+
+  function loadSample(body: (typeof SAMPLES)[number]['body']) {
+    setText(JSON.stringify(body, null, 2));
+    setQuestion(body.question);
+    setRecords(body.documents.map((d) => `${d.id}: ${d.text}`).join('\n'));
+    setReply(null); setErr('');
+  }
 
   useEffect(() => {
     if (!busy) return;
@@ -85,19 +100,28 @@ export default function Home() {
 
   async function run() {
     setErr(''); setReply(null);
-    if (!text.trim()) { setErr('The box is empty. Paste a case packet as JSON, or pick a sample above.'); return; }
-    try { JSON.parse(text); } catch {
+    let payload = text;
+    if (mode === 'paste') {
+      const docs = parseRecords(records);
+      if (!question.trim()) { setErr('Type the question first, for example: Is Asha eligible for the Nexa drive?'); return; }
+      if (docs.length === 0) { setErr('No records yet. Paste one record per line, like "D1: Nexa final policy: CGPA at least 7.0."'); return; }
+      const ids = docs.map((d) => d.id);
+      if (new Set(ids).size !== ids.length) { setErr('Two records have the same ID. Give each record its own ID (D1, D2, ...).'); return; }
+      payload = JSON.stringify({ case_id: 'PASTED-1', question: question.trim(), documents: docs });
+    }
+    if (!payload.trim()) { setErr('The box is empty. Paste a case packet as JSON, or pick a sample above.'); return; }
+    try { JSON.parse(payload); } catch {
       setErr('That is not valid JSON yet. Check the quotes and commas, or pick a sample above to start from.'); return;
     }
-    if (docsOf(text).length === 0) {
+    if (docsOf(payload).length === 0) {
       setErr('No records found. The packet needs a "documents" list of {"id", "text"} items.'); return;
     }
     setBusy(true); setStarted(Date.now()); setTick(Date.now());
     try {
-      const r = await fetch('/api/context-war?trace=1', { method: 'POST', headers: { 'content-type': 'application/json' }, body: text });
+      const r = await fetch('/api/context-war?trace=1', { method: 'POST', headers: { 'content-type': 'application/json' }, body: payload });
       const j = (await r.json().catch(() => ({ error: `HTTP ${r.status}` }))) as Reply;
       if (!r.ok) throw new Error(j.error ? `The server could not read this packet: ${j.error}.` : `HTTP ${r.status}`);
-      setRan(docsOf(text)); setReply(j);
+      setRan(docsOf(payload)); setReply(j);
     } catch (e) {
       setErr((e as Error).message);
     } finally {
@@ -141,13 +165,38 @@ export default function Home() {
         <div className="row">
           <span className="label">Samples (fictional)</span>
           {SAMPLES.map((s, i) => (
-            <button key={i} title={s.name} onClick={() => { setText(JSON.stringify(s.body, null, 2)); setReply(null); setErr(''); }}>
+            <button key={i} title={s.name} onClick={() => loadSample(s.body)}>
               {SAMPLE_LABEL[s.body.case_id] ?? s.body.case_id}
             </button>
           ))}
         </div>
-        <textarea aria-label="Case JSON" value={text} onChange={(e) => setText(e.target.value)} spellCheck={false}
-          placeholder='{"case_id": "C-1", "question": "Is ... eligible for ...?", "documents": [{"id": "D1", "text": "..."}]}' />
+        <div className="row" role="tablist" aria-label="Input format" style={{ marginTop: 12 }}>
+          {(['json', 'paste'] as const).map((m) => (
+            <button key={m} role="tab" aria-selected={mode === m} onClick={() => {
+              if (m === 'paste' && mode === 'json' && docsOf(text).length) {
+                setQuestion(questionOf(text)); setRecords(docsOf(text).map((d) => `${d.id}: ${d.text}`).join('\n'));
+              }
+              setMode(m); setErr('');
+            }}
+              style={mode === m ? { borderColor: 'var(--accent)', background: 'var(--tint)', fontWeight: 600 } : undefined}>
+              {m === 'paste' ? 'Paste records' : 'JSON'}
+            </button>
+          ))}
+        </div>
+        {mode === 'json' ? (
+          <textarea aria-label="Case JSON" value={text} onChange={(e) => setText(e.target.value)} spellCheck={false}
+            placeholder='{"case_id": "C-1", "question": "Is ... eligible for ...?", "documents": [{"id": "D1", "text": "..."}]}' />
+        ) : (
+          <>
+            <label className="label" htmlFor="q" style={{ display: 'block', marginTop: 12 }}>Question</label>
+            <input id="q" value={question} onChange={(e) => setQuestion(e.target.value)} placeholder="Is Asha eligible for the Nexa drive?"
+              style={{ width: '100%', boxSizing: 'border-box', font: 'inherit', padding: '8px 12px', borderRadius: 8, border: '1px solid var(--line)', background: 'var(--bg)', color: 'var(--ink)', marginTop: 4 }} />
+            <label className="label" htmlFor="recs" style={{ display: 'block', marginTop: 12 }}>Records</label>
+            <textarea id="recs" value={records} onChange={(e) => setRecords(e.target.value)} spellCheck={false} style={{ marginTop: 4 }}
+              placeholder={'D1: Nexa final policy: CGPA at least 7.0 and zero active backlogs.\nD2: Registrar transcript: Asha CGPA 7.2.'} />
+            <small style={{ display: 'block', marginBottom: 12 }}>One record per line, starting with its ID, like &ldquo;D1: text&rdquo;. Without IDs, leave a blank line between records and they are numbered D1, D2, ...</small>
+          </>
+        )}
         <div className="row">
           <button className="primary" onClick={run} disabled={busy}>{busy ? `Running… ${elapsed} s` : 'Run'}</button>
           <small aria-live="polite">{busy ? 'Reading the packet, applying the rules, cross-checking (usually 5-15 s)' : 'POST /api/context-war'}</small>
