@@ -8,7 +8,7 @@
   curl -s https://proofset-green.vercel.app/api/context-war -H 'content-type: application/json' -d '{"case_id":"DEMO-1","question":"Is Asha eligible for the Nexa drive?","documents":[{"id":"D1","text":"Nexa final policy: CGPA at least 7.0 and zero active backlogs."},{"id":"D2","text":"DRAFT Nexa policy: CGPA at least 7.5."},{"id":"D3","text":"Registrar transcript: Asha CGPA 7.2."},{"id":"D4","text":"Chat: someone said Asha has a backlog."},{"id":"D5","text":"Exam cell: Asha has no active backlogs."}]}'
   # -> {"case_id":"DEMO-1","decision":"eligible","evidence":["D1","D3","D5"]}
   ```
-- **Deployed commit:** `40218387f95931a6ec029a34fbc247c1c45fcc82` (Vercel production, deployment `proofset-3y78g1ly2`, 2026-12-19; `/api/health` shows it live). Later commits on `main` change docs only.
+- **Deployed commit:** `96b847dea40c9d885082c8bef0e2d02060714754` (Vercel production, deployment `proofset-imnb0979h`, 2026-12-19; `/api/health` shows it live). Later commits on `main` change docs only.
 - **Live commit check:** https://proofset-green.vercel.app/api/health returns `{"ok":true,"commit":"<40-char SHA>","deployment":...,"built_at":...}` with no model call.
 - **Paste records:** on the page, the **Paste records** tab takes a question and one record per line (`D1: text`), so you do not need to write JSON.
 - **One-command eval** (91 fictional held-out cases, stdlib Python, ~15 min): `npm run holdout -- https://proofset-green.vercel.app/api/context-war`. Last report: `eval/reports/` (`last-sealed.json`: SEALED 100.0 on 41 cases, run on the preview of the deployed commit).
@@ -92,8 +92,8 @@ ProofSet answers "is this student eligible?" from a packet of messy records and 
 
 ## Deploy record
 
-- Production: https://proofset-green.vercel.app = commit `40218387f95931a6ec029a34fbc247c1c45fcc82` (deployment `proofset-3y78g1ly2`, promoted from preview `proofset-hzu3rbttp`; D2: page polish only (verdict panel that takes focus, contrast, loading state, 44px targets); engine and API unchanged since 4f78d51).
-- Rollback: previous production is commit `e36a5193bd0e747f7cd720dc16c1421106b3e9d3` (deployment `proofset-pjde8ysxt`); restore with `vercel rollback proofset-pjde8ysxt-tharuns-projects-6df271c6.vercel.app` (older: `ad51741` = `proofset-2fomayg5u`, `4f78d51` = `proofset-pl0ykzap1`, `04d650f` = `proofset-iy2ug3zdi`, `742151a` = `proofset-28147ob9x`, `d9a667e` = `proofset-5qo9m8jqo`, `e829fe7` = `proofset-ellnrtmrd`, `9ade0a0` = `proofset-rhn8j3she`)
+- Production: https://proofset-green.vercel.app = commit `96b847dea40c9d885082c8bef0e2d02060714754` (deployment `proofset-imnb0979h`, promoted from the preview of the same build; P1: page loading card marks the current step, README intervals and diagram; engine and API unchanged).
+- Rollback: previous production is commit `40218387f95931a6ec029a34fbc247c1c45fcc82` (deployment `proofset-3y78g1ly2`); restore with `vercel rollback proofset-3y78g1ly2-tharuns-projects-6df271c6.vercel.app` (older: `e36a519` = `proofset-pjde8ysxt`, `ad51741` = `proofset-2fomayg5u`, `4f78d51` = `proofset-pl0ykzap1`, `04d650f` = `proofset-iy2ug3zdi`, `742151a` = `proofset-28147ob9x`, `d9a667e` = `proofset-5qo9m8jqo`, `e829fe7` = `proofset-ellnrtmrd`, `9ade0a0` = `proofset-rhn8j3she`)
 
 ## Contract
 
