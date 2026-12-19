@@ -12,6 +12,8 @@
 - **One-command eval** (91 fictional held-out cases, stdlib Python, ~15 min): `npm run holdout -- https://proofset-green.vercel.app/api/context-war`. Last report: `eval/reports/` (`last-sealed.json`: SEALED 100.0 on 41 cases, run on the preview of the deployed commit).
 - **Source:** https://github.com/Tharun2075/proofset . How it was built, with the verbatim prompts and the failing cases we fixed: [PROMPTS.md](PROMPTS.md).
 
+![ProofSet on the live site: the demo case returns Eligible with D1, D3, D5 and a proof trace per rule](docs/screenshot.png)
+
 ## Who it helps, and why Problem 1
 
 - **The placement officer** who has to clear a 30-record packet per student before a drive closes: drafts, re-issued transcripts, corrections and forwarded chat messages all look alike in a folder. ProofSet answers with the few records that settle it, so the officer checks 2-4 documents, not 30.
