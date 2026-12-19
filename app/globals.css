@@ -40,6 +40,7 @@ button { font: inherit; min-height: 44px; border-radius: 999px; padding: 8px 16p
 button:hover { border-color: var(--accent); }
 button.primary { background: var(--ink); border-color: var(--ink); color: var(--bg); font-weight: 600; padding: 8px 28px; }
 button.primary:hover { box-shadow: 0 0 0 3px var(--tint); }
+button.secondary { border-color: var(--ink); font-weight: 600; }
 button:disabled { cursor: progress; }
 button.primary:disabled { opacity: 1; }
 a:focus-visible, button:focus-visible, textarea:focus-visible, input:focus-visible, summary:focus-visible, .decision:focus-visible { outline: 2px solid var(--highlight); outline-offset: 2px; }
@@ -70,6 +71,23 @@ small { color: var(--muted); font-size: 14px; }
 .ico { flex: none; fill: none; stroke-width: 1.6; stroke-linecap: round; }
 .err { display: flex; gap: 8px; align-items: flex-start; color: var(--ink); margin: 12px 0 0; }
 .err-ico { stroke: var(--error); margin-top: 4px; }
+
+/* Run all samples */
+.batch-row { margin: 0 0 20px; }
+.batch { margin-top: 24px; }
+.batch-sum { margin: 0 0 8px; }
+.table-wrap { overflow-x: auto; border: 1px solid var(--line); border-radius: 8px; }
+.results { width: 100%; min-width: 560px; border-collapse: collapse; font-size: 15px; }
+.results th, .results td { text-align: left; padding: 10px 12px; border-top: 1px solid var(--line); vertical-align: top; }
+.results thead th { border-top: 0; font-size: 14px; color: var(--muted); font-weight: 600; background: var(--bg); }
+.results tbody th { font-weight: 600; }
+.results .num { font-variant-numeric: tabular-nums; }
+.results .ids { font-family: var(--font-mono), 'IBM Plex Mono', ui-monospace, monospace; font-size: 14px; color: var(--muted); }
+.mtick { font-weight: 600; white-space: nowrap; }
+.mtick.yes { color: var(--success); }
+.mtick.no { color: var(--error); }
+.why.plain { margin: 0; }
+.table-wrap:focus-visible { outline: 2px solid var(--highlight); outline-offset: 2px; }
 
 /* Waiting */
 .pending { margin-top: 24px; }
@@ -153,7 +171,7 @@ small { color: var(--muted); font-size: 14px; }
   .steps li { font-size: 17px; }
   .decision { font-size: 54px; }
   textarea { font-size: 16px; }
-  .label, .help, small, .meta, .note, .raw, .reason, .pending-steps, .quote, .raw pre, .foot { font-size: 16px; }
+  .label, .help, small, .meta, .note, .raw, .reason, .pending-steps, .quote, .raw pre, .foot, .results, .results .ids { font-size: 16px; }
   .pill, .proved .pill, .state { font-size: 15px; }
 }
 @media (min-width: 2400px) {

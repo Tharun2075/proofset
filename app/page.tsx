@@ -13,7 +13,18 @@ type Trace = {
   errors?: string[];
   trace?: { why?: string; ignored?: Ignored[]; governing?: string[]; criteria?: Crit[] };
 };
-type Reply = { decision: string; evidence: string[]; trace?: Trace; cached?: boolean; error?: string };
+type Reply = { decision: string; evidence: string[]; explanation?: string; trace?: Trace; cached?: boolean; error?: string };
+type Row = { id: string; state: 'wait' | 'run' | 'done' | 'error'; decision?: string; evidence?: string[]; secs?: number; msg?: string };
+
+/** The one client call to the API (used by Run and Run all samples). */
+async function callApi(payload: string): Promise<Reply> {
+  const r = await fetch('/api/context-war?trace=1', { method: 'POST', headers: { 'content-type': 'application/json' }, body: payload });
+  const j = (await r.json().catch(() => ({ error: `HTTP ${r.status}` }))) as Reply;
+  if (!r.ok) throw new Error(j.error ? `The server could not read this packet: ${j.error}.` : `HTTP ${r.status}`);
+  return j;
+}
+
+const sameSet = (a: string[], b: string[]) => a.length === b.length && [...a].sort().join('|') === [...b].sort().join('|');
 
 const LABEL: Record<string, string> = { eligible: 'Eligible', ineligible: 'Ineligible', insufficient_info: 'Insufficient information' };
 const STATE: Record<string, string> = { met: 'Met', failed: 'Fails', conflict: 'Conflict', missing: 'No proof' };
@@ -86,6 +97,8 @@ export default function Home() {
   const [records, setRecords] = useState(SAMPLES[0].body.documents.map((d) => `${d.id}: ${d.text}`).join('\n'));
   const [errAt, setErrAt] = useState('');
   const [picked, setPicked] = useState(SAMPLES[0].body.case_id);
+  const [rows, setRows] = useState<Row[]>([]);
+  const [batch, setBatch] = useState(false);
   const headRef = useRef<HTMLHeadingElement>(null);
 
   function loadSample(body: (typeof SAMPLES)[number]['body']) {
@@ -132,15 +145,31 @@ export default function Home() {
     }
     setBusy(true); setStarted(Date.now()); setTick(Date.now());
     try {
-      const r = await fetch('/api/context-war?trace=1', { method: 'POST', headers: { 'content-type': 'application/json' }, body: payload });
-      const j = (await r.json().catch(() => ({ error: `HTTP ${r.status}` }))) as Reply;
-      if (!r.ok) throw new Error(j.error ? `The server could not read this packet: ${j.error}.` : `HTTP ${r.status}`);
+      const j = await callApi(payload);
       setRan(docsOf(payload)); setReply(j);
     } catch (e) {
       setErrAt(''); setErr((e as Error).message);
     } finally {
       setBusy(false);
     }
+  }
+
+  async function runAll() {
+    if (batch || busy) return;
+    setBatch(true); setErr(''); setReply(null);
+    setRows(SAMPLES.map((s) => ({ id: s.body.case_id, state: 'wait' })));
+    const patch = (i: number, r: Partial<Row>) => setRows((all) => all.map((x, k) => (k === i ? { ...x, ...r } : x)));
+    for (let i = 0; i < SAMPLES.length; i++) {
+      patch(i, { state: 'run' });
+      const t0 = Date.now();
+      try {
+        const j = await callApi(JSON.stringify(SAMPLES[i].body));
+        patch(i, { state: 'done', decision: j.decision, evidence: j.evidence, secs: (Date.now() - t0) / 1000 });
+      } catch (e) {
+        patch(i, { state: 'error', msg: (e as Error).message, secs: (Date.now() - t0) / 1000 });
+      }
+    }
+    setBatch(false);
   }
 
   const cited = new Set(reply?.evidence ?? []);
@@ -158,7 +187,10 @@ export default function Home() {
 
   const errField = err ? errAt : '';
   const invalid = (f: string) => (errField === f ? { 'aria-invalid': true as const, 'aria-describedby': 'run-err' } : {});
-  const live = busy ? 'Running' : reply ? `Decision: ${LABEL[reply.decision] ?? reply.decision}` : '';
+  const matches = rows.filter((r, i) => r.state === 'done' && r.decision === SAMPLES[i].expected.decision && sameSet(r.evidence ?? [], SAMPLES[i].expected.evidence)).length;
+  const finished = rows.length > 0 && !batch;
+  const doneCount = rows.filter((r) => r.state === 'done' || r.state === 'error').length;
+  const live = batch ? `Running sample ${Math.min(doneCount + 1, SAMPLES.length)} of ${SAMPLES.length}` : finished ? `All samples run: ${matches} of ${SAMPLES.length} match the expected answer.` : busy ? 'Running' : reply ? `Decision: ${LABEL[reply.decision] ?? reply.decision}` : '';
 
   return (
     <main>
@@ -189,6 +221,10 @@ export default function Home() {
             </button>
           ))}
         </div>
+        <div className="row batch-row">
+          <button className="secondary" onClick={runAll} disabled={busy || batch}>{batch ? `Running samples… ${Math.min(doneCount + 1, SAMPLES.length)} of ${SAMPLES.length}` : 'Run all samples'}</button>
+          <small>Runs the 4 samples one after another and compares each with its expected answer (about 10 s each).</small>
+        </div>
         <div className="tabs" role="tablist" aria-label="Input format">
           {(['json', 'paste'] as const).map((m) => (
             <button key={m} className="tab" role="tab" aria-selected={mode === m} onClick={() => {
@@ -216,7 +252,7 @@ export default function Home() {
           </>
         )}
         <div className="row">
-          <button className="primary" onClick={run} disabled={busy}>{busy ? `Running… ${elapsed} s` : 'Run'}</button>
+          <button className="primary" onClick={run} disabled={busy || batch}>{busy ? `Running… ${elapsed} s` : 'Run'}</button>
           <small>{busy ? 'Reading the packet, applying the rules, cross-checking (usually 5-15 s)' : 'Uses fictional records. Takes 5-15 s.'}</small>
         </div>
         {err && (
@@ -228,6 +264,46 @@ export default function Home() {
           </p>
         )}
       </section>
+
+      {rows.length > 0 && (
+        <section className="card batch" aria-labelledby="batch-h">
+          <h3 id="batch-h">All samples vs expected</h3>
+          <p className="reason batch-sum">
+            {batch ? `Running sample ${Math.min(doneCount + 1, SAMPLES.length)} of ${SAMPLES.length}…` : `${matches} of ${SAMPLES.length} match the expected answer.`}
+          </p>
+          <div className="table-wrap" role="region" aria-label="All samples vs expected, scrollable table" tabIndex={0}>
+            <table className="results">
+              <caption className="sr-only">Each built-in sample, its expected decision and cited records, what the API returned, whether they match, and seconds taken</caption>
+              <thead>
+                <tr><th scope="col">Sample</th><th scope="col">Expected</th><th scope="col">Got</th><th scope="col">Match</th><th scope="col">Seconds</th></tr>
+              </thead>
+              <tbody>
+                {rows.map((r, i) => {
+                  const s = SAMPLES[i];
+                  const ok = r.state === 'done' && r.decision === s.expected.decision && sameSet(r.evidence ?? [], s.expected.evidence);
+                  return (
+                    <tr key={r.id}>
+                      <th scope="row">{SAMPLE_LABEL[r.id] ?? r.id}</th>
+                      <td>{LABEL[s.expected.decision]}<span className="ids"> {s.expected.evidence.join(', ')}</span></td>
+                      <td>
+                        {r.state === 'done' ? <>{LABEL[r.decision ?? ''] ?? r.decision}<span className="ids"> {(r.evidence ?? []).join(', ') || 'none'}</span></>
+                          : r.state === 'error' ? <span className="reason">Error: {r.msg}</span>
+                          : <span className="reason">{r.state === 'run' ? 'Running…' : 'Waiting'}</span>}
+                      </td>
+                      <td>
+                        {r.state === 'done' || r.state === 'error'
+                          ? <span className={`mtick ${ok ? 'yes' : 'no'}`}>{ok ? '\u2713 Match' : '\u2717 Differs'}</span>
+                          : <span className="reason">&ndash;</span>}
+                      </td>
+                      <td className="num">{r.secs != null ? r.secs.toFixed(1) : <span className="reason">&ndash;</span>}</td>
+                    </tr>
+                  );
+                })}
+              </tbody>
+            </table>
+          </div>
+        </section>
+      )}
 
       <p className="sr-only" aria-live="polite">{live}</p>
 
@@ -295,6 +371,13 @@ export default function Home() {
               </details>
             </div>
           </section>
+
+          {reply.explanation && (
+            <section className="why plain">
+              <span className="label">In plain words</span>
+              <p>{reply.explanation}</p>
+            </section>
+          )}
 
           {criteria.length > 0 && (
             <section className="card">

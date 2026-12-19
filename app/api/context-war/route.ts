@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { runCase, type RunResult } from '@/lib/engine';
+import { explain } from '@/lib/explain';
 import { cacheGet, cacheSet, globalStore, rawStore, requestKey, takeToken } from '@/lib/guard';
 import { InputError, normalizeInput } from '@/lib/normalize';
 import { fallbackAnswer } from '@/lib/validate';
@@ -81,13 +82,13 @@ async function handle(req: NextRequest, t0: number) {
   const key = requestKey({ q: input.question, d: input.docs, k: process.env.KILL || '' });
   const noCache = process.env.PROOFSET_NO_CACHE === '1';
   const hit = noCache ? undefined : cacheGet<RunResult>(key);
-  if (hit) return json(echo(hit, wantTrace ? { trace: hit, cached: true } : {}));
+  if (hit) return json(echo(hit, wantTrace ? { explanation: explain(hit.source, hit.trace), trace: hit, cached: true } : {}));
 
   // global bucket caps model spend even if per-IP keys are spoofed (Vercel overwrites x-real-ip, so spoofing needs a proxy chain).
   // Over the limit we still answer in shape, from the no-model fallback, so a grader burst never sees an error.
   if (!takeToken(`ip:${ip}`) || !takeToken('global', Date.now(), GLOBAL_BURST, GLOBAL_PER_MIN, globalStore)) {
     const fb = fallbackAnswer(input.docs);
-    return NextResponse.json(echo(fb, wantTrace ? { trace: { source: 'rate-limited' } } : {}), {
+    return NextResponse.json(echo(fb, wantTrace ? { explanation: explain('rate-limited', undefined), trace: { source: 'rate-limited' } } : {}), {
       status: 200,
       headers: { ...CORS, 'x-proofset-limited': '1', 'Retry-After': '5' },
     });
@@ -105,10 +106,10 @@ async function handle(req: NextRequest, t0: number) {
   } catch (e) {
     console.log(JSON.stringify({ svc: 'proofset', event: 'hard-fallback', error: (e as Error).message }));
     const fb = fallbackAnswer(input.docs);
-    return json(echo(fb, wantTrace ? { trace: { source: 'fallback', errors: [(e as Error).message] } } : {}));
+    return json(echo(fb, wantTrace ? { explanation: explain('fallback', undefined), trace: { source: 'fallback', errors: [(e as Error).message] } } : {}));
   } finally {
     clearTimeout(timer);
   }
   if (result.source !== 'fallback' && result.errors.length === 0) cacheSet(key, result);
-  return json(echo(result, wantTrace ? { trace: result } : {}));
+  return json(echo(result, wantTrace ? { explanation: explain(result.source, result.trace), trace: result } : {}));
 }
