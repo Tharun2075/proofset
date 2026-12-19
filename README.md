@@ -61,6 +61,8 @@ The score columns above are means. These are counts out of the same first-contac
 | fresh3 H3SEAL | 15 | 15/15 = 100.0% [79.6, 100.0] | 10/15 = 66.7% [41.7, 84.8] |
 | All sets | 214 | 211/214 = 98.6% [96.0, 99.5] | 197/214 = 92.1% [87.6, 95.0] |
 
+**Odd-format stress set** (`eval/odd/`, 20 fictional cases written with their expected answers before any run): CSV/TSV exports (4), JSON inside text (3), OCR-damaged text (4), one record about several students (3), a student message posing as an official correction (3), mixed date and number formats (3). Production, cache off, 2 runs: 100.0 on all 20 both times, 0 invalid, p50 10.7 s. One author wrote cases and answers, so treat it as a robustness check, not a benchmark.
+
 ## Architecture
 
 ```mermaid

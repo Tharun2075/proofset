@@ -1,0 +1,129 @@
+{
+ "case_id": "odd-csv-04",
+ "question": "Can Leela Joshwade (CS22-310) apply to the Kestrel Soft drive?",
+ "documents": [
+  {
+   "id": "D1",
+   "text": "Library notice: overdue books must be returned before the semester break."
+  },
+  {
+   "id": "D2",
+   "text": "Cultural fest volunteers must report to the student activity centre at 5 PM."
+  },
+  {
+   "id": "D3",
+   "text": "Academic section record (official, issued 2026-11-03): Arjun Iyengarth (EC22-264) is expected to graduate in 2027."
+  },
+  {
+   "id": "D4",
+   "text": "Placement portal log: a student updated the resume on 2026-11-12."
+  },
+  {
+   "id": "D5",
+   "text": "Admissions office record (official, issued 2026-11-03): Keya Raomani (CS22-337) is enrolled in B.Tech Mechanical."
+  },
+  {
+   "id": "D6",
+   "text": "Transport office: bus route 7 is cancelled on Friday."
+  },
+  {
+   "id": "D7",
+   "text": "Message from a friend in the group chat: 'I heard the Cobaltix drive will relax the CGPA rule, not sure though.'"
+  },
+  {
+   "id": "D8",
+   "text": "Training cell: mock interview slots for the week are now open on the portal."
+  },
+  {
+   "id": "D9",
+   "text": "Examination cell backlog report (official, issued 2026-11-03): Kunal Rathmore (CS22-290) has 0 active backlogs."
+  },
+  {
+   "id": "D10",
+   "text": "Placement office - Eligibility policy (final) for the Sylvar Games drive: candidates need overall attendance of at least 70% and no more than 1 active backlog."
+  },
+  {
+   "id": "D11",
+   "text": "Registrar transcript (official, issued 2026-11-03): Mira Dasgiri (EC22-255) has a cumulative CGPA of 9.1."
+  },
+  {
+   "id": "D12",
+   "text": "Admissions office record (official, issued 2026-11-03): Sana Pillaram (EE22-168) is enrolled in B.Tech ECE."
+  },
+  {
+   "id": "D13",
+   "text": "Registrar ERP export (official, issued 2026-11-03)\nroll,name,cgpa,active_backlogs\nCS22-309,Manav Thiru,7.1,0\nCS22-310,Leela Joshwade,7.8,0"
+  },
+  {
+   "id": "D14",
+   "text": "Examination cell backlog report (official, issued 2026-11-03): Ruhi Kapradia (CV22-144) has 2 active backlogs."
+  },
+  {
+   "id": "D15",
+   "text": "Canteen committee: new menu from Monday."
+  },
+  {
+   "id": "D16",
+   "text": "Placement office notice: Tarsel Robotics has postponed its drive by one week."
+  },
+  {
+   "id": "D17",
+   "text": "Examination cell backlog report (official, issued 2026-11-03): Devan Verlekar (EC22-235) has 1 active backlog."
+  },
+  {
+   "id": "D18",
+   "text": "Hostel office: mess fee for January is due by the 10th."
+  },
+  {
+   "id": "D19",
+   "text": "Registrar transcript (official, issued 2026-11-03): Tanvi Menonkar (IT22-118) has a cumulative CGPA of 6.4."
+  },
+  {
+   "id": "D20",
+   "text": "Hostel office record: a student has paid the hostel fee for this semester."
+  },
+  {
+   "id": "D21",
+   "text": "Placement office - Eligibility policy (final) for the Halvex Finance drive: candidates need a CGPA of at least 8.0 and graduation in 2027."
+  },
+  {
+   "id": "D22",
+   "text": "Sports committee: inter-branch cricket trials on Saturday at 7 AM."
+  },
+  {
+   "id": "D23",
+   "text": "Registrar correction export (official correction, issued 2026-11-20) - replaces the 2026-11-03 ERP export rows listed below\nroll,name,cgpa,reason\nCS22-310,Leela Joshwade,7.2,re-evaluation of semester 5 marks"
+  },
+  {
+   "id": "D24",
+   "text": "Academic section record (official, issued 2026-11-03): Yash Bosekar (IT22-077) is expected to graduate in 2026."
+  },
+  {
+   "id": "D25",
+   "text": "Placement office - DRAFT eligibility policy (not final) for the Pravon Energy drive: candidates need a CGPA of at least 6.0."
+  },
+  {
+   "id": "D26",
+   "text": "Placement office - Eligibility policy (final) for the Kestrel Soft drive: candidates need a CGPA of at least 7.5 and zero active backlogs."
+  },
+  {
+   "id": "D27",
+   "text": "Exam cell notice: supplementary exam forms close on 25 November."
+  },
+  {
+   "id": "D28",
+   "text": "Department notice: the guest lecture on cloud security moves to Hall B."
+  }
+ ],
+ "expected": {
+  "decision": "ineligible",
+  "accepted_evidence_sets": [
+   [
+    "D26",
+    "D23"
+   ]
+  ]
+ },
+ "category": "csv",
+ "note": "correction CSV lowers CGPA below 7.5 | map: O=D13, X=D23, P=D26"
+}

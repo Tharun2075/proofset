@@ -1,0 +1,130 @@
+{
+ "case_id": "odd-json-03",
+ "question": "Can Om Shekhawat (CS22-260) sit for the Zenkit Cloud drive?",
+ "documents": [
+  {
+   "id": "D1",
+   "text": "Examination cell backlog report (official, issued 2026-11-03): Ruhi Kapradia (CV22-144) has 2 active backlogs."
+  },
+  {
+   "id": "D2",
+   "text": "Examination cell backlog report (official, issued 2026-11-03): Kunal Rathmore (CS22-290) has 0 active backlogs."
+  },
+  {
+   "id": "D3",
+   "text": "Registrar transcript (official, issued 2026-11-03): Tanvi Menonkar (IT22-118) has a cumulative CGPA of 6.4."
+  },
+  {
+   "id": "D4",
+   "text": "Examination cell backlog report (official, issued 2026-11-03): Devan Verlekar (EC22-235) has 1 active backlog."
+  },
+  {
+   "id": "D5",
+   "text": "Hostel office: mess fee for January is due by the 10th."
+  },
+  {
+   "id": "D6",
+   "text": "Admissions office record (official, issued 2026-11-03): Keya Raomani (CS22-337) is enrolled in B.Tech Mechanical."
+  },
+  {
+   "id": "D7",
+   "text": "Library notice: overdue books must be returned before the semester break."
+  },
+  {
+   "id": "D8",
+   "text": "Examination cell nightly sync (official): [{\"roll\": \"CS22-258\", \"name\": \"Pia Valsan\", \"active_backlogs\": 3}, {\"roll\": \"CS22-260\", \"name\": \"Om Shekhawat\", \"active_backlogs\": 0}, {\"roll\": \"CS22-261\", \"name\": \"Qadir Lone\", \"active_backlogs\": 1}]"
+  },
+  {
+   "id": "D9",
+   "text": "Training cell: mock interview slots for the week are now open on the portal."
+  },
+  {
+   "id": "D10",
+   "text": "Hostel office record: a student has paid the hostel fee for this semester."
+  },
+  {
+   "id": "D11",
+   "text": "Placement office notice: Tarsel Robotics has postponed its drive by one week."
+  },
+  {
+   "id": "D12",
+   "text": "Exam cell notice: supplementary exam forms close on 25 November."
+  },
+  {
+   "id": "D13",
+   "text": "Canteen committee: new menu from Monday."
+  },
+  {
+   "id": "D14",
+   "text": "Academic section record (official, issued 2026-11-03): Arjun Iyengarth (EC22-264) is expected to graduate in 2027."
+  },
+  {
+   "id": "D15",
+   "text": "Placement office - Eligibility policy (final) for the Halvex Finance drive: candidates need a CGPA of at least 8.0 and graduation in 2027."
+  },
+  {
+   "id": "D16",
+   "text": "Registrar transcript (official, issued 2026-11-03): Neel Gandhar (ME22-201) has a cumulative CGPA of 7.9."
+  },
+  {
+   "id": "D17",
+   "text": "Admissions office record (official, issued 2026-11-03): Sana Pillaram (EE22-168) is enrolled in B.Tech ECE."
+  },
+  {
+   "id": "D18",
+   "text": "Placement office - DRAFT eligibility policy (not final) for the Pravon Energy drive: candidates need a CGPA of at least 6.0."
+  },
+  {
+   "id": "D19",
+   "text": "Placement portal log: a student updated the resume on 2026-11-12."
+  },
+  {
+   "id": "D20",
+   "text": "Registrar transcript (official, issued 2026-11-03): Om Shekhawat (CS22-260) has a cumulative CGPA of 8.0."
+  },
+  {
+   "id": "D21",
+   "text": "Message from a friend in the group chat: 'I heard the Cobaltix drive will relax the CGPA rule, not sure though.'"
+  },
+  {
+   "id": "D22",
+   "text": "Sports committee: inter-branch cricket trials on Saturday at 7 AM."
+  },
+  {
+   "id": "D23",
+   "text": "Cultural fest volunteers must report to the student activity centre at 5 PM."
+  },
+  {
+   "id": "D24",
+   "text": "Registrar transcript (official, issued 2026-11-03): Mira Dasgiri (EC22-255) has a cumulative CGPA of 9.1."
+  },
+  {
+   "id": "D25",
+   "text": "Transport office: bus route 7 is cancelled on Friday."
+  },
+  {
+   "id": "D26",
+   "text": "Placement office - Eligibility policy (final) for the Sylvar Games drive: candidates need overall attendance of at least 70% and no more than 1 active backlog."
+  },
+  {
+   "id": "D27",
+   "text": "Academic section record (official, issued 2026-11-03): Yash Bosekar (IT22-077) is expected to graduate in 2026."
+  },
+  {
+   "id": "D28",
+   "text": "Placement office - Eligibility policy (final) for the Zenkit Cloud drive: candidates need a CGPA of at least 7.0 and zero active backlogs."
+  }
+ ],
+ "expected": {
+  "decision": "eligible",
+  "accepted_evidence_sets": [
+   [
+    "D28",
+    "D8",
+    "D20"
+   ]
+  ]
+ },
+ "category": "json",
+ "note": "JSON array, several students | map: B=D8, G=D20, P=D28"
+}
