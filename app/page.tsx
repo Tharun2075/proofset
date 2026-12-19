@@ -17,6 +17,38 @@ type Reply = { decision: string; evidence: string[]; trace?: Trace; cached?: boo
 const LABEL: Record<string, string> = { eligible: 'Eligible', ineligible: 'Ineligible', insufficient_info: 'Insufficient information' };
 const STATE: Record<string, string> = { met: 'met', failed: 'fails', conflict: 'conflict', missing: 'no proof' };
 const NO_MODEL = new Set(['fallback', 'kill', 'rate-limited']);
+const SOURCE: Record<string, string> = {
+  'engine+agree': 'Rule engine, confirmed by a second model',
+  engine: 'Rule engine',
+  cross: "Second model's answer",
+  'tiebreak:engine': 'Models disagreed; referee sided with the rule engine',
+  'tiebreak:cross': 'Models disagreed; referee sided with the second model',
+  fallback: 'No-model fallback',
+  kill: 'No-model fallback',
+  'rate-limited': 'No-model fallback (busy)',
+};
+const SAMPLE_LABEL: Record<string, string> = {
+  'DEMO-NEXA-ASHA': 'Demo: Nexa / Asha (draft + rumour)',
+  'SAMPLE-ORBIX-RAVI': 'Orbix / Ravi (correction, ineligible)',
+  'SAMPLE-LUMEN-MEERA': 'Lumen / Meera (conflict, insufficient)',
+  'SAMPLE-ZENTRO-KABIR': 'Zentro / Kabir (draft trap, other student)',
+};
+const STEPS = [
+  'A model reads every record and quotes the facts it finds.',
+  'Code applies the rules: final beats draft, a correction beats the original, a message never counts.',
+  'A second model checks the answer; the smallest set of records that proves it is cited.',
+];
+const REPO = 'https://github.com/Tharun2075/proofset';
+
+/** Plain words for the engine's why-line: "1 record(s)" -> "1 record", snake_case keys -> the criterion text. */
+function plainWhy(why: string, criteria: Crit[]): string {
+  let out = why.replace(/(\d+) record\(s\)/g, (_m, n: string) => `${n} ${n === '1' ? 'record' : 'records'}`);
+  for (const c of criteria) {
+    if (!c.description || !/^[a-z][a-z0-9_]{2,}$/.test(c.key)) continue;
+    out = out.replace(new RegExp(`\\b${c.key}\\b`, 'g'), () => c.description);
+  }
+  return out;
+}
 
 function docsOf(text: string): Doc[] {
   try {
@@ -94,12 +126,23 @@ export default function Home() {
         and cites the smallest set of documents that proves the answer.
       </p>
 
+      <section aria-label="How it decides" style={{ margin: '0 0 24px' }}>
+        <span className="label">How it decides</span>
+        <ol style={{ listStyle: 'none', padding: 0, margin: '8px 0 0', display: 'grid', gap: 8, gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))' }}>
+          {STEPS.map((step, i) => (
+            <li key={i} className="reason" style={{ background: 'var(--surface)', border: '1px solid var(--line)', borderRadius: 8, padding: '8px 12px', color: 'var(--ink)' }}>
+              <span className="id mono">{i + 1}</span> {step}
+            </li>
+          ))}
+        </ol>
+      </section>
+
       <section className="card">
         <div className="row">
           <span className="label">Samples (fictional)</span>
           {SAMPLES.map((s, i) => (
             <button key={i} title={s.name} onClick={() => { setText(JSON.stringify(s.body, null, 2)); setReply(null); setErr(''); }}>
-              {s.body.case_id}
+              {SAMPLE_LABEL[s.body.case_id] ?? s.body.case_id}
             </button>
           ))}
         </div>
@@ -127,7 +170,7 @@ export default function Home() {
             <span className="label">Decision</span>
             <h2 className={`decision ${reply.decision}`}>{LABEL[reply.decision] ?? reply.decision}</h2>
             <small className="mono">
-              evidence {JSON.stringify(reply.evidence)} · {src ?? '-'} · {reply.cached ? 'cached' : t?.ms != null ? `${t.ms} ms` : '-'}
+              evidence {JSON.stringify(reply.evidence)} · {src ? SOURCE[src] ?? src : '-'} · {reply.cached ? 'cached' : t?.ms != null ? `${t.ms} ms` : '-'}
             </small>
             {note && <p className="note">{note}</p>}
           </section>
@@ -192,10 +235,18 @@ export default function Home() {
 
           <section className="why">
             <span className="label">Why these and not more</span>
-            <p style={{ margin: '4px 0 0' }}>{t?.trace?.why ?? (noModel ? 'Fallback answer: the reasoning engine was not available for this run.' : 'The cross-check model answered; the rule engine had no full reading of this packet.')}</p>
+            <p style={{ margin: '4px 0 0' }}>{t?.trace?.why ? plainWhy(t.trace.why, criteria) : (noModel ? 'Fallback answer: the reasoning engine was not available for this run.' : 'The cross-check model answered; the rule engine had no full reading of this packet.')}</p>
           </section>
         </div>
       )}
+
+      <footer className="reason" style={{ marginTop: 40, paddingTop: 16, borderTop: '1px solid var(--line)' }}>
+        <a href={REPO} style={{ color: 'var(--accent)' }}>Source</a>
+        {' · '}
+        <a href={`${REPO}/blob/main/PROMPTS.md`} style={{ color: 'var(--accent)' }}>How it was built (PROMPTS.md)</a>
+        {' · '}
+        API: <span className="mono">POST /api/context-war</span>
+      </footer>
     </main>
   );
 }

@@ -2,7 +2,7 @@
 
 ## Judges: 2 minutes
 
-- **Live:** https://proofset-green.vercel.app/ : pick **DEMO-NEXA-ASHA** (already loaded), press **Run**. You get the decision, the proof trace (each rule, the record and the quoted line that decided it), the cited records, and the records set aside, struck through with the reason.
+- **Live:** https://proofset-green.vercel.app/ : the **Demo: Nexa / Asha (draft + rumour)** sample is already loaded, press **Run**. You get the decision, the proof trace (each rule, the record and the quoted line that decided it), the cited records, and the records set aside, struck through with the reason.
 - **curl:**
   ```bash
   curl -s https://proofset-green.vercel.app/api/context-war -H 'content-type: application/json' -d '{"case_id":"DEMO-1","question":"Is Asha eligible for the Nexa drive?","documents":[{"id":"D1","text":"Nexa final policy: CGPA at least 7.0 and zero active backlogs."},{"id":"D2","text":"DRAFT Nexa policy: CGPA at least 7.5."},{"id":"D3","text":"Registrar transcript: Asha CGPA 7.2."},{"id":"D4","text":"Chat: someone said Asha has a backlog."},{"id":"D5","text":"Exam cell: Asha has no active backlogs."}]}'
@@ -13,6 +13,22 @@
 - **Source:** https://github.com/Tharun2075/proofset . How it was built, with the verbatim prompts and the failing cases we fixed: [PROMPTS.md](PROMPTS.md).
 
 ![ProofSet on the live site: the demo case returns Eligible with D1, D3, D5 and a proof trace per rule](docs/screenshot.png)
+
+## Results on held-out cases
+
+All cases are fictional and AI-written, scored with the contest formula (decision 40 + evidence 60). "Read" sets were opened while tuning; "sealed" sets were only scored. **The first-contact column is the honest number**: it is what the app scored the first time it met a set it had never seen.
+
+| Set | Cases | Written by | Read while tuning? | First contact | After fixes (loop) |
+|---|---|---|---|---|---|
+| cw DEV | 50 | an AI case-writer by rule script (B2) | yes | 99.4 | 100.0 (loop 17) |
+| cw SEALED | 41 | same | no | 98.8 | 100.0 (loop 17) |
+| extra | 38 | kimi-k3.1, gpt-6.1-sol | no | 97.2 | 99.47 (loop 17) |
+| fresh FDEV | 24 | deepseek-v4-pro, gpt-6.1-sol | yes | 92.5 | 100.0 (loop 15) |
+| fresh FSEAL | 27 | same | no (one case's engine labels seen in loop 17) | 98.9 | 99.56 (loop 17) |
+| fresh2 G2SEAL | 19 | kimi-k3.1, glm-5, gpt-6.1-sol | no | 100.0 | 100.0 (loop 17) |
+| fresh3 H3SEAL | 15 | kimi-k3.1, gpt-6.1-sol | no | 89.5 | 99.2 (loop 17) |
+
+First-contact scores are the ones to trust; every number here is on AI-written fictional cases, not on the hidden contest cases. Loop numbers point to [PROMPTS.md](PROMPTS.md).
 
 ## Who it helps, and why Problem 1
 
@@ -27,7 +43,6 @@ ProofSet answers "is this student eligible?" from a packet of messy records and 
 
 - Production: https://proofset-green.vercel.app = commit `4f78d5197060d9bdd58b02f908cfbe0901549904` (deployment `proofset-pl0ykzap1`, promoted from preview `proofset-kynspne68`; B12 missing-fact gap citation).
 - Rollback: previous production is commit `04d650f006f82cf7c29b0745c349ba4eb08ef5af` (deployment `proofset-iy2ug3zdi`); restore with `vercel rollback proofset-iy2ug3zdi-tharuns-projects-6df271c6.vercel.app` (older: `742151a` = `proofset-28147ob9x`, `d9a667e` = `proofset-5qo9m8jqo`, `e829fe7` = `proofset-ellnrtmrd`, `9ade0a0` = `proofset-rhn8j3she`)
-- Uptime check for the chair (not installed): `*/15 * * * * cd <repo> && scripts/watch.sh >> ~/.workflow/logs/proofset-watch.log || cf-watch send "proofset prod check FAIL"` (cron), or a launchd StartInterval 900 job running the same line; about 1-2 US cents per run
 
 ## Contract
 
