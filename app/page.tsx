@@ -235,7 +235,16 @@ export default function Home() {
         <section className="card pending" aria-busy="true">
           <h3>Working on it: {elapsed} s</h3>
           <ol className="pending-steps">
-            {STEPS.map((step, i) => <li key={i}>{step}</li>)}
+            {STEPS.map((step, i) => {
+              const now = elapsed < 4 ? 0 : elapsed < 8 ? 1 : 2;
+              const state = i < now ? 'done' : i === now ? 'now' : 'next';
+              return (
+                <li key={i} aria-current={state === 'now' ? 'step' : undefined}
+                  style={state === 'now' ? { color: 'var(--ink)', fontWeight: 600 } : undefined}>
+                  {step}{state === 'done' ? ' (done)' : state === 'now' ? ' (now)' : ''}
+                </li>
+              );
+            })}
           </ol>
           <p className="meta">Usually 5-15 s.</p>
         </section>

@@ -46,6 +46,41 @@ Three trivial answerers, scored by the same formula, show what the app adds. Rer
 
 First-contact scores are the ones to trust; every number here is on AI-written fictional cases, not on the hidden contest cases. Loop numbers point to [PROMPTS.md](PROMPTS.md).
 
+### Rates with 95% intervals (first contact)
+
+The score columns above are means. These are counts out of the same first-contact runs, with the Wilson 95% interval in brackets. They are generated, not typed: `python3 scripts/intervals.py --md` reads `eval/reports/first-contact.json` (per-case results kept from the runs; made once by `scripts/collect_first_contact.py`). "Decision right" ignores evidence; "full marks" needs the right decision and the exact accepted evidence set. Small sets give wide intervals: H3SEAL has 15 cases, so 10/15 could be anywhere from 42% to 85%.
+
+| Set | Cases | Decision right | Full marks (100) |
+|---|---|---|---|
+| cw DEV | 50 | 50/50 = 100.0% [92.9, 100.0] | 49/50 = 98.0% [89.5, 99.6] |
+| cw SEALED | 41 | 40/41 = 97.6% [87.4, 99.6] | 40/41 = 97.6% [87.4, 99.6] |
+| extra | 38 | 38/38 = 100.0% [90.8, 100.0] | 34/38 = 89.5% [75.9, 95.8] |
+| fresh FDEV | 24 | 22/24 = 91.7% [74.2, 97.7] | 19/24 = 79.2% [59.5, 90.8] |
+| fresh FSEAL | 27 | 27/27 = 100.0% [87.5, 100.0] | 26/27 = 96.3% [81.7, 99.3] |
+| fresh2 G2SEAL | 19 | 19/19 = 100.0% [83.2, 100.0] | 19/19 = 100.0% [83.2, 100.0] |
+| fresh3 H3SEAL | 15 | 15/15 = 100.0% [79.6, 100.0] | 10/15 = 66.7% [41.7, 84.8] |
+| All sets | 214 | 211/214 = 98.6% [96.0, 99.5] | 197/214 = 92.1% [87.6, 95.0] |
+
+## Architecture
+
+```mermaid
+flowchart LR
+  A[Packet: question + records] --> B[1 Extract<br/>model reads, quotes facts]
+  B --> C[2 Rules in code<br/>final beats draft,<br/>correction beats original,<br/>message never counts]
+  C --> D[3 Decide + minimal<br/>set cover, max 5 IDs]
+  A --> X[Independent cross-check model]
+  D --> E{Agree?}
+  X --> E
+  E -- yes --> V[Validate IDs]
+  E -- no --> T[Tie-break call] --> V
+  V --> R[Answer: decision + evidence]
+  B -. error or 23 s budget .-> F[Deterministic fallback]
+  X -. error or 23 s budget .-> F
+  F --> V
+```
+
+Models only read; code decides. Every answer passes the same validator, including the fallback.
+
 ## Who it helps, and why Problem 1
 
 - **The placement officer** who has to clear a 30-record packet per student before a drive closes: drafts, re-issued transcripts, corrections and forwarded chat messages all look alike in a folder. ProofSet answers with the few records that settle it, so the officer checks 2-4 documents, not 30.

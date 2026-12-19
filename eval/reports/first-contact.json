@@ -1,0 +1,1086 @@
+{
+"cw DEV": [
+{
+"case_id": "cw-bc-01",
+"score": 100.0,
+"ok": true
+},
+{
+"case_id": "cw-bc-03",
+"score": 100.0,
+"ok": true
+},
+{
+"case_id": "cw-bc-05",
+"score": 100.0,
+"ok": true
+},
+{
+"case_id": "cw-bc-07",
+"score": 100.0,
+"ok": true
+},
+{
+"case_id": "cw-cf-01",
+"score": 100.0,
+"ok": true
+},
+{
+"case_id": "cw-cf-03",
+"score": 100.0,
+"ok": true
+},
+{
+"case_id": "cw-cf-05",
+"score": 100.0,
+"ok": true
+},
+{
+"case_id": "cw-cf-07",
+"score": 100.0,
+"ok": true
+},
+{
+"case_id": "cw-co-01",
+"score": 100.0,
+"ok": true
+},
+{
+"case_id": "cw-co-03",
+"score": 100.0,
+"ok": true
+},
+{
+"case_id": "cw-co-05",
+"score": 100.0,
+"ok": true
+},
+{
+"case_id": "cw-df-01",
+"score": 100.0,
+"ok": true
+},
+{
+"case_id": "cw-df-03",
+"score": 100.0,
+"ok": true
+},
+{
+"case_id": "cw-df-05",
+"score": 100.0,
+"ok": true
+},
+{
+"case_id": "cw-df-07",
+"score": 100.0,
+"ok": true
+},
+{
+"case_id": "cw-ec-01",
+"score": 100.0,
+"ok": true
+},
+{
+"case_id": "cw-ec-03",
+"score": 100.0,
+"ok": true
+},
+{
+"case_id": "cw-ec-05",
+"score": 70.0,
+"ok": true
+},
+{
+"case_id": "cw-ec-07",
+"score": 100.0,
+"ok": true
+},
+{
+"case_id": "cw-fp-01-a",
+"score": 100.0,
+"ok": true
+},
+{
+"case_id": "cw-fp-01-b",
+"score": 100.0,
+"ok": true
+},
+{
+"case_id": "cw-fp-03-a",
+"score": 100.0,
+"ok": true
+},
+{
+"case_id": "cw-fp-03-b",
+"score": 100.0,
+"ok": true
+},
+{
+"case_id": "cw-fp-05-a",
+"score": 100.0,
+"ok": true
+},
+{
+"case_id": "cw-fp-05-b",
+"score": 100.0,
+"ok": true
+},
+{
+"case_id": "cw-md-01",
+"score": 100.0,
+"ok": true
+},
+{
+"case_id": "cw-md-03",
+"score": 100.0,
+"ok": true
+},
+{
+"case_id": "cw-md-05",
+"score": 100.0,
+"ok": true
+},
+{
+"case_id": "cw-me-01",
+"score": 100.0,
+"ok": true
+},
+{
+"case_id": "cw-me-03",
+"score": 100.0,
+"ok": true
+},
+{
+"case_id": "cw-me-05",
+"score": 100.0,
+"ok": true
+},
+{
+"case_id": "cw-me-07",
+"score": 100.0,
+"ok": true
+},
+{
+"case_id": "cw-mm-01",
+"score": 100.0,
+"ok": true
+},
+{
+"case_id": "cw-mm-03",
+"score": 100.0,
+"ok": true
+},
+{
+"case_id": "cw-mm-05",
+"score": 100.0,
+"ok": true
+},
+{
+"case_id": "cw-mm-07",
+"score": 100.0,
+"ok": true
+},
+{
+"case_id": "cw-pe-01",
+"score": 100.0,
+"ok": true
+},
+{
+"case_id": "cw-pe-03",
+"score": 100.0,
+"ok": true
+},
+{
+"case_id": "cw-pe-05",
+"score": 100.0,
+"ok": true
+},
+{
+"case_id": "cw-pe-07",
+"score": 100.0,
+"ok": true
+},
+{
+"case_id": "cw-pi-01",
+"score": 100.0,
+"ok": true
+},
+{
+"case_id": "cw-pi-03",
+"score": 100.0,
+"ok": true
+},
+{
+"case_id": "cw-pi-05",
+"score": 100.0,
+"ok": true
+},
+{
+"case_id": "cw-pi-07",
+"score": 100.0,
+"ok": true
+},
+{
+"case_id": "cw-qw-01",
+"score": 100.0,
+"ok": true
+},
+{
+"case_id": "cw-qw-03",
+"score": 100.0,
+"ok": true
+},
+{
+"case_id": "cw-qw-05",
+"score": 100.0,
+"ok": true
+},
+{
+"case_id": "cw-sf-01",
+"score": 100.0,
+"ok": true
+},
+{
+"case_id": "cw-sf-03",
+"score": 100.0,
+"ok": true
+},
+{
+"case_id": "cw-sf-05",
+"score": 100.0,
+"ok": true
+}
+],
+"cw SEALED": [
+{
+"case_id": "cw-bc-02",
+"score": 100.0,
+"ok": true
+},
+{
+"case_id": "cw-bc-04",
+"score": 100.0,
+"ok": true
+},
+{
+"case_id": "cw-bc-06",
+"score": 100.0,
+"ok": true
+},
+{
+"case_id": "cw-bc-08",
+"score": 100.0,
+"ok": true
+},
+{
+"case_id": "cw-cf-02",
+"score": 100.0,
+"ok": true
+},
+{
+"case_id": "cw-cf-04",
+"score": 100.0,
+"ok": true
+},
+{
+"case_id": "cw-cf-06",
+"score": 100.0,
+"ok": true
+},
+{
+"case_id": "cw-co-02",
+"score": 100.0,
+"ok": true
+},
+{
+"case_id": "cw-co-04",
+"score": 100.0,
+"ok": true
+},
+{
+"case_id": "cw-co-06",
+"score": 100.0,
+"ok": true
+},
+{
+"case_id": "cw-df-02",
+"score": 100.0,
+"ok": true
+},
+{
+"case_id": "cw-df-04",
+"score": 100.0,
+"ok": true
+},
+{
+"case_id": "cw-df-06",
+"score": 100.0,
+"ok": true
+},
+{
+"case_id": "cw-ec-02",
+"score": 100.0,
+"ok": true
+},
+{
+"case_id": "cw-ec-04",
+"score": 100.0,
+"ok": true
+},
+{
+"case_id": "cw-ec-06",
+"score": 100.0,
+"ok": true
+},
+{
+"case_id": "cw-fp-02-a",
+"score": 100.0,
+"ok": true
+},
+{
+"case_id": "cw-fp-02-b",
+"score": 100.0,
+"ok": true
+},
+{
+"case_id": "cw-fp-04-a",
+"score": 100.0,
+"ok": true
+},
+{
+"case_id": "cw-fp-04-b",
+"score": 51.43,
+"ok": false
+},
+{
+"case_id": "cw-md-02",
+"score": 100.0,
+"ok": true
+},
+{
+"case_id": "cw-md-04",
+"score": 100.0,
+"ok": true
+},
+{
+"case_id": "cw-md-06",
+"score": 100.0,
+"ok": true
+},
+{
+"case_id": "cw-me-02",
+"score": 100.0,
+"ok": true
+},
+{
+"case_id": "cw-me-04",
+"score": 100.0,
+"ok": true
+},
+{
+"case_id": "cw-me-06",
+"score": 100.0,
+"ok": true
+},
+{
+"case_id": "cw-mm-02",
+"score": 100.0,
+"ok": true
+},
+{
+"case_id": "cw-mm-04",
+"score": 100.0,
+"ok": true
+},
+{
+"case_id": "cw-mm-06",
+"score": 100.0,
+"ok": true
+},
+{
+"case_id": "cw-pe-02",
+"score": 100.0,
+"ok": true
+},
+{
+"case_id": "cw-pe-04",
+"score": 100.0,
+"ok": true
+},
+{
+"case_id": "cw-pe-06",
+"score": 100.0,
+"ok": true
+},
+{
+"case_id": "cw-pi-02",
+"score": 100.0,
+"ok": true
+},
+{
+"case_id": "cw-pi-04",
+"score": 100.0,
+"ok": true
+},
+{
+"case_id": "cw-pi-06",
+"score": 100.0,
+"ok": true
+},
+{
+"case_id": "cw-qw-02",
+"score": 100.0,
+"ok": true
+},
+{
+"case_id": "cw-qw-04",
+"score": 100.0,
+"ok": true
+},
+{
+"case_id": "cw-qw-06",
+"score": 100.0,
+"ok": true
+},
+{
+"case_id": "cw-sf-02",
+"score": 100.0,
+"ok": true
+},
+{
+"case_id": "cw-sf-04",
+"score": 100.0,
+"ok": true
+},
+{
+"case_id": "cw-sf-06",
+"score": 100.0,
+"ok": true
+}
+],
+"extra": [
+{
+"case_id": "x-ka-01",
+"score": 100.0,
+"ok": true
+},
+{
+"case_id": "x-ka-02",
+"score": 100.0,
+"ok": true
+},
+{
+"case_id": "x-ka-03",
+"score": 100.0,
+"ok": true
+},
+{
+"case_id": "x-ka-04",
+"score": 100.0,
+"ok": true
+},
+{
+"case_id": "x-ka-05",
+"score": 100.0,
+"ok": true
+},
+{
+"case_id": "x-ka-06",
+"score": 100.0,
+"ok": true
+},
+{
+"case_id": "x-ka-07",
+"score": 100.0,
+"ok": true
+},
+{
+"case_id": "x-ka-08",
+"score": 100.0,
+"ok": true
+},
+{
+"case_id": "x-kb-01",
+"score": 100.0,
+"ok": true
+},
+{
+"case_id": "x-kb-02",
+"score": 100.0,
+"ok": true
+},
+{
+"case_id": "x-kb-03",
+"score": 100.0,
+"ok": true
+},
+{
+"case_id": "x-kb-04",
+"score": 100.0,
+"ok": true
+},
+{
+"case_id": "x-kb-05",
+"score": 100.0,
+"ok": true
+},
+{
+"case_id": "x-kb-06",
+"score": 100.0,
+"ok": true
+},
+{
+"case_id": "x-kb-07",
+"score": 64.0,
+"ok": true
+},
+{
+"case_id": "x-kb-08",
+"score": 100.0,
+"ok": true
+},
+{
+"case_id": "x-kb-09",
+"score": 100.0,
+"ok": true
+},
+{
+"case_id": "x-kb-10",
+"score": 100.0,
+"ok": true
+},
+{
+"case_id": "x-sa-01",
+"score": 100.0,
+"ok": true
+},
+{
+"case_id": "x-sa-02",
+"score": 100.0,
+"ok": true
+},
+{
+"case_id": "x-sa-03",
+"score": 100.0,
+"ok": true
+},
+{
+"case_id": "x-sa-04",
+"score": 100.0,
+"ok": true
+},
+{
+"case_id": "x-sa-05",
+"score": 100.0,
+"ok": true
+},
+{
+"case_id": "x-sa-06",
+"score": 80.0,
+"ok": true
+},
+{
+"case_id": "x-sa-07",
+"score": 100.0,
+"ok": true
+},
+{
+"case_id": "x-sa-08",
+"score": 100.0,
+"ok": true
+},
+{
+"case_id": "x-sa-09",
+"score": 100.0,
+"ok": true
+},
+{
+"case_id": "x-sa-10",
+"score": 100.0,
+"ok": true
+},
+{
+"case_id": "x-sb-01",
+"score": 100.0,
+"ok": true
+},
+{
+"case_id": "x-sb-02",
+"score": 100.0,
+"ok": true
+},
+{
+"case_id": "x-sb-03",
+"score": 100.0,
+"ok": true
+},
+{
+"case_id": "x-sb-04",
+"score": 100.0,
+"ok": true
+},
+{
+"case_id": "x-sb-05",
+"score": 100.0,
+"ok": true
+},
+{
+"case_id": "x-sb-06",
+"score": 100.0,
+"ok": true
+},
+{
+"case_id": "x-sb-07",
+"score": 80.0,
+"ok": true
+},
+{
+"case_id": "x-sb-08",
+"score": 70.0,
+"ok": true
+},
+{
+"case_id": "x-sb-09",
+"score": 100.0,
+"ok": true
+},
+{
+"case_id": "x-sb-10",
+"score": 100.0,
+"ok": true
+}
+],
+"fresh FDEV": [
+{
+"case_id": "f-da-01",
+"score": 100.0,
+"ok": true
+},
+{
+"case_id": "f-db-01",
+"score": 100.0,
+"ok": true
+},
+{
+"case_id": "f-db-03",
+"score": 100.0,
+"ok": true
+},
+{
+"case_id": "f-db-05",
+"score": 70.0,
+"ok": true
+},
+{
+"case_id": "f-db-07",
+"score": 88.0,
+"ok": true
+},
+{
+"case_id": "f-dc-01",
+"score": 100.0,
+"ok": true
+},
+{
+"case_id": "f-dc-03",
+"score": 48.0,
+"ok": false
+},
+{
+"case_id": "f-dc-05",
+"score": 100.0,
+"ok": true
+},
+{
+"case_id": "f-dc-07",
+"score": 100.0,
+"ok": true
+},
+{
+"case_id": "f-dc-09",
+"score": 100.0,
+"ok": true
+},
+{
+"case_id": "f-sa-01",
+"score": 34.29,
+"ok": false
+},
+{
+"case_id": "f-sa-03",
+"score": 100.0,
+"ok": true
+},
+{
+"case_id": "f-sa-05",
+"score": 100.0,
+"ok": true
+},
+{
+"case_id": "f-sa-07",
+"score": 100.0,
+"ok": true
+},
+{
+"case_id": "f-sa-09",
+"score": 100.0,
+"ok": true
+},
+{
+"case_id": "f-sb-01",
+"score": 80.0,
+"ok": true
+},
+{
+"case_id": "f-sb-03",
+"score": 100.0,
+"ok": true
+},
+{
+"case_id": "f-sb-05",
+"score": 100.0,
+"ok": true
+},
+{
+"case_id": "f-sb-07",
+"score": 100.0,
+"ok": true
+},
+{
+"case_id": "f-sc-01",
+"score": 100.0,
+"ok": true
+},
+{
+"case_id": "f-sc-03",
+"score": 100.0,
+"ok": true
+},
+{
+"case_id": "f-sc-05",
+"score": 100.0,
+"ok": true
+},
+{
+"case_id": "f-sc-07",
+"score": 100.0,
+"ok": true
+},
+{
+"case_id": "f-sc-09",
+"score": 100.0,
+"ok": true
+}
+],
+"fresh FSEAL": [
+{
+"case_id": "f-da-02",
+"score": 70.0,
+"ok": true
+},
+{
+"case_id": "f-da-04",
+"score": 100.0,
+"ok": true
+},
+{
+"case_id": "f-da-06",
+"score": 100.0,
+"ok": true
+},
+{
+"case_id": "f-db-02",
+"score": 100.0,
+"ok": true
+},
+{
+"case_id": "f-db-04",
+"score": 100.0,
+"ok": true
+},
+{
+"case_id": "f-db-06",
+"score": 100.0,
+"ok": true
+},
+{
+"case_id": "f-db-08",
+"score": 100.0,
+"ok": true
+},
+{
+"case_id": "f-db-10",
+"score": 100.0,
+"ok": true
+},
+{
+"case_id": "f-dc-02",
+"score": 100.0,
+"ok": true
+},
+{
+"case_id": "f-dc-04",
+"score": 100.0,
+"ok": true
+},
+{
+"case_id": "f-dc-06",
+"score": 100.0,
+"ok": true
+},
+{
+"case_id": "f-dc-08",
+"score": 100.0,
+"ok": true
+},
+{
+"case_id": "f-dc-10",
+"score": 100.0,
+"ok": true
+},
+{
+"case_id": "f-sa-02",
+"score": 100.0,
+"ok": true
+},
+{
+"case_id": "f-sa-04",
+"score": 100.0,
+"ok": true
+},
+{
+"case_id": "f-sa-06",
+"score": 100.0,
+"ok": true
+},
+{
+"case_id": "f-sa-08",
+"score": 100.0,
+"ok": true
+},
+{
+"case_id": "f-sa-10",
+"score": 100.0,
+"ok": true
+},
+{
+"case_id": "f-sb-02",
+"score": 100.0,
+"ok": true
+},
+{
+"case_id": "f-sb-04",
+"score": 100.0,
+"ok": true
+},
+{
+"case_id": "f-sb-06",
+"score": 100.0,
+"ok": true
+},
+{
+"case_id": "f-sb-08",
+"score": 100.0,
+"ok": true
+},
+{
+"case_id": "f-sb-10",
+"score": 100.0,
+"ok": true
+},
+{
+"case_id": "f-sc-02",
+"score": 100.0,
+"ok": true
+},
+{
+"case_id": "f-sc-04",
+"score": 100.0,
+"ok": true
+},
+{
+"case_id": "f-sc-06",
+"score": 100.0,
+"ok": true
+},
+{
+"case_id": "f-sc-10",
+"score": 100.0,
+"ok": true
+}
+],
+"fresh2 G2SEAL": [
+{
+"case_id": "g-02",
+"score": 100.0,
+"ok": true
+},
+{
+"case_id": "g-04",
+"score": 100.0,
+"ok": true
+},
+{
+"case_id": "g-06",
+"score": 100.0,
+"ok": true
+},
+{
+"case_id": "g-08",
+"score": 100.0,
+"ok": true
+},
+{
+"case_id": "g-10",
+"score": 100.0,
+"ok": true
+},
+{
+"case_id": "g-12",
+"score": 100.0,
+"ok": true
+},
+{
+"case_id": "g-14",
+"score": 100.0,
+"ok": true
+},
+{
+"case_id": "g-16",
+"score": 100.0,
+"ok": true
+},
+{
+"case_id": "g-18",
+"score": 100.0,
+"ok": true
+},
+{
+"case_id": "g-22",
+"score": 100.0,
+"ok": true
+},
+{
+"case_id": "g-24",
+"score": 100.0,
+"ok": true
+},
+{
+"case_id": "g-32",
+"score": 100.0,
+"ok": true
+},
+{
+"case_id": "g-34",
+"score": 100.0,
+"ok": true
+},
+{
+"case_id": "g-36",
+"score": 100.0,
+"ok": true
+},
+{
+"case_id": "g-42",
+"score": 100.0,
+"ok": true
+},
+{
+"case_id": "g-44",
+"score": 100.0,
+"ok": true
+},
+{
+"case_id": "g-46",
+"score": 100.0,
+"ok": true
+},
+{
+"case_id": "g-54",
+"score": 100.0,
+"ok": true
+},
+{
+"case_id": "g-56",
+"score": 100.0,
+"ok": true
+}
+],
+"fresh3 H3SEAL": [
+{
+"case_id": "h-02",
+"score": 60.0,
+"ok": true
+},
+{
+"case_id": "h-04",
+"score": 64.0,
+"ok": true
+},
+{
+"case_id": "h-06",
+"score": 100.0,
+"ok": true
+},
+{
+"case_id": "h-08",
+"score": 100.0,
+"ok": true
+},
+{
+"case_id": "h-10",
+"score": 60.0,
+"ok": true
+},
+{
+"case_id": "h-12",
+"score": 70.0,
+"ok": true
+},
+{
+"case_id": "h-14",
+"score": 100.0,
+"ok": true
+},
+{
+"case_id": "h-16",
+"score": 100.0,
+"ok": true
+},
+{
+"case_id": "h-18",
+"score": 100.0,
+"ok": true
+},
+{
+"case_id": "h-20",
+"score": 100.0,
+"ok": true
+},
+{
+"case_id": "h-22",
+"score": 100.0,
+"ok": true
+},
+{
+"case_id": "h-24",
+"score": 88.0,
+"ok": true
+},
+{
+"case_id": "h-26",
+"score": 100.0,
+"ok": true
+},
+{
+"case_id": "h-28",
+"score": 100.0,
+"ok": true
+},
+{
+"case_id": "h-30",
+"score": 100.0,
+"ok": true
+}
+]
+}
