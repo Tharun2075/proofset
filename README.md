@@ -9,6 +9,8 @@
   # -> {"case_id":"DEMO-1","decision":"eligible","evidence":["D1","D3","D5"]}
   ```
 - **Deployed commit:** `6e3eeccdba4befff12cd26f6ca1aaa29834c65f2` (Vercel production, 2026-12-20; `/api/health` shows it live).
+- **Latency (measured):** p50 about 10.5 s and p95 about 15.8 s over 222 live calls (max 20.1 s), well under the 30 s per-request limit. Each call makes two model calls in parallel.
+- **Main vs deployed:** `main` may carry docs-only commits after the deployed commit `6e3eecc`; the engine code is identical (`git diff --stat 6e3eecc..HEAD -- lib app/api` is empty).
 - **Live commit check:** https://proofset-green.vercel.app/api/health returns `{"ok":true,"commit":"<40-char SHA>","deployment":...,"built_at":...}` with no model call.
 - **Paste records:** on the page, the **Paste records** tab takes a question and one record per line (`D1: text`), so you do not need to write JSON.
 - **One-command eval** (91 fictional held-out cases, stdlib Python, ~15 min): `npm run holdout -- https://proofset-green.vercel.app/api/context-war`. Last report: `eval/reports/` (`last-sealed.json`: SEALED 100.0 on 41 cases, run on the preview of the deployed commit).
@@ -203,5 +205,8 @@ The key lives only in the server environment (`ANTHROPIC_API_KEY`), never in the
 
 ## Known limits
 
+- Latency is the main cost: about 10 s per answer, because two model calls run per case (p50 10.5 s, p95 15.8 s, max 20.1 s on 222 calls). It fits the 30 s limit, but it is slower than a rule-only answer.
+- If the model calls fail or time out, the answer falls back to the no-model path. On a case that needs the models' reading of messy text, that fallback usually answers `insufficient_info` instead of the right decision. It is valid in shape but can be wrong.
+- All test data is fictional and written in English by us and our tools (no real student data). Other languages, scanned documents and layouts we have not seen are untested, and we have not seen the organisers' hidden cases.
 - The rate limits are kept in memory per server instance. Behind several instances they are approximate. The client IP comes from `x-real-ip`, which Vercel sets; on another host without a trusted proxy it can be spoofed. The global bucket still caps total spend.
 - The models do not take a temperature setting. Repeatability comes from deciding in code plus the cache.

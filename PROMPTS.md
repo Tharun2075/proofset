@@ -1,5 +1,7 @@
 # PROMPTS.md: what we asked the models, and what we kept
 
+**Index:** [How this was steered](#how-this-was-steered) · [Runtime prompts](#runtime-prompts-inside-the-product) · [Real failing cases](#real-failing-cases-case---change---result) · [Build prompts](#build-prompts-how-the-product-was-made) · [Test-and-revise loops](#test-and-revise-loops) · [Verbatim build prompts](#build-prompts-verbatim-redacted)
+
 Each prompt is tagged **KEPT** or **REFUSED**, with a one-line reason. Then come the test-and-revise loops, three real failing-case entries with the numbers, and at the end the verbatim build prompts (paths and secret names redacted), starting from prompt 1.
 
 The held-out cases behind every number below are in `eval/cases/` (91 fictional cases: `dev/` = odd ids, which we read and tuned on; `sealed/` = even ids, scored only). Re-run them with `npm run holdout -- <url>/api/context-war`; the last report is in `eval/reports/`.
