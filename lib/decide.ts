@@ -77,7 +77,10 @@ export function companions(ids: string[], traces: CriterionTrace[], r: Resolved,
       if (r.policies.includes(id) || !(r.records ?? []).includes(id)) continue;
       const t = text.get(id) ?? '';
       if (t.toLowerCase().includes(name)) continue;
-      const toks = (t.match(IDTOK) ?? []).filter((k) => !question.includes(k));
+      const all = t.match(IDTOK) ?? [];
+      // the record carries the id the question gives: the question itself links name and id
+      if (all.some((k) => question.includes(k))) continue;
+      const toks = all;
       if (!toks.length || [...ids, ...add].some((x) => named.includes(x) && toks.some((k) => (text.get(x) ?? '').includes(k)))) continue;
       const link = named.find((x) => toks.some((k) => (text.get(x) ?? '').includes(k)));
       if (link) add.push(link);

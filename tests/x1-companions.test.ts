@@ -73,6 +73,10 @@ describe('record naming the student only by roll number', () => {
   it('not when the question gives the roll', () => {
     expect(sorted(run([fin, roll, link], ex, 'Is Meera Pandey (21CS044) eligible?').evidence)).toEqual(['D11', 'D4']);
   });
+  it('not when the question gives the roll, even if a named table shares other rolls', () => {
+    const table = { id: 'D24', text: 'Official registrar list: Meera Pandey 21CS044 CGPA 7.2; Ravi Iyer 21CS051 CGPA 8.0.' };
+    expect(sorted(run([fin, roll, table], ex, 'Is Meera Pandey (21CS044) eligible?').evidence)).toEqual(['D11', 'D4']);
+  });
   it('not when the proof names the student', () => {
     const named = { id: 'D4', text: 'Official backlog statement: Meera Pandey (21CS044) - 2 active backlogs.' };
     expect(sorted(run([fin, named, link], ex).evidence)).toEqual(['D11', 'D4']);
