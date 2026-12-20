@@ -8,6 +8,7 @@ const body = IBM_Plex_Sans({ subsets: ['latin'], weight: ['400', '600'], variabl
 const mono = IBM_Plex_Mono({ subsets: ['latin'], weight: ['400'], variable: '--font-mono', display: 'swap' });
 
 export const metadata: Metadata = {
+  metadataBase: new URL('https://proofset-green.vercel.app'),
   title: 'ProofSet: eligibility with the smallest proof',
   description: 'Reads a packet of placement records, applies authority rules, and cites the smallest set of documents that proves the answer.',
 };
