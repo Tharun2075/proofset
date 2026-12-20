@@ -13,6 +13,10 @@ export interface Resolved {
   restoredBy: Record<string, string[]>;
   /** criterion key -> official documents that show its value or threshold is pending / not on file */
   gaps: Record<string, string[]>;
+  /** the student the question asks about (as extracted) */
+  student?: string;
+  /** live official records about the target student (may link a name to a roll / id) */
+  records?: string[];
 }
 
 /** a fact that actually states a value (not just "remains as issued") */
@@ -31,6 +35,34 @@ export function unitMismatch(f: Fact, c: Criterion | undefined): boolean {
 
 /** words that say a value or threshold is not there yet */
 const PENDING = /pending|withheld|not (yet )?(been )?(issued|on file|available|received|released|declared|placed)|awaited|no (official )?[\w -]{0,40}(certificate|count|percentage|value|result|record|level|cut-?off|threshold)[\w ]{0,20}(issued|on file|available)|unverified|under (review|verification)/i;
+
+const MONTHS = ['jan', 'feb', 'mar', 'apr', 'may', 'jun', 'jul', 'aug', 'sep', 'oct', 'nov', 'dec'];
+const MON = '(jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)[a-z]*\\.?';
+const DATE_RES: [RegExp, (m: RegExpMatchArray) => [number, number, number]][] = [
+  [/^(\d{4})-(\d{1,2})-(\d{1,2})/, (m) => [+m[1], +m[2], +m[3]]],
+  [/^(\d{1,2})[./-](\d{1,2})[./-](\d{4})/, (m) => [+m[3], +m[2], +m[1]]], // Indian dd.mm.yyyy
+  [new RegExp(`^(\\d{1,2})(?:st|nd|rd|th)?(?: of)? ${MON},?(?: (\\d{4}))?`, 'i'), (m) => [+(m[3] ?? 0), MONTHS.indexOf(m[2].toLowerCase()) + 1, +m[1]]],
+  [new RegExp(`^${MON} (\\d{1,2})(?:st|nd|rd|th)?,?(?: (\\d{4}))?`, 'i'), (m) => [+(m[3] ?? 0), MONTHS.indexOf(m[1].toLowerCase()) + 1, +m[2]]],
+];
+/** The document's own date: the date right after "dated", "issued (on)", "Date:". Undated -> null (never a date it merely mentions). */
+// "<doc> to / of / for the transcript dated X", "this corrects the record dated X": X is the other record's date
+const OTHER_REF = /\b(?:(?:to|of|for|in|on|against|regarding|re)\s+(?:the|its|their|his|her|your|this|that)|correct(?:s|ing)?|amend(?:s|ing)?|replac(?:es|ing)|supersed(?:es|ing)|revis(?:es|ing)|withdraw(?:s|ing)?|cancel(?:s|ling)?)\b/i;
+export function ownDate(text: string): { y: number; v: number } | null {
+  const at = /\b(?:dated|issued(?: on)?|date[d:]?:?)\s+/gi;
+  for (const m of text.matchAll(at)) {
+    // only the doc's own header / opening clause: skip a date that belongs to a record this one refers to
+    const clause = text.slice(0, m.index!).split(/[.;!?](?:\s|$)|\n/).pop() ?? '';
+    if (OTHER_REF.test(clause)) continue;
+    const rest = text.slice(m.index! + m[0].length, m.index! + m[0].length + 40);
+    for (const [re, f] of DATE_RES) {
+      const d = rest.match(re);
+      if (!d) continue;
+      const [y, mo, day] = f(d);
+      if (mo >= 1 && mo <= 12 && day >= 1 && day <= 31) return { y, v: y * 10000 + mo * 100 + day };
+    }
+  }
+  return null;
+}
 
 const POLICY_KINDS = new Set(['final_policy', 'draft_policy']);
 const RECORD_KINDS = new Set(['official_record', 'official_correction']);
@@ -149,7 +181,32 @@ export function resolve(ex: Extraction, docs: Doc[]): Resolved {
     if (later.some((w) => w.full && takesAway(w, z.id, k, depth + 1))) return true;
     return states(z.id, k) || z.full || (noFacts(z.id) && isCorr(x));
   };
-  const dead = (x: string, k: string) => (supBy.get(x) ?? []).some((z) => takesAway(z, x, k));
+  // "An official correction replaces the earlier record": several dated corrections of the same record on the same
+  // criterion are a sequence, not a conflict. The newest replaces the older ones. Fires only when all are dated
+  // (same year style) and one is strictly newest; corrections of different records never compete.
+  const outdated = new Set<string>(); // `${doc}|${key}`
+  const text = new Map(docs.map((d) => [d.id, d.text]));
+  const plainRecords = (k: string) => [...meta.values()].filter((d) => d.kind === 'official_record' && d.about_target_student && states(d.id, k));
+  const corrGroups = new Map<string, string[]>(); // key|base -> correction ids
+  for (const f of ex.facts) {
+    const m = meta.get(f.doc_id);
+    if (m?.kind !== 'official_correction' || !m.about_target_student || !valued(f)) continue;
+    const base = m.supersedes.filter((o) => ids.has(o) && o !== m.id).sort().join(',');
+    const g = `${f.criterion_key}|${base}`;
+    if (!corrGroups.get(g)?.includes(m.id)) corrGroups.set(g, [...(corrGroups.get(g) ?? []), m.id]);
+  }
+  for (const [g, cs] of corrGroups) {
+    if (cs.length < 2) continue;
+    if (cs.some((id) => withdrawers(id).length)) continue; // a withdrawn member: the withdrawal rules decide, not dates
+    const [k, base] = g.split('|');
+    if (!base && plainRecords(k).length !== 1) continue; // unlinked: only when there is one record they can correct
+    const dated = cs.map((id) => ({ id, d: ownDate(text.get(id) ?? '') }));
+    if (dated.some((x) => !x.d) || new Set(dated.map((x) => x.d!.y > 0)).size > 1) continue;
+    dated.sort((a, b) => b.d!.v - a.d!.v);
+    if (dated[0].d!.v === dated[1].d!.v) continue;
+    for (const x of dated.slice(1)) outdated.add(`${x.id}|${k}`);
+  }
+  const dead = (x: string, k: string) => outdated.has(`${x}|${k}`) || (supBy.get(x) ?? []).some((z) => takesAway(z, x, k));
   const restoredBy: Record<string, string[]> = {};
   for (const [x, zs] of supBy) {
     const w = zs.flatMap((z) => withdrawers(z.id));
@@ -175,7 +232,7 @@ export function resolve(ex: Extraction, docs: Doc[]): Resolved {
     if (!c) continue;
     if (unitMismatch(f, c)) continue; // e.g. a CGPA read against a percentage rule
     if (dead(f.doc_id, f.criterion_key)) {
-      replaced.set(f.doc_id, `relevant values corrected by ${(supBy.get(f.doc_id) ?? []).map((z) => z.id).join(', ')}`);
+      replaced.set(f.doc_id, outdated.has(`${f.doc_id}|${f.criterion_key}`) ? 'replaced by a newer official correction of the same record' : `relevant values corrected by ${(supBy.get(f.doc_id) ?? []).map((z) => z.id).join(', ')}`);
       continue;
     }
     if (m.kind === 'official_record' && !supBy.has(f.doc_id)) {
@@ -229,5 +286,7 @@ export function resolve(ex: Extraction, docs: Doc[]): Resolved {
     facts,
     ignored: [...ignored].map(([id, reason]) => ({ id, reason })),
     restoredBy,
+    student: ex.target_student,
+    records: [...meta.values()].filter((d) => RECORD_KINDS.has(d.kind) && d.about_target_student && !ignored.has(d.id)).map((d) => d.id),
   };
 }

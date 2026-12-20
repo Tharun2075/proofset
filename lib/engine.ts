@@ -43,7 +43,7 @@ export async function runCase(input: CaseInput): Promise<RunResult> {
   let engine: EngineAnswer | undefined;
   if (ex.status === 'fulfilled') {
     try {
-      engine = decide(resolve(ex.value, input.docs), input.docs);
+      engine = decide(resolve(ex.value, input.docs), input.docs, input.question);
     } catch (e) {
       errors.push(`engine: ${(e as Error).message}`);
     }
