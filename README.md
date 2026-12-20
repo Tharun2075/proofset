@@ -8,9 +8,9 @@
   curl -s https://proofset-green.vercel.app/api/context-war -H 'content-type: application/json' -d '{"case_id":"DEMO-1","question":"Is Asha eligible for the Nexa drive?","documents":[{"id":"D1","text":"Nexa final policy: CGPA at least 7.0 and zero active backlogs."},{"id":"D2","text":"DRAFT Nexa policy: CGPA at least 7.5."},{"id":"D3","text":"Registrar transcript: Asha CGPA 7.2."},{"id":"D4","text":"Chat: someone said Asha has a backlog."},{"id":"D5","text":"Exam cell: Asha has no active backlogs."}]}'
   # -> {"case_id":"DEMO-1","decision":"eligible","evidence":["D1","D3","D5"]}
   ```
-- **Deployed commit:** `cdc26e3cb4d39b0f2e5e4330608978bc69988a4e` (Vercel production, 2026-12-20; `/api/health` shows it live). It adds only the tab icon and share picture to `6e3eecc`; the engine code is identical (`git diff --stat 6e3eecc..cdc26e3 -- lib app/api` is empty).
+- **Deployed commit:** `55b7446d5f330a0c7e0a09a01104bcc1535910f8` (Vercel production, 2026-12-20; `/api/health` shows it live). It adds waiver handling to the extraction prompt over `cdc26e3` (a granted official waiver overrides the record for the waived rule and is cited), plus `tests/c12-waiver.test.ts`; all 91 local cases still score 100.
 - **Latency (measured):** p50 about 10.5 s and p95 about 15.8 s over 222 live calls (max 20.1 s), well under the 30 s per-request limit. Each call makes two model calls in parallel.
-- **Main vs deployed:** `main` may carry docs-only commits after the deployed commit `cdc26e3`; the engine code is identical (`git diff --stat cdc26e3..HEAD -- lib app/api` is empty).
+- **Main vs deployed:** `main` may carry docs-only commits after the deployed commit `55b7446`; the engine code is identical (`git diff --stat 55b7446..HEAD -- lib app/api` is empty).
 - **Live commit check:** https://proofset-green.vercel.app/api/health returns `{"ok":true,"commit":"<40-char SHA>","deployment":...,"built_at":...}` with no model call.
 - **Paste records:** on the page, the **Paste records** tab takes a question and one record per line (`D1: text`), so you do not need to write JSON.
 - **One-command eval** (91 fictional held-out cases, stdlib Python, ~15 min): `npm run holdout -- https://proofset-green.vercel.app/api/context-war`. Last report: `eval/reports/` (`last-sealed.json`: SEALED 100.0 on 41 cases, run on the preview of `6e3eecc`, whose engine code is identical to the deployed commit).
@@ -109,7 +109,7 @@ ProofSet answers "is this student eligible?" from a packet of messy records and 
 
 ## Deploy record
 
-- Production: https://proofset-green.vercel.app = commit `cdc26e3cb4d39b0f2e5e4330608978bc69988a4e` (M2 engine from `6e3eecc`: the v2 decision rules and the X1 fixes from loop 19, plus the tab icon and share picture; API contract unchanged).
+- Production: https://proofset-green.vercel.app = commit `55b7446d5f330a0c7e0a09a01104bcc1535910f8` (M2 engine from `6e3eecc` plus the waiver rule; tab icon and share picture; API contract unchanged).
 - Rollback: previous production is commit `1759c01dc5ef4b2b3e421b6e320880ac10d9fcfc` (deployment `proofset-6g29398ai`); restore with `vercel rollback proofset-6g29398ai-tharuns-projects-6df271c6.vercel.app`.
 
 ## Contract
