@@ -8,14 +8,12 @@
   curl -s https://proofset-green.vercel.app/api/context-war -H 'content-type: application/json' -d '{"case_id":"DEMO-1","question":"Is Asha eligible for the Nexa drive?","documents":[{"id":"D1","text":"Nexa final policy: CGPA at least 7.0 and zero active backlogs."},{"id":"D2","text":"DRAFT Nexa policy: CGPA at least 7.5."},{"id":"D3","text":"Registrar transcript: Asha CGPA 7.2."},{"id":"D4","text":"Chat: someone said Asha has a backlog."},{"id":"D5","text":"Exam cell: Asha has no active backlogs."}]}'
   # -> {"case_id":"DEMO-1","decision":"eligible","evidence":["D1","D3","D5"]}
   ```
-- **Deployed commit:** `1759c01dc5ef4b2b3e421b6e320880ac10d9fcfc` (Vercel production, deployment `proofset-6g29398ai`, 2026-12-20; `/api/health` shows it live).
+- **Deployed commit:** `6e3eeccdba4befff12cd26f6ca1aaa29834c65f2` (Vercel production, 2026-12-20; `/api/health` shows it live).
 - **Live commit check:** https://proofset-green.vercel.app/api/health returns `{"ok":true,"commit":"<40-char SHA>","deployment":...,"built_at":...}` with no model call.
 - **Paste records:** on the page, the **Paste records** tab takes a question and one record per line (`D1: text`), so you do not need to write JSON.
 - **One-command eval** (91 fictional held-out cases, stdlib Python, ~15 min): `npm run holdout -- https://proofset-green.vercel.app/api/context-war`. Last report: `eval/reports/` (`last-sealed.json`: SEALED 100.0 on 41 cases, run on the preview of the deployed commit).
 - **API docs:** the `/docs` page on the live site (contract, example, decision rules in plain words, limits). On the main page, **Run all samples** results download as CSV or JSON.
 - **Source:** https://github.com/Tharun2075/proofset . How it was built, with the verbatim prompts and the failing cases we fixed: [PROMPTS.md](PROMPTS.md).
-
-![ProofSet on the live site: the demo case returns Eligible with D1, D3, D5 and a proof trace per rule](docs/screenshot.png)
 
 ## Results on held-out cases
 
@@ -32,6 +30,8 @@ All cases are fictional and AI-written, scored with the contest formula (decisio
 | fresh3 H3SEAL | 15 | kimi-k3.1, gpt-6.1-sol | no | 89.5 | 99.2 (loop 17) |
 
 **Numbers in one file.** Every figure in the tables and intervals below is recomputed by `python3 scripts/numbers.py` from `eval/reports/*.json` and the `eval/` case folders into [numbers.json](numbers.json) (stdlib, no network; `--check` exits 1 if the file is stale).
+
+![ProofSet on the live site: the demo case returns Eligible with D1, D3, D5 and a proof trace per rule](docs/screenshot.png)
 
 ### Baselines (no model)
 
@@ -107,8 +107,8 @@ ProofSet answers "is this student eligible?" from a packet of messy records and 
 
 ## Deploy record
 
-- Production: https://proofset-green.vercel.app = commit `1759c01dc5ef4b2b3e421b6e320880ac10d9fcfc` (deployment `proofset-6g29398ai`; M1: fewest-ids citation, model fallback on 429/5xx, bad input answers 200 insufficient_info, /docs page, CSV/JSON export; API contract unchanged).
-- Rollback: previous production is commit `62fc820` (deployment `proofset-jgj6jougv`); restore with `vercel rollback proofset-jgj6jougv-tharuns-projects-6df271c6.vercel.app`.
+- Production: https://proofset-green.vercel.app = commit `6e3eeccdba4befff12cd26f6ca1aaa29834c65f2` (M2: the v2 decision rules and the X1 fixes from loop 19; API contract unchanged).
+- Rollback: previous production is commit `1759c01dc5ef4b2b3e421b6e320880ac10d9fcfc` (deployment `proofset-6g29398ai`); restore with `vercel rollback proofset-6g29398ai-tharuns-projects-6df271c6.vercel.app`.
 
 ## Contract
 

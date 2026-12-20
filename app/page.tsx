@@ -481,7 +481,7 @@ export default function Home() {
       )}
 
       <footer className="foot">
-        <a href={REPO}>Source</a>
+        <a href={REPO}>Source (GitHub repo)</a>
         <a href={`${REPO}/blob/main/PROMPTS.md`}>How it was built (PROMPTS.md)</a>
         <a href="/docs">API docs</a>
         <span>API: <span className="mono">POST /api/context-war</span></span>
