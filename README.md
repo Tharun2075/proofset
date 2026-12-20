@@ -9,6 +9,7 @@
   # -> {"case_id":"DEMO-1","decision":"eligible","evidence":["D1","D3","D5"]}
   ```
 - **Deployed commit:** `55b7446d5f330a0c7e0a09a01104bcc1535910f8` (Vercel production, 2026-12-20; `/api/health` shows it live). It adds waiver handling to the extraction prompt over `cdc26e3` (a granted official waiver overrides the record for the waived rule and is cited), plus `tests/c12-waiver.test.ts`; all 91 local cases still score 100.
+- **After close (2026-12-20, logging only):** the live commit moved from `55b7446` to `af1708c`, which only adds request/answer capture to the runtime logs (`lib/capture.ts`, written after the response is sent) for post-contest review; answers are unchanged (14/14 public cases plus the demo matched `55b7446`), so `git diff 55b7446..af1708c -- lib app/api` shows logging code only.
 - **Latency (measured):** p50 about 10.5 s and p95 about 15.8 s over 222 live calls (max 20.1 s), well under the 30 s per-request limit. Each call makes two model calls in parallel.
 - **Main vs deployed:** `main` may carry docs-only commits after the deployed commit `55b7446`; the engine code is identical (`git diff --stat 55b7446..HEAD -- lib app/api` is empty).
 - **Live commit check:** https://proofset-green.vercel.app/api/health returns `{"ok":true,"commit":"<40-char SHA>","deployment":...,"built_at":...}` with no model call.
