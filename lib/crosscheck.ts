@@ -14,6 +14,8 @@ const RULES = `Rules:
 - Unofficial messages (chats, emails from friends, rumours) never prove anything.
 - A proven disqualifier is enough to rule the student out: ineligible, evidence = governing policy + the record proving the failure (the correction, not the corrected record).
 - eligible only when every criterion of the final policy is proven by official records: evidence = policy + one record per criterion (a record covering two criteria counts once).
+- Records that disagree only matter when the difference changes the outcome: if every official value meets the criterion (or every one fails it), the criterion is settled; cite one of those records and do not call it a conflict.
+- An official record stating the measure the policy names (e.g. CGPA on a transcript) outranks a value converted from another measure (e.g. a percentage through a conversion chart); that is not a conflict. Use a conversion only when it is itself an official record and no direct value exists.
 - Otherwise (missing evidence, or conflicting records of equal authority) answer insufficient_info: evidence = policy + the conflicting or partial records.
 - Choose the smallest set of records that proves your answer. Never cite drafts, superseded records or messages.`;
 
