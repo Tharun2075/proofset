@@ -81,9 +81,11 @@ export function decide(r: Resolved, docs: Doc[]): EngineAnswer {
   // earliest proof in document order, so the pick does not follow the model's criteria order
   const failed = traces.filter((t) => t.state === 'failed').sort((a, b) => byOrder(a.fails[0], b.fails[0]) || a.key.localeCompare(b.key));
   if (failed.length && !r.policyUnproven) {
-    const t = failed[0];
-    const proof = t.fails[0];
-    const evidence = uniq([...rulesOf([t]), proof, ...(r.restoredBy?.[proof] ?? [])]).slice(0, MAX_IDS);
+    // several disqualifiers: cite the one that needs the fewest ids (an addendum rule or a restored record adds ids);
+    // ties keep document order, so with equal sizes the earliest proof wins as before
+    const cands = failed.flatMap((t) => t.fails.map((proof) => ({ t, proof, ev: uniq([...rulesOf([t]), proof, ...(r.restoredBy?.[proof] ?? [])]) })));
+    const { t, proof, ev } = cands.reduce((best, c) => (c.ev.length < best.ev.length ? c : best));
+    const evidence = ev.slice(0, MAX_IDS);
     return {
       ...base,
       decision: 'ineligible',
