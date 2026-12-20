@@ -14,7 +14,8 @@ const RULES = `Rules:
 - Unofficial messages (chats, emails from friends, rumours) never prove anything.
 - A proven disqualifier is enough to rule the student out: ineligible, evidence = governing policy + the record proving the failure (the correction, not the corrected record).
 - eligible only when every criterion of the final policy is proven by official records: evidence = policy + one record per criterion (a record covering two criteria counts once).
-- Otherwise (missing evidence, or conflicting records of equal authority) answer insufficient_info: evidence = policy + the conflicting or partial records.
+- Records that disagree only matter when the difference changes the outcome: if every official value meets the criterion (or every one fails it), the criterion is settled; cite one of those records and do not call it a conflict.
+- Otherwise (missing evidence, or conflicting records of equal authority where one value meets and another fails) answer insufficient_info: evidence = policy + the conflicting or partial records.
 - Choose the smallest set of records that proves your answer. Never cite drafts, superseded records or messages.`;
 
 export async function crossCheck(input: CaseInput, ms: number): Promise<Answer & { reasoning: string }> {
