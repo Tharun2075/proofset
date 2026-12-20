@@ -4,6 +4,8 @@ import { explain } from '@/lib/explain';
 import { cacheGet, cacheSet, globalStore, rawStore, requestKey, takeToken } from '@/lib/guard';
 import { InputError, normalizeInput } from '@/lib/normalize';
 import { fallbackAnswer } from '@/lib/validate';
+import { after } from 'next/server';
+import { logAnswer, logCapture, newRid } from '@/lib/capture';
 
 export const runtime = 'nodejs';
 export const dynamic = 'force-dynamic';
@@ -38,12 +40,44 @@ export async function GET() {
 }
 
 export async function POST(req: NextRequest) {
+  const t0 = Date.now();
+  const cap: Cap = {};
+  let res: NextResponse;
   try {
-    return await handle(req, Date.now());
+    res = await handle(req, t0, cap);
   } catch (e) {
     // never a 500 and never an error body: anything unexpected still answers in shape
     console.log(JSON.stringify({ svc: 'proofset', event: 'unexpected', error: (e as Error)?.message }));
-    return unusable('could not read this request (send {case_id, question, documents:[{id, text}]})');
+    res = unusable('could not read this request (send {case_id, question, documents:[{id, text}]})');
+  }
+  capture(req, res, cap, t0);
+  return res;
+}
+
+// log-only capture for post-contest review; runs after the answer is sent and never touches it
+type Cap = { raw?: string; cached?: boolean };
+function capture(req: NextRequest, res: NextResponse, cap: Cap, t0: number) {
+  try {
+    const ms = Date.now() - t0;
+    const copy = res.clone();
+    const xff = (req.headers.get('x-forwarded-for') || '').split(',').map((s) => s.trim()).filter(Boolean);
+    const meta = { ms, status: res.status, cached: cap.cached === true, ip: req.headers.get('x-real-ip') || xff[xff.length - 1] || 'local', ua: req.headers.get('user-agent') || '' };
+    const rid = newRid();
+    const work = async () => {
+      try {
+        logCapture(rid, cap.raw ?? '');
+        logAnswer(rid, await copy.text(), meta);
+      } catch {
+        /* log-only */
+      }
+    };
+    try {
+      after(work);
+    } catch {
+      void work(); // outside a Next request scope (unit tests)
+    }
+  } catch {
+    /* log-only */
   }
 }
 
@@ -55,7 +89,7 @@ function unusable(error: string, caseKey = 'case_id', caseId = '') {
   );
 }
 
-async function handle(req: NextRequest, t0: number) {
+async function handle(req: NextRequest, t0: number, cap: Cap) {
   // x-real-ip is set by the Vercel edge; otherwise trust only the right-most XFF hop (added by our own proxy).
   const xff = (req.headers.get('x-forwarded-for') || '').split(',').map((s) => s.trim()).filter(Boolean);
   const ip = req.headers.get('x-real-ip') || xff[xff.length - 1] || 'local';
@@ -66,6 +100,7 @@ async function handle(req: NextRequest, t0: number) {
   try {
     if (Number(req.headers.get('content-length') || 0) > MAX_BODY) return json({ error: `body over ${MAX_BODY} bytes` }, 413);
     const raw = await req.text(); // Vercel also caps function bodies at 4.5 MB before we get here
+    cap.raw = raw;
     if (raw.length > MAX_BODY) return json({ error: `body over ${MAX_BODY} bytes` }, 413);
     body = JSON.parse(raw);
   } catch {
@@ -90,6 +125,7 @@ async function handle(req: NextRequest, t0: number) {
   const key = requestKey({ q: input.question, d: input.docs, k: process.env.KILL || '' });
   const noCache = process.env.PROOFSET_NO_CACHE === '1';
   const hit = noCache ? undefined : cacheGet<RunResult>(key);
+  if (hit) cap.cached = true;
   if (hit) return json(echo(hit, wantTrace ? { explanation: explain(hit.source, hit.trace), trace: hit, cached: true } : {}));
 
   // global bucket caps model spend even if per-IP keys are spoofed (Vercel overwrites x-real-ip, so spoofing needs a proxy chain).
