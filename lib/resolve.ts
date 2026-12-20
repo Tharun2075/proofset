@@ -45,9 +45,14 @@ const DATE_RES: [RegExp, (m: RegExpMatchArray) => [number, number, number]][] = 
   [new RegExp(`^${MON} (\\d{1,2})(?:st|nd|rd|th)?,?(?: (\\d{4}))?`, 'i'), (m) => [+(m[3] ?? 0), MONTHS.indexOf(m[1].toLowerCase()) + 1, +m[2]]],
 ];
 /** The document's own date: the date right after "dated", "issued (on)", "Date:". Undated -> null (never a date it merely mentions). */
+// "<doc> to / of / for the transcript dated X", "this corrects the record dated X": X is the other record's date
+const OTHER_REF = /\b(?:(?:to|of|for|in|on|against|regarding|re)\s+(?:the|its|their|his|her|your|this|that)|correct(?:s|ing)?|amend(?:s|ing)?|replac(?:es|ing)|supersed(?:es|ing)|revis(?:es|ing)|withdraw(?:s|ing)?|cancel(?:s|ling)?)\b/i;
 export function ownDate(text: string): { y: number; v: number } | null {
   const at = /\b(?:dated|issued(?: on)?|date[d:]?:?)\s+/gi;
   for (const m of text.matchAll(at)) {
+    // only the doc's own header / opening clause: skip a date that belongs to a record this one refers to
+    const clause = text.slice(0, m.index!).split(/[.;!?](?:\s|$)|\n/).pop() ?? '';
+    if (OTHER_REF.test(clause)) continue;
     const rest = text.slice(m.index! + m[0].length, m.index! + m[0].length + 40);
     for (const [re, f] of DATE_RES) {
       const d = rest.match(re);
@@ -192,6 +197,7 @@ export function resolve(ex: Extraction, docs: Doc[]): Resolved {
   }
   for (const [g, cs] of corrGroups) {
     if (cs.length < 2) continue;
+    if (cs.some((id) => withdrawers(id).length)) continue; // a withdrawn member: the withdrawal rules decide, not dates
     const [k, base] = g.split('|');
     if (!base && plainRecords(k).length !== 1) continue; // unlinked: only when there is one record they can correct
     const dated = cs.map((id) => ({ id, d: ownDate(text.get(id) ?? '') }));

@@ -48,6 +48,10 @@ const REMAIN_AS_DRAFT = /\bremain(?:s)?\s+(?:as\s+(?:stated\s+|set\s+out\s+)?in|
 const STOP = new Set(['least', 'most', 'must', 'have', 'with', 'than', 'zero', 'more', 'less', 'should', 'minimum', 'maximum', 'above', 'below', 'policy', 'drive', 'candidates', 'students', 'student', 'also']);
 const words = (t: string) => new Set((t.toLowerCase().match(/[a-z][a-z]{3,}/g) ?? []).filter((w) => !STOP.has(w)));
 const IDTOK = /\b(?=[A-Za-z0-9-]*\d)(?=[A-Za-z0-9-]*[A-Za-z])[A-Za-z0-9][A-Za-z0-9-]{3,}\b/g;
+// ordinals (10th, 21st) and dates (10-Nov-2026, Nov-2026, 3rd-Dec) are not roll numbers or ids
+const MONTH = /^(jan|feb|mar|apr|may|jun|jul|aug|sep|sept|oct|nov|dec)[a-z]*$/i;
+const dateish = (tok: string) => tok.split('-').every((p) => /^\d+(st|nd|rd|th)?$/i.test(p) || MONTH.test(p));
+const idTokens = (t: string) => (t.match(IDTOK) ?? []).filter((k) => !dateish(k));
 
 export function companions(ids: string[], traces: CriterionTrace[], r: Resolved, docs: Doc[], question = ''): string[] {
   const text = new Map(docs.map((d) => [d.id, d.text]));
@@ -77,7 +81,7 @@ export function companions(ids: string[], traces: CriterionTrace[], r: Resolved,
       if (r.policies.includes(id) || !(r.records ?? []).includes(id)) continue;
       const t = text.get(id) ?? '';
       if (t.toLowerCase().includes(name)) continue;
-      const all = t.match(IDTOK) ?? [];
+      const all = idTokens(t);
       // the record carries the id the question gives: the question itself links name and id
       if (all.some((k) => question.includes(k))) continue;
       const toks = all;
