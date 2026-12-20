@@ -13,6 +13,10 @@ export interface Resolved {
   restoredBy: Record<string, string[]>;
   /** criterion key -> official documents that show its value or threshold is pending / not on file */
   gaps: Record<string, string[]>;
+  /** the student the question asks about (as extracted) */
+  student?: string;
+  /** live official records about the target student (may link a name to a roll / id) */
+  records?: string[];
 }
 
 /** a fact that actually states a value (not just "remains as issued") */
@@ -276,5 +280,7 @@ export function resolve(ex: Extraction, docs: Doc[]): Resolved {
     facts,
     ignored: [...ignored].map(([id, reason]) => ({ id, reason })),
     restoredBy,
+    student: ex.target_student,
+    records: [...meta.values()].filter((d) => RECORD_KINDS.has(d.kind) && d.about_target_student && !ignored.has(d.id)).map((d) => d.id),
   };
 }

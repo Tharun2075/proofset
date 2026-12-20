@@ -41,7 +41,52 @@ function uniq(ids: string[]): string[] {
   return [...new Set(ids)];
 }
 
-export function decide(r: Resolved, docs: Doc[]): EngineAnswer {
+// statement: "the smallest set of records that proves your answer". Some records only prove their part together
+// with another one, named in their own text; these companions are added (never past MAX_IDS).
+const ADDENDUM = /\baddendum to the final\b/i;
+const REMAIN_AS_DRAFT = /\bremain(?:s)?\s+(?:as\s+(?:stated\s+|set\s+out\s+)?in|unchanged\s+from)\s+the\s+draft\b/i;
+const STOP = new Set(['least', 'most', 'must', 'have', 'with', 'than', 'zero', 'more', 'less', 'should', 'minimum', 'maximum', 'above', 'below', 'policy', 'drive', 'candidates', 'students', 'student', 'also']);
+const words = (t: string) => new Set((t.toLowerCase().match(/[a-z][a-z]{3,}/g) ?? []).filter((w) => !STOP.has(w)));
+const IDTOK = /\b(?=[A-Za-z0-9-]*\d)(?=[A-Za-z0-9-]*[A-Za-z])[A-Za-z0-9][A-Za-z0-9-]{3,}\b/g;
+
+export function companions(ids: string[], traces: CriterionTrace[], r: Resolved, docs: Doc[], question = ''): string[] {
+  const text = new Map(docs.map((d) => [d.id, d.text]));
+  const add: string[] = [];
+  for (const id of ids) {
+    const t = text.get(id) ?? '';
+    if (!r.policies.includes(id)) continue;
+    // an addendum to the final policy only adds a rule: the final it amends is part of the proof
+    if (ADDENDUM.test(t)) add.push(...r.policies.filter((p) => p !== id && !ADDENDUM.test(text.get(p) ?? '')));
+    // "all other conditions remain as in the draft": a criterion the final does not restate is proven by the draft
+    if (REMAIN_AS_DRAFT.test(t)) {
+      const drafts = r.ignored.filter((g) => /^draft\b/.test(g.reason) && g.reason.includes(id)).map((g) => g.id);
+      const own = words(t);
+      for (const d of drafts) {
+        const dw = words(text.get(d) ?? '');
+        const inherited = traces.some((c) => c.policy_doc === id && [...words(c.description)].some((w) => dw.has(w) && !own.has(w)));
+        if (inherited) add.push(d);
+      }
+    }
+  }
+  // a record that names the student only by roll / id proves nothing alone: add the official record linking
+  // that id to the student's name (not needed when the question itself gives the id)
+  const name = (r.student ?? '').trim().toLowerCase();
+  if (name.length >= 3) {
+    const named = (r.records ?? []).filter((id) => (text.get(id) ?? '').toLowerCase().includes(name));
+    for (const id of ids) {
+      if (r.policies.includes(id) || !(r.records ?? []).includes(id)) continue;
+      const t = text.get(id) ?? '';
+      if (t.toLowerCase().includes(name)) continue;
+      const toks = (t.match(IDTOK) ?? []).filter((k) => !question.includes(k));
+      if (!toks.length || [...ids, ...add].some((x) => named.includes(x) && toks.some((k) => (text.get(x) ?? '').includes(k)))) continue;
+      const link = named.find((x) => toks.some((k) => (text.get(x) ?? '').includes(k)));
+      if (link) add.push(link);
+    }
+  }
+  return uniq(add.filter((x) => !ids.includes(x)));
+}
+
+export function decide(r: Resolved, docs: Doc[], question = ''): EngineAnswer {
   const order = docs.map((d) => d.id);
   const pos = new Map(order.map((id, i) => [id, i]));
   const byOrder = (a: string, b: string) => (pos.get(a) ?? 0) - (pos.get(b) ?? 0);
@@ -83,7 +128,10 @@ export function decide(r: Resolved, docs: Doc[]): EngineAnswer {
   if (failed.length && !r.policyUnproven) {
     // several disqualifiers: cite the one that needs the fewest ids (an addendum rule or a restored record adds ids);
     // ties keep document order, so with equal sizes the earliest proof wins as before
-    const cands = failed.flatMap((t) => t.fails.map((proof) => ({ t, proof, ev: uniq([...rulesOf([t]), proof, ...(r.restoredBy?.[proof] ?? [])]) })));
+    const cands = failed.flatMap((t) => t.fails.map((proof) => {
+      const ev = uniq([...rulesOf([t]), proof, ...(r.restoredBy?.[proof] ?? [])]);
+      return { t, proof, ev: [...ev, ...companions(ev, [t], r, docs, question)] };
+    }));
     const { t, proof, ev } = cands.reduce((best, c) => (c.ev.length < best.ev.length ? c : best));
     const evidence = ev.slice(0, MAX_IDS);
     return {
@@ -112,7 +160,9 @@ export function decide(r: Resolved, docs: Doc[]): EngineAnswer {
     let cover = coverWith(rules);
     if (!cover && rules.length > 1) cover = coverWith((rules = policy));
     if (cover) {
-      const evidence = uniq([...rules, ...cover, ...cover.flatMap((id) => r.restoredBy?.[id] ?? [])]).slice(0, MAX_IDS);
+      const ev = uniq([...rules, ...cover, ...cover.flatMap((id) => r.restoredBy?.[id] ?? [])]).slice(0, MAX_IDS);
+      const withC = [...ev, ...companions(ev, traces, r, docs, question)];
+      const evidence = withC.length <= MAX_IDS ? withC : ev;
       return {
         ...base,
         decision: 'eligible',
