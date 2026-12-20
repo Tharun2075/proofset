@@ -15,8 +15,6 @@ const RULES = `Rules:
 - A proven disqualifier is enough to rule the student out: ineligible, evidence = governing policy + the record proving the failure (the correction, not the corrected record).
 - eligible only when every criterion of the final policy is proven by official records: evidence = policy + one record per criterion (a record covering two criteria counts once).
 - Otherwise (missing evidence, or conflicting records of equal authority) answer insufficient_info: evidence = policy + the conflicting or partial records.
-- A missing or conflicting fact matters only if some possible value would change the answer. When every possible value gives the same result (the branch is unknown but the value clears every branch's bar; official records of equal authority give different values that all pass, or all fail, the bar), decide on it and cite the policy + one such record.
-- An official list proves a student's absence from it only when it says it is complete (e.g. "all other students have zero backlogs"); otherwise a record that does not mention the student proves nothing.
 - Choose the smallest set of records that proves your answer. Never cite drafts, superseded records or messages.`;
 
 export async function crossCheck(input: CaseInput, ms: number): Promise<Answer & { reasoning: string }> {
