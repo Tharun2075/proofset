@@ -1,4 +1,5 @@
 import Anthropic from '@anthropic-ai/sdk';
+import { withModelFallback } from './fallback';
 
 export const MODELS = {
   extract: process.env.PROOFSET_EXTRACT_MODEL || 'claude-sonnet-5-5',
@@ -8,7 +9,7 @@ export const MODELS = {
 
 let client: Anthropic | null = null;
 export function getClient(): Anthropic {
-  if (!client) client = new Anthropic({ maxRetries: 0 });
+  if (!client) client = withModelFallback(new Anthropic({ maxRetries: 0 }));
   return client;
 }
 
