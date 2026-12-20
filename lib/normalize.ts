@@ -6,7 +6,11 @@ const DOCS_KEYS = ['documents', 'docs', 'records', 'packet', 'Documents', 'items
 const DOC_ID_KEYS = ['id', 'doc_id', 'document_id', 'documentId', 'docId', 'key', 'ID', 'Id'];
 const DOC_TEXT_KEYS = ['text', 'content', 'body', 'record', 'value', 'snippet', 'description'];
 
-export class InputError extends Error {}
+export class InputError extends Error {
+  constructor(msg: string, readonly caseKey = 'case_id', readonly caseId = '') {
+    super(msg);
+  }
+}
 
 // real records are a few hundred chars; these caps bound model cost and keep the packet inside the context window
 export const MAX_DOCS = 200;
@@ -85,7 +89,7 @@ export function normalizeInput(body: unknown): CaseInput {
   // keep the first doc for each id (duplicate ids in the input would make our citations ambiguous)
   const seen = new Set<string>();
   const unique = docs.filter((d) => d.id && !seen.has(d.id) && seen.add(d.id));
-  if (unique.length === 0) throw new InputError('no documents found (send documents: [{id, text}, ...])');
+  if (unique.length === 0) throw new InputError('no documents found (send documents: [{id, text}, ...])', caseHit ? caseHit[0] : 'case_id', caseHit ? str(caseHit[1]) : '');
   const kept = unique.slice(0, MAX_DOCS);
   const perDoc = Math.min(MAX_DOC_CHARS, Math.floor(MAX_PACKET_CHARS / kept.length));
   for (const d of kept) {

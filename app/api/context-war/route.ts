@@ -41,10 +41,18 @@ export async function POST(req: NextRequest) {
   try {
     return await handle(req, Date.now());
   } catch (e) {
-    // never a 500: anything unexpected becomes a clear 400
+    // never a 500 and never an error body: anything unexpected still answers in shape
     console.log(JSON.stringify({ svc: 'proofset', event: 'unexpected', error: (e as Error)?.message }));
-    return json({ error: 'could not read this request (send {case_id, question, documents:[{id, text}]})' }, 400);
+    return unusable('could not read this request (send {case_id, question, documents:[{id, text}]})');
   }
+}
+
+// unusable input still gets 200 and a valid body: with no readable documents there is nothing to cite
+function unusable(error: string, caseKey = 'case_id', caseId = '') {
+  return NextResponse.json(
+    { [caseKey]: caseId, case_id: caseId, decision: 'insufficient_info', evidence: [] },
+    { status: 200, headers: { ...CORS, 'x-proofset-error': error } },
+  );
 }
 
 async function handle(req: NextRequest, t0: number) {
@@ -61,13 +69,13 @@ async function handle(req: NextRequest, t0: number) {
     if (raw.length > MAX_BODY) return json({ error: `body over ${MAX_BODY} bytes` }, 413);
     body = JSON.parse(raw);
   } catch {
-    return json({ error: 'body must be JSON' }, 400);
+    return unusable('body must be JSON');
   }
   let input;
   try {
     input = normalizeInput(body);
   } catch (e) {
-    if (e instanceof InputError) return json({ error: e.message }, 400);
+    if (e instanceof InputError) return unusable(e.message, e.caseKey, e.caseId);
     throw e;
   }
   const wantTrace = req.nextUrl.searchParams.get('trace') === '1';

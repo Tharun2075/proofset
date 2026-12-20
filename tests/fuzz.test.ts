@@ -66,12 +66,14 @@ const bad: [string, string | object][] = [
   ['empty body', ''],
 ];
 
-describe('fuzz: unusable input -> clear 400, never 500', () => {
+describe('fuzz: unusable input -> 200 insufficient_info in shape, never 4xx/500', () => {
   for (const [name, body] of bad) {
     it(name, async () => {
       const r = await post(body, `bad-${name}`);
-      expect(r.status).toBe(400);
-      expect(typeof r.json.error).toBe('string');
+      expect(r.status).toBe(200);
+      expect(r.json.decision).toBe('insufficient_info');
+      expect(r.json.evidence).toEqual([]);
+      expect(typeof r.json.case_id).toBe('string');
     });
   }
 });
