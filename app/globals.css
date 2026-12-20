@@ -186,3 +186,14 @@ small { color: var(--muted); font-size: 14px; }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
 }
+
+/* /docs page */
+.docs .card { margin-top: 20px; }
+.docs h2.sub { margin-bottom: 10px; }
+.docs table.results { margin: 12px 0; }
+.codeblock { margin: 6px 0 14px; padding: 12px 14px; background: var(--bg); border: 1px solid var(--line); border-radius: 8px; overflow-x: auto; font-size: 14px; line-height: 1.5; }
+.codeblock code { font-family: inherit; white-space: pre; }
+.rules { margin: 0; padding-left: 20px; }
+.rules li { margin: 6px 0; }
+.export-row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+.docs-link { margin: 8px 0 0; }

@@ -16,6 +16,26 @@ type Trace = {
 type Reply = { decision: string; evidence: string[]; explanation?: string; trace?: Trace; cached?: boolean; error?: string };
 type Row = { id: string; state: 'wait' | 'run' | 'done' | 'error'; decision?: string; evidence?: string[]; secs?: number; msg?: string };
 
+/** Download the Run-all table as a file (CSV or JSON), built in the browser from what is on screen. */
+function download(name: string, mime: string, content: string) {
+  const url = URL.createObjectURL(new Blob([content], { type: mime }));
+  const a = document.createElement('a');
+  a.href = url; a.download = name; a.click();
+  URL.revokeObjectURL(url);
+}
+const csvCell = (v: string | number | boolean) => `"${String(v).replace(/"/g, '""')}"`;
+function exportRows(rows: Row[], kind: 'csv' | 'json') {
+  const out = rows.map((r, i) => {
+    const s = SAMPLES[i];
+    const match = r.state === 'done' ? r.decision === s.expected.decision && sameSet(r.evidence ?? [], s.expected.evidence) : null;
+    return { case_id: r.id, sample: SAMPLE_LABEL[r.id] ?? r.id, expected_decision: s.expected.decision, expected_evidence: s.expected.evidence, got_decision: r.decision ?? null, got_evidence: r.evidence ?? [], match, state: r.state, seconds: r.secs ?? null, error: r.msg ?? null };
+  });
+  if (kind === 'json') return download('proofset-samples.json', 'application/json', JSON.stringify(out, null, 2) + '\n');
+  const head = ['case_id', 'sample', 'expected_decision', 'expected_evidence', 'got_decision', 'got_evidence', 'match', 'state', 'seconds', 'error'];
+  const lines = out.map((o) => [o.case_id, o.sample, o.expected_decision, o.expected_evidence.join(' '), o.got_decision ?? '', o.got_evidence.join(' '), o.match ?? '', o.state, o.seconds ?? '', o.error ?? ''].map(csvCell).join(','));
+  download('proofset-samples.csv', 'text/csv', [head.join(','), ...lines].join('\r\n') + '\r\n');
+}
+
 /** The one client call to the API (used by Run and Run all samples). */
 async function callApi(payload: string): Promise<Reply> {
   const r = await fetch('/api/context-war?trace=1', { method: 'POST', headers: { 'content-type': 'application/json' }, body: payload, signal: AbortSignal.timeout(35_000) });
@@ -208,6 +228,8 @@ export default function Home() {
         and cites the smallest set of documents that proves the answer.
       </p>
 
+      <p className="docs-link"><a href="/docs">API docs: request, response, rules and limits</a></p>
+
       <section aria-label="How it decides" className="how">
         <span className="label">How it decides</span>
         <ol className="steps">
@@ -311,6 +333,10 @@ export default function Home() {
                 })}
               </tbody>
             </table>
+          </div>
+          <div className="export-row">
+            <button className="secondary" onClick={() => exportRows(rows, 'csv')} disabled={batch}>Download CSV</button>
+            <button className="secondary" onClick={() => exportRows(rows, 'json')} disabled={batch}>Download JSON</button>
           </div>
         </section>
       )}
@@ -457,6 +483,7 @@ export default function Home() {
       <footer className="foot">
         <a href={REPO}>Source</a>
         <a href={`${REPO}/blob/main/PROMPTS.md`}>How it was built (PROMPTS.md)</a>
+        <a href="/docs">API docs</a>
         <span>API: <span className="mono">POST /api/context-war</span></span>
       </footer>
     </main>

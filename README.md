@@ -12,6 +12,7 @@
 - **Live commit check:** https://proofset-green.vercel.app/api/health returns `{"ok":true,"commit":"<40-char SHA>","deployment":...,"built_at":...}` with no model call.
 - **Paste records:** on the page, the **Paste records** tab takes a question and one record per line (`D1: text`), so you do not need to write JSON.
 - **One-command eval** (91 fictional held-out cases, stdlib Python, ~15 min): `npm run holdout -- https://proofset-green.vercel.app/api/context-war`. Last report: `eval/reports/` (`last-sealed.json`: SEALED 100.0 on 41 cases, run on the preview of the deployed commit).
+- **API docs:** the `/docs` page on the live site (contract, example, decision rules in plain words, limits). On the main page, **Run all samples** results download as CSV or JSON.
 - **Source:** https://github.com/Tharun2075/proofset . How it was built, with the verbatim prompts and the failing cases we fixed: [PROMPTS.md](PROMPTS.md).
 
 ![ProofSet on the live site: the demo case returns Eligible with D1, D3, D5 and a proof trace per rule](docs/screenshot.png)
@@ -29,6 +30,8 @@ All cases are fictional and AI-written, scored with the contest formula (decisio
 | fresh FSEAL | 27 | same | no (one case's engine labels seen in loop 17) | 98.9 | 99.56 (loop 17) |
 | fresh2 G2SEAL | 19 | kimi-k3.1, glm-5, gpt-6.1-sol | no | 100.0 | 100.0 (loop 17) |
 | fresh3 H3SEAL | 15 | kimi-k3.1, gpt-6.1-sol | no | 89.5 | 99.2 (loop 17) |
+
+**Numbers in one file.** Every figure in the tables and intervals below is recomputed by `python3 scripts/numbers.py` from `eval/reports/*.json` and the `eval/` case folders into [numbers.json](numbers.json) (stdlib, no network; `--check` exits 1 if the file is stale).
 
 ### Baselines (no model)
 
@@ -62,6 +65,16 @@ The score columns above are means. These are counts out of the same first-contac
 | All sets | 214 | 211/214 = 98.6% [96.0, 99.5] | 197/214 = 92.1% [87.6, 95.0] |
 
 **Odd-format stress set** (`eval/odd/`, 20 fictional cases written with their expected answers before any run): CSV/TSV exports (4), JSON inside text (3), OCR-damaged text (4), one record about several students (3), a student message posing as an official correction (3), mixed date and number formats (3). Production, cache off, 2 runs: 100.0 on all 20 both times, 0 invalid, p50 10.7 s. One author wrote cases and answers, so treat it as a robustness check, not a benchmark.
+
+## How the prompts changed (short version)
+
+17 test-and-revise loops, each kept only if the sealed sets did not drop. Three changes that mattered, all in [PROMPTS.md](PROMPTS.md) with case ids and scores:
+
+- **Models read, code decides.** Early prompts asked a model for the answer; the final one only extracts quoted facts, and authority rules and the minimal evidence set run in code.
+- **Fix the cause, not the symptom.** A tightened cross-check rule (loop 10) lifted DEV but dropped SEALED from 98.8 to 95.9, so it was reverted. The real fault was a slow extraction; leaner fields and a longer window (loop 11) fixed it with no SEALED loss.
+- **Reverts were automatic.** Loops 10 and 16 were rolled back by the gate, not by hand.
+
+See PROMPTS.md for the three failing cases (F1 to F3), the refused prompts and the verbatim build prompts.
 
 ## Architecture
 
